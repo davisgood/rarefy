@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--ink:#f3f5ff;--soft:#b9c2dc;--deep:#0a1024;--panel:rgba(9,14,34,.8);--line:rgba(214,226,255,.24);--dawn:#ffb08a;--kb:0px;--mono:B612,system-ui,sans-serif;--tall:"Saira Extra Condensed","Arial Narrow",sans-serif}
+:root{color-scheme:dark;--ink:#f3f5ff;--soft:#b9c2dc;--deep:#0a1024;--panel:rgba(9,14,34,.8);--line:rgba(214,226,255,.24);--dawn:#ffb08a;--vt:0px;--vh:100dvh;--mono:B612,system-ui,sans-serif;--tall:"Saira Extra Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:#16213f;color:var(--ink);font:16px/1.55 B612,system-ui,sans-serif;overflow-x:clip}
@@ -51,7 +51,8 @@ section.home h1{font-size:clamp(104px,17vw,236px);font-weight:500;letter-spacing
 .ask p{font:15px/1.4 var(--mono);color:var(--soft)}.ask p.no{color:#ffb3a3}
 .ask p.maybe{color:var(--ink);font-size:17px}.maybe button{min-height:44px;padding:6px 14px;margin:4px 2px;background:var(--dawn);border-color:var(--dawn);color:#1d1020;font-weight:700}.maybe span{color:var(--soft);font-size:14px;white-space:nowrap}
 .mid{background:rgba(9,14,34,.55);border-radius:3px;padding:6px 12px}
-.dock{position:absolute;bottom:var(--kb);left:0;right:0;padding:60px max(12px,calc(50% - 380px)) max(20px,env(safe-area-inset-bottom));background:linear-gradient(rgba(5,9,24,0),rgba(5,9,24,.9) 58%)}
+.nth{display:none}
+.dock{position:absolute;bottom:0;left:0;right:0;padding:60px max(12px,calc(50% - 380px)) max(20px,env(safe-area-inset-bottom));background:linear-gradient(rgba(5,9,24,0),rgba(5,9,24,.9) 58%)}
 .extras{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 .chip{font-size:15px;padding:8px 14px}.chip[aria-pressed=true]{background:var(--dawn);border-color:var(--dawn);color:#1d1020;font-weight:700}
 .link{background:none;border:0;text-decoration:underline;padding:0 6px}
@@ -141,6 +142,21 @@ pre{white-space:pre-wrap;font-family:var(--mono)}
 }
 @media(max-height:700px){.verdict{bottom:104px;padding:10px 16px 4px}.verdict h1{font-size:52px}.verdict+.dock{padding-top:24px}.verdict+.dock .wide{min-height:52px}.said,.gain,.note{margin-top:3px}}
 @media(max-height:560px){.ask{top:70px;padding:10px 16px}.verdict details{display:none}}
+
+/* typing on a phone: question between the two buttons, answer on the keyboard, open sky between them */
+html:has(.flying){scrollbar-width:none}html:has(.flying)::-webkit-scrollbar{display:none}
+.typing .fly{position:fixed;inset:var(--vt) 0 auto;height:var(--vh)}
+.typing .flying header{top:var(--vt);padding:8px}
+.typing :is(.hud,.crew,.more,.maybe span){display:none}.typing .nth{display:inline}
+.typing .fly .ask{top:8px;width:min(560px,100% - 120px);padding:7px 12px 8px;text-align:center}
+.typing .ask small{display:block;font-size:12px;line-height:1.35}.typing .ask h1{font-size:clamp(25px,7.2vw,32px);margin:2px 0 4px}
+.typing .ask p{font-size:13px;line-height:1.35}.typing .ask p.maybe{font-size:14px}.typing .maybe button{padding:4px 12px;margin:2px}
+.typing .dock{padding:14px 12px 10px;background:linear-gradient(rgba(5,9,24,0),rgba(5,9,24,.55) 60%)}
+.typing .extras{margin-bottom:8px}.typing .extras .link{text-shadow:0 1px 6px #050918}
+.typing :is(.tank,.answer input){height:52px;min-height:52px}.typing .answer input:focus-visible{outline-offset:0}.typing .fuel{margin-top:8px}
+.typing .ask:has(.maybe) small{display:none}.typing.short .ask{padding:5px 10px}.typing.short .ask h1{font-size:23px;margin:1px 0 2px}.short .maybe button{margin:0 2px}
+.tight .extras,.tight .ask p:not(.maybe,.no),.tight .ask:has(.no) small{display:none}.typing.tight .fly .ask{width:calc(100% - 180px)}
+.typing .maybe button{display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* panels cast a shadow on the sky behind them */
 .ask,.verdict,.hud>div:not(.mid),.flying .round,.sheet{box-shadow:0 1px 0 rgba(255,255,255,.09) inset,0 18px 38px -14px rgba(2,4,16,.75),0 4px 10px rgba(2,4,16,.35)}

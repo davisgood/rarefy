@@ -76,8 +76,21 @@
     const wide = innerWidth > 760, flying = where !== 'page' && where !== 'home';
     document.body.className = flying ? 'flying' : where;
     const spot = { home: wide ? [.75, .36, .19] : [.5, .56, .17], ask: wide ? [.5, .56, .12] : [.5, .54, .13], verdict: [.5, wide ? .25 : .24, wide ? .095 : .12], page: wide ? [.93, .3, .06] : [.88, .16, .05], tour: [wide ? .5 : .56, .46, wide ? .1 : .11] }[where];
-    scene.place(...spot);
+    rest = { spot, markers: flying }; scene.place(...spot);
     scene.set({ fx: where === 'verdict' ? scene.state.fx : null, anchor: null, flags: null, markers: flying, top: wide ? 90 : where === 'ask' ? innerHeight * .4 : 150 });
+    resized.disconnect(); if (where === 'ask') resized.observe(view.querySelector('.ask'));
+    fit();
+  }
+  // Typing on a phone: lay the screen out in the part the keyboard leaves visible, with the balloon in the gap between question and answer.
+  let rest = null; const resized = new ResizeObserver(() => fit());
+  function fit() {
+    const v = window.visualViewport, top = v ? Math.max(0, v.offsetTop) : 0, tall = v ? v.height : innerHeight, root = document.documentElement, was = root.classList.contains('typing');
+    const typing = !!$('guess') && (innerHeight - tall > 120 || innerWidth <= 760 && tall < 560);
+    root.style.setProperty('--vt', top + 'px'); root.style.setProperty('--vh', tall + 'px');
+    root.classList.toggle('typing', typing); root.classList.toggle('short', typing && tall < 335); root.classList.toggle('tight', typing && tall < 250);
+    if (!typing) { if (was && rest) { scene.place(...rest.spot); scene.set({ markers: rest.markers }); } return; }
+    const from = view.querySelector('.ask').getBoundingClientRect().bottom, to = $('form').getBoundingClientRect().top, small = Math.min(innerWidth, innerHeight), r = Math.max(26, Math.min(small * .15, (to - from - 14) / 3));
+    scene.place(.5, ((from + to) / 2 - r * .42) / innerHeight, r / small); scene.set({ markers: false });
   }
   const say = t => { $('say').textContent = t; };
   const example = (q, tier, n, skip) => shuffle(q.answers.filter(a => a.tier === tier && a !== skip), Math.random).slice(0, n).map(a => a.name);
@@ -116,7 +129,7 @@
     if (r.fuel > (CONFIG.fuel + TIERS[5].fuel) * 1000) r.fuel = CONFIG.fuel * 1000;   // a flight saved under the old shared tank
     const q = bank[r.ids[r.i]], extra = Math.round(r.fuel / 1000) - CONFIG.fuel; let armed = false;
     show(`<section class="fly">${hud(r)}
-      <div class="ask"><small>${esc(r.title)}</small><h1>${esc(q.prompt)}</h1><p id="hint" role="status">${extra ? `your last answer earned +${extra} seconds` : 'rarer answers climb higher and earn fuel'}</p></div>
+      <div class="ask"><small>${esc(r.title)}<span class="nth">, ${r.i + 1} of ${r.ids.length}</span></small><h1>${esc(q.prompt)}</h1><p id="hint" role="status">${extra ? `your last answer earned +${extra} seconds` : 'rarer answers climb higher and earn fuel'}</p></div>
       <div class="dock"><div class="extras"><button class="chip" id="burn" type="button" aria-pressed="false" ${r.burns ? '' : 'disabled'}>${r.burns ? 'Double burn' : 'Double burn used'}</button><button class="link" id="pass" type="button">Skip</button></div>
         <form class="answer" id="form"><div class="tank" id="tank"><b id="secs"></b><small>fuel</small></div><label class="sr" for="guess">Your answer</label>
           <input type="text" id="guess" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="type one answer"><button class="go">Climb</button></form>
@@ -149,7 +162,7 @@
       $('hint').className = 'no'; $('hint').textContent = `“${text}” isn’t on the list. try another`;
       $('guess').select(); tone([180], .12); scene.shake();
     };
-    $('burn').onclick = () => { armed = !armed; $('burn').setAttribute('aria-pressed', armed); $('burn').textContent = armed ? 'Double burn is on: this one counts twice' : 'Double burn'; if (armed) tone([330, 440], .1); $('guess').focus({ preventScroll: true }); };
+    $('burn').onclick = () => { armed = !armed; $('burn').setAttribute('aria-pressed', armed); $('burn').innerHTML = armed ? 'Double burn is on<span class="more">: this one counts twice</span>' : 'Double burn'; if (armed) tone([330, 440], .1); $('guess').focus({ preventScroll: true }); };
     $('pass').onclick = () => finish(null);
     ticker = setInterval(tick, 100); $('guess').focus({ preventScroll: true }); tick();
   }
@@ -440,8 +453,10 @@
   $('askYes').onclick = () => { $('ask').close(); go(leaving); };
   $('askNo').onclick = () => { $('ask').close(); if ($('guess')) $('guess').focus(); };
   $('menu').onclick = () => $('menu').setAttribute('aria-expanded', $('nav').classList.toggle('open'));
-  // keep the answer box above the phone keyboard
-  if (window.visualViewport) { const lift = () => document.documentElement.style.setProperty('--kb', Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop) + 'px'); visualViewport.addEventListener('resize', lift); visualViewport.addEventListener('scroll', lift); }
+  // follow the phone keyboard, and keep the page from sliding around behind it
+  if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
+  addEventListener('resize', fit);
+  document.addEventListener('touchmove', e => { if (document.documentElement.classList.contains('typing') && !e.target.closest('input,dialog,nav')) e.preventDefault(); }, { passive: false });
   addEventListener('hashchange', route);
   scene.set({ tick: p => { const e = $('alt'), t = height(p); if (e && e.textContent !== t) e.textContent = t; } });   // the altitude readout climbs with the balloon
   scene.skin(SKINS.find(k => k.id === save.skin) || SKINS[0]);
