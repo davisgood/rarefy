@@ -21,3 +21,9 @@ Progress is saved in each player's browser. There are no accounts, online rooms,
 
 ## Winds, landing and challenges
 The player picks calm or storm once, before takeoff, and it lasts the whole flight. `daily` in `engine.js` deals 7 calm and 7 stormy questions a day; points and drops are in `CONFIG.winds`. Calm never takes points away. In a storm, ground fog or no answer costs half, and after each answer the player can land to keep their height. Pack routes are calm or stormy. Challenge links carry the whole flight in the address (`inviteLink` and `readInvite` in `app.js`), so they need no server. They refer to questions by position, so only ever add questions at the end.
+
+## Flight log, tutorial and missed answers
+
+- `flyers.js` holds everything the balloon passes. The `RARE` list turns up on only some flights: `rare` is "one flight in this many". Each has a fact for the Flight log page. Ids are saved on players' phones, so don't rename them.
+- The tutorial (`teach` in `app.js`) plays before a player's first flight and from How to play. Players who have already flown don't get it.
+- "That should count" keeps flagged answers on the player's own device. The results page lets them send or copy the list. Nothing is sent anywhere by itself.

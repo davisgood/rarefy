@@ -8,7 +8,7 @@
     [830, 'the tallest building tops out'], [1900, 'cloud base'], [4300, '40% less oxygen per breath'], [5895, 'kilimanjaro'], [8849, 'top of everest'],
     [15500, 'big storms flatten out'], [21027, 'highest hot-air balloon flight, 2005'], [38969, 'baumgartner stepped off here, 2012'], [100000, 'space starts here'], [384400000, 'the moon']
   ];
-  const FLYERS = RarefyFlyers.map(f => ({ ...f, at: U(f.m) })), LANDMARKS = [...MARKS, ...FLYERS.map(f => [f.m, f.name])].sort((a, b) => a[0] - b[0]);
+  const FLYERS = RarefyFlyers.map(f => ({ ...f, at: U(f.m) })), LANDMARKS = [...MARKS, ...FLYERS.filter(f => !f.rare).map(f => [f.m, f.name])].sort((a, b) => a[0] - b[0]);
   const TICKS = [0, 10, 50, 100, 250, 500, 750, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 12000, 14000, 16000, 18000, 20000, 22500, 25000, 27500, 30000, 35000, 40000, 45000, 50000, 60000, 70000, 80000, 90000, 1e5, 125e3, 15e4, 175e3, 2e5, 25e4, 3e5, 35e4, 4e5, 45e4, 1e6, 2e6, 5e6, 1e7, 15e6, 2e7, 25e6, 3e7, 35e6, 5e7, 1e8, 15e7, 2e8, 25e7, 3e8, 35e7];
   const metres = m => m < 1e5 ? `${m.toLocaleString()} m` : `${(m / 1000).toLocaleString()} km`;
   const A = '#a8323a', S = '#e2c7a0', N = '#1c2b4f', T = '#2d6b70', K0 = '#15151f', G = '#d9a441', C = '#c96f4a';
@@ -108,7 +108,7 @@
     // four strips of land: where the crest sits on screen, where it sits in the picture, how fast it drops as you climb
     const LAND = [[.6, .2, .2], [.7, .36, .32], [.79, .56, .52], [.9, .7, 1]];
     const c = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
-    const s = { alt: 0, goal: 0, v: 0, bx: .5, by: .5, br: .13, gx: .5, gy: .5, gr: .13, skin: SKINS[0], flame: .2, shake: 0, markers: false, top: 90, fx: null, anchor: null, flags: null, rival: null };   // anchor: leave the balloon at this height while the view scrolls
+    const s = { alt: 0, goal: 0, v: 0, bx: .5, by: .5, br: .13, gx: .5, gy: .5, gr: .13, skin: SKINS[0], flame: .2, shake: 0, markers: false, top: 90, fx: null, anchor: null, flags: null, rival: null, rares: [] };   // anchor: leave the balloon at this height while the view scrolls
     let w = 0, h = 0, last = 0, queued = false;
     const rand = Rarefy.rng(42), fbm = noise(11), P = .2;           // P: screen pixels per step, so one point is 10 pixels
     const stars = Array.from({ length: 420 }, () => [rand(), rand(), rand() ** 3 * 1.25 + .35, rand()]);
@@ -171,7 +171,7 @@
       const space = smooth(18000, 45000, real), push = weather.push(X, w, time, jump); weather.behind(c, time, dt, w, h, space, X, jump);
       // whatever flies at this height crosses behind the balloon
       const big = clamp(w / 1100, .72, 1.1);
-      FLYERS.forEach((f, n) => { const y = yOf(f.at) - 26, m = f.size * big; if (y < -m || y > h + m) { f.t0 = null; return; }
+      FLYERS.forEach((f, n) => { if (f.rare && !s.rares.includes(f.id)) return; const y = yOf(f.at) - 26, m = f.size * big; if (y < -m || y > h + m) { f.t0 = null; return; }
         if (f.t0 == null) f.t0 = time - f.cross * (.12 + (n % 3) * .08);                       // already on its way in when you arrive
         const q = jump ? .2 : ((time - f.t0) / f.cross) % 1.25, x = f.dir > 0 ? lerp(-m, w + m, q) : lerp(w + m, -m, q); if (q > 1.1) return;
         c.save(); c.translate(x, y + (jump ? 0 : Math.sin(time * 1.3 + n) * 3)); f.draw(c, m / 100, time, f, paint); c.restore();
@@ -202,5 +202,5 @@
     return { state: s, weather, wind(edge, now) { weather.set(edge, now); ask(); }, still, rise(pts, now) { s.goal = pts * STEP; if (now) { s.alt = s.goal; s.v = 0; } ask(); }, place(x, y, r) { s.gx = x; s.gy = y; s.gr = r; ask(); },
       skin(k) { s.skin = k; ask(); }, shake() { s.shake = 1; ask(); }, play(tier, big) { s.fx = { tier, big, at: null }; ask(); }, set(o) { Object.assign(s, o); ask(); } };
   }
-  window.RarefyScene = { Scene, balloon, SKINS, LANDMARKS, onArt: f => waiting.add(f), forgetArt: f => waiting.delete(f) };
+  window.RarefyScene = { Scene, balloon, paint, SKINS, LANDMARKS, FLYERS, onArt: f => waiting.add(f), forgetArt: f => waiting.delete(f) };
 })();

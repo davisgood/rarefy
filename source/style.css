@@ -95,6 +95,18 @@ input::placeholder{color:#8f9abc}.answer .go{padding:9px 24px}
   @keyframes flicker{0%,61%,66%,100%{filter:none}62%{filter:brightness(1.9)}64%{filter:brightness(1.2)}}
 }
 
+/* flight log */
+.logbook{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.logbook li{border:1px solid var(--line);border-radius:3px;padding:12px 14px;display:grid;align-content:start;gap:3px;color:var(--soft);background:rgba(12,19,44,.5)}.logbook .seen{background:linear-gradient(rgba(71,111,159,.38),rgba(12,19,44,.6));color:var(--ink)}
+.logbook canvas{width:100%;height:auto}.logbook p{font-size:15px;line-height:1.4}
+.spotted{color:var(--ink);font:15px/1.5 var(--mono);margin-top:8px}.spotted.rare{display:inline-flex;align-items:center;gap:12px;border:1px solid #ffe27a;border-radius:3px;padding:4px 14px 4px 8px;text-align:left;background:rgba(255,226,122,.1)}.spotted canvas{width:90px;height:55px}.spotted b{display:block;color:#ffe27a}
+.tried{font-size:15px;margin-top:8px}.tried button,.dock .skip{min-height:44px}.tried button{padding:4px 12px;margin-left:4px;font-size:14px}.tried span{display:inline-block}
+.missed{display:grid;gap:10px}.missed p{color:var(--soft)}.missed .link{min-height:44px}
+
+/* first flight */
+.learn .ask p+p{margin-top:8px}.learn .ask p b{color:var(--ink)}.wind.plain{min-height:76px;justify-content:center}.wind.plain:hover:not(:disabled){border-color:var(--ink)}
+.dock .skip{display:block;margin:6px auto 0}.answer.demo{grid-template-columns:auto 1fr;align-items:center;margin-bottom:12px}.demo .fuel{margin:0;height:8px}
+
 /* the rarity name arrives differently at each level */
 @media(prefers-reduced-motion:no-preference){
   .t0 h1{animation:t0 1.6s ease-out}.t1 h1{animation:t1 .8s ease-out}.t2 h1{animation:t2 1s cubic-bezier(.2,.8,.3,1)}.t3 h1{animation:t3 .45s cubic-bezier(.1,.9,.2,1)}.t4 h1{animation:t4 1.6s ease-out}.t5 h1{animation:t5 1s cubic-bezier(.2,1.5,.4,1)}
@@ -159,10 +171,12 @@ pre{white-space:pre-wrap;font-family:var(--mono)}
   .crew{inset:12px 58px auto}.crew~.ask{top:146px}
   .flying nav.open{left:8px;top:60px}
   .ask{padding:14px 16px;top:84px}.answer{gap:8px}.tank{width:54px}.answer .go{padding:9px 15px}input[type=text]{padding:8px 12px;font-size:17px}
+  .logbook{grid-template-columns:1fr 1fr}.logbook li{padding:10px}
   .wind{padding:10px 12px}.wind small{font-size:12px}
   .hud h1{font-size:15px}.tour .hud .end{display:none}.rail{right:4px;top:84px;bottom:200px}.tour .row>*{flex:1 1 0;padding:9px 10px}.bars li{grid-template-columns:minmax(0,132px) 1fr}.bars div{padding-right:96px}
 }
 @media(max-height:700px){.verdict{bottom:104px;padding:10px 16px 4px}.verdict h1{font-size:52px}.verdict+.dock{padding-top:24px}.verdict+.dock .wide{min-height:52px}.said,.gain,.note{margin-top:3px}}
+@media(max-height:700px){.verdict:has(.spotted,.tried) .note,.tried span:not(:last-child){display:none}.spotted,.tried{margin-top:4px}.verdict:has(.spotted.rare):has(.tried) .bonus{display:none}}
 @media(max-height:560px){.ask{top:70px;padding:10px 16px}.verdict details{display:none}}
 
 /* typing on a phone: question between the two buttons, answer on the keyboard, open sky between them */
