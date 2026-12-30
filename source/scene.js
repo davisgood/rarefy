@@ -104,10 +104,11 @@
   ].map(([a, ...k]) => [a, ...k.map(rgb)]);
 
   function Scene(canvas) {
+    const weather = RarefyWeather(art);
     // four strips of land: where the crest sits on screen, where it sits in the picture, how fast it drops as you climb
     const LAND = [[.6, .2, .2], [.7, .36, .32], [.79, .56, .52], [.9, .7, 1]];
     const c = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
-    const s = { alt: 0, goal: 0, v: 0, bx: .5, by: .5, br: .13, gx: .5, gy: .5, gr: .13, skin: SKINS[0], flame: .2, shake: 0, markers: false, top: 90, fx: null, anchor: null, flags: null };   // anchor: leave the balloon at this height while the view scrolls
+    const s = { alt: 0, goal: 0, v: 0, bx: .5, by: .5, br: .13, gx: .5, gy: .5, gr: .13, skin: SKINS[0], flame: .2, shake: 0, markers: false, top: 90, fx: null, anchor: null, flags: null, rival: null };   // anchor: leave the balloon at this height while the view scrolls
     let w = 0, h = 0, last = 0, queued = false;
     const rand = Rarefy.rng(42), fbm = noise(11), P = .2;           // P: screen pixels per step, so one point is 10 pixels
     const stars = Array.from({ length: 420 }, () => [rand(), rand(), rand() ** 3 * 1.25 + .35, rand()]);
@@ -167,6 +168,7 @@
       const low = 1 - smooth(5000, 9000, s.alt); if (s.alt < 9000) { strip(0); rays(low); strip(1); strip(2); strip(3); }
       const cloud = k => { const img = k.thin ? k.img : art(k.img); if (!img) return; const y = foot - (k.a - s.alt) * P * k.near, z = k.s * (w < 700 ? .8 : 1.35), cw = (k.thin ? img.width : 520) * z, ch = cw * img.height / img.width; if (y < -ch || y > h + ch) return; c.globalAlpha = (k.thin ? .75 : k.near < 1.12 ? .9 : .5) * smooth(0, 700, s.alt + 300); c.drawImage(img, ((k.x + time * k.v) % 1.5) * (w + cw) / 1.5 * 1.2 - cw, y - ch / 2, cw, ch); c.globalAlpha = 1; };
       clouds.forEach(k => { if (k.near < 1.12) cloud(k); });
+      const space = smooth(18000, 45000, real), push = weather.push(X, w, time, jump); weather.behind(c, time, dt, w, h, space, X, jump);
       // whatever flies at this height crosses behind the balloon
       const big = clamp(w / 1100, .72, 1.1);
       FLYERS.forEach((f, n) => { const y = yOf(f.at) - 26, m = f.size * big; if (y < -m || y > h + m) { f.t0 = null; return; }
@@ -182,17 +184,22 @@
       if (s.flags) { c.font = `700 ${w < 700 ? 12 : 14}px B612, sans-serif`; c.textAlign = 'left'; s.flags.forEach(f => { const y = yOf(f.pts * STEP); if (y < 90 || y > h) return; c.globalAlpha = smooth(90, 130, y) * (1 - smooth(h * .74, h * .84, y)); c.fillStyle = f.color; c.fillRect(0, y - 1, f.wide ? w : w < 700 ? 60 : 120, 2); c.shadowColor = 'rgba(5,8,25,.95)'; c.shadowBlur = 6; c.fillText(f.text, 16, y + 18); c.shadowBlur = 0; c.globalAlpha = 1; }); }
       const sway = jump ? 0 : Math.sin(time * .7) * .018 + Math.sin(time * 36) * .05 * s.shake;
       if (s.fx && s.fx.at === null) s.fx.at = t;
-      const age = s.fx ? (t - s.fx.at) / 1000 : 99, on = s.fx && !jump && age < LASTS[s.fx.tier], mv = on ? reaction(s.fx.tier, age) : {}, BX = X + (mv.x || 0) * R, BY = Y + (mv.y || 0) * R;
+      const age = s.fx ? (t - s.fx.at) / 1000 : 99, on = s.fx && !jump && age < LASTS[s.fx.tier], mv = on ? reaction(s.fx.tier, age) : {}, BX = X + ((mv.x || 0) + push.x) * R, BY = Y + ((mv.y || 0) + push.y) * R;
       if (on) effect(c, s.fx.tier, age, w, h, BX, BY, R, false, s.fx.big);
-      balloon(c, BX, BY + (jump ? 0 : Math.sin(time * .8) * 4), R, s.skin, sway + (mv.tilt || 0), Math.max(0, s.flame + (mv.flame || 0)), night);
+      // the friend who challenged you flies alongside, at the height they had by this question
+      if (s.rival) { const v = s.rival, z = R * .5, goal = v.pts * STEP; v.alt = v.alt === undefined || jump ? goal : v.alt + (goal - v.alt) * (1 - Math.exp(-dt * 1.6)); const x = w * (w < 700 ? .84 : .7), y = yOf(v.alt) - z * 1.8 + (jump ? 0 : Math.sin(time * .9 + 2) * 4), off = y < s.top + 8 ? -1 : y > h * .8 ? 1 : 0;
+        if (!off) { c.globalAlpha = .92; balloon(c, x, y, z, v.skin, jump ? 0 : Math.sin(time * .6 + 1) * .03, .25, night); c.globalAlpha = 1; }
+        if (s.markers) { c.font = `700 ${w < 700 ? 12 : 14}px B612, sans-serif`; c.fillStyle = '#ffe27a'; c.shadowColor = 'rgba(5,8,25,.95)'; c.shadowBlur = 5; const say = `${v.name}${off < 0 ? ' ↑' : off > 0 ? ' ↓' : ''}`, half = c.measureText(say).width / 2 + 12; c.textAlign = 'center'; c.fillText(say, clamp(x, half, w - half), off < 0 ? s.top + 14 : off > 0 ? h * .56 : y + z * 2.3 + 14); c.shadowBlur = 0; } }
+      balloon(c, BX, BY + (jump ? 0 : Math.sin(time * .8) * 4), R, s.skin, sway + push.tilt + (mv.tilt || 0), Math.max(0, s.flame + (mv.flame || 0)), night);
       clouds.forEach(k => { if (k.near >= 1.12) cloud(k); });
       if (on) effect(c, s.fx.tier, age, w, h, BX, BY, R, true, s.fx.big);
-      if (!jump && !document.hidden || jump && s.alt !== s.goal) ask();
+      weather.front(c, time, w, h, space);
+      if (!jump && !document.hidden || jump && (s.alt !== s.goal || weather.moving())) ask();
     }
     function ask() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
     addEventListener('resize', size); document.addEventListener('visibilitychange', ask); size();
     if (document.fonts) document.fonts.ready.then(ask); waiting.add(ask);
-    return { state: s, still, rise(pts, now) { s.goal = pts * STEP; if (now) { s.alt = s.goal; s.v = 0; } ask(); }, place(x, y, r) { s.gx = x; s.gy = y; s.gr = r; ask(); },
+    return { state: s, weather, wind(edge, now) { weather.set(edge, now); ask(); }, still, rise(pts, now) { s.goal = pts * STEP; if (now) { s.alt = s.goal; s.v = 0; } ask(); }, place(x, y, r) { s.gx = x; s.gy = y; s.gr = r; ask(); },
       skin(k) { s.skin = k; ask(); }, shake() { s.shake = 1; ask(); }, play(tier, big) { s.fx = { tier, big, at: null }; ask(); }, set(o) { Object.assign(s, o); ask(); } };
   }
   window.RarefyScene = { Scene, balloon, SKINS, LANDMARKS, onArt: f => waiting.add(f), forgetArt: f => waiting.delete(f) };

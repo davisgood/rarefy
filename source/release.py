@@ -4,7 +4,7 @@ Every build gets its own version, taken from the contents, so installed copies k
 import hashlib, json, pathlib, re, shutil, sys
 src = pathlib.Path(__file__).resolve().parent
 out = pathlib.Path(sys.argv[1]); url = sys.argv[2].rstrip('/') + '/' if len(sys.argv) > 2 else ''
-code = ['style.css', 'questions.js', 'engine.js', 'flyers.js', 'scene.js', 'install.js', 'app.js']
+code = ['style.css', 'questions.js', 'engine.js', 'flyers.js', 'weather.js', 'scene.js', 'install.js', 'app.js']
 if out.exists():
     for p in out.iterdir():                       # leave git's own files alone
         if p.name.startswith('.git') or p.name in ('README.md', 'CNAME', 'source'): continue
@@ -26,7 +26,7 @@ head = '''<link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rarefy">
 <meta property="og:title" content="Rarefy">
-<meta property="og:description" content="Seven prompts, 15 seconds each. The rarer your answer, the higher you climb.">
+<meta property="og:description" content="Pick calm or storm, name something rare, and land before you drop.">
 <meta property="og:type" content="website">
 '''
 if url: head += f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{url}icons/preview.jpg">\n<meta name="twitter:card" content="summary_large_image">\n'

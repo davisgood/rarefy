@@ -7,20 +7,22 @@
     firstDay: [2026, 12, 21],     // flight 1 of the daily (year, month, day)
     perFlight: 7,
     fuel: 15,                     // seconds for each question, before any bonus
+    // what each tier of answer is worth, and the share of your points you lose for ground fog or no answer
+    winds: { calm: { pts: [0, 10, 20, 35, 50, 60], drop: .25 }, storm: { pts: [0, 15, 30, 60, 85, 100], drop: .5 } },
     doubleBurns: 1,               // how many answers per flight can count twice
-    // points, then the height in metres they reach. 800 is a perfect flight (one answer doubled).
+    // points, then the height in metres they reach. 800 is a perfect flight (seven storms, one answer doubled).
     climb: [[0, 0], [10, 10], [30, 150], [60, 1000], [100, 4000], [140, 9000], [160, 11500], [210, 20000], [250, 30000], [300, 50000], [350, 100000],
       [400, 200000], [450, 420000], [490, 475000], [540, 2e6], [600, 20.2e6], [680, 35.786e6], [800, 384.4e6]],
     party: { lives: 3, fuseMin: 10, fuseMax: 30, passFloor: 8 }
   };
   // fuel: bonus seconds the answer adds to the next question
   const TIERS = [
-    { name: 'Ground fog', pts: 10, fuel: 0, color: '#b3bed0', mark: '⬜', note: 'the whole field said that one.' },
-    { name: 'Hot air',    pts: 15, fuel: 2, color: '#ffab5e', mark: '🟧', note: 'felt clever. so did everyone else.' },
-    { name: 'Breeze',     pts: 30, fuel: 4, color: '#7fe0c0', mark: '🟩', note: 'good lift. some company up here.' },
-    { name: 'Jet stream', pts: 60, fuel: 7, color: '#7cc4ff', mark: '🟦', note: 'now you’re moving.' },
-    { name: 'Thin air',   pts: 85, fuel: 10, color: '#c6a8ff', mark: '🟪', note: 'hard to breathe, hard to think of.' },
-    { name: 'Rarefied',   pts: 100, fuel: 15, color: '#ffe27a', mark: '🎈', note: 'the one. nothing sits higher.' }
+    { name: 'Ground fog', fuel: 0, color: '#b3bed0', mark: '⬜', note: 'everyone says that one.' },
+    { name: 'Hot air',    fuel: 2, color: '#ffab5e', mark: '🟧', note: 'felt clever. so did everyone else.' },
+    { name: 'Breeze',     fuel: 4, color: '#7fe0c0', mark: '🟩', note: 'good lift. some company up here.' },
+    { name: 'Jet stream', fuel: 7, color: '#7cc4ff', mark: '🟦', note: 'now you’re moving.' },
+    { name: 'Thin air',   fuel: 10, color: '#c6a8ff', mark: '🟪', note: 'hard to breathe, hard to think of.' },
+    { name: 'Rarefied',   fuel: 15, color: '#ffe27a', mark: '🎈', note: 'the one. nothing sits higher.' }
   ];
   const CATS = { world: 'World', nature: 'Nature', kitchen: 'Kitchen', culture: 'Culture', play: 'Words and play', everyday: 'Everyday' };
 
@@ -38,7 +40,7 @@
   function parse(text) {
     return text.trim().split(/\n\s*\n/).map((block, id) => {
       const [head, ...rows] = block.split('\n');
-      const [cat, prompt] = head.split(' | ');
+      const [cat, prompt, wind] = head.split(' | ');
       const answers = [], exact = new Map(), loose = new Map();
       rows.forEach((row, tier) => row.split(',').forEach(cell => {
         const names = cell.split('=').map(s => s.trim()).filter(Boolean);
@@ -52,7 +54,7 @@
           if (!loose.has(l)) loose.set(l, a);
         });
       }));
-      return { id, cat, prompt, answers, exact, loose };
+      return { id, cat, prompt, wind: wind === 'storm' ? 'storm' : 'calm', answers, exact, loose };
     });
   }
 
@@ -110,15 +112,28 @@
     return a;
   }
 
-  // Everyone's day n is the same: shuffle the whole bank once per cycle, deal 7 a day,
-  // rotating through the categories so no day leans on one subject.
+  // Deal the bank out as choices, [calm question, stormy question], always from two different categories
+  // and rotating through them so no flight leans on one subject. order(list) decides which come first.
+  function pairs(bank, order) {
+    const cats = Object.keys(CATS), pile = w => cats.map(c => order(bank.filter(q => q.cat === c && q.wind === w)));
+    const calm = pile('calm'), storm = pile('storm'), out = [], turns = cats.flatMap((_, i) => [i]);
+    const left = p => p.reduce((n, x) => n + x.length, 0);
+    for (let i = 0; left(calm) && left(storm); i++) {
+      const c = turns[i % 6]; if (!calm[c].length) { if (calm.every((p, k) => !p.length || k === c)) break; continue; }
+      const s = turns.map(k => (c + 3 + k) % 6).filter(k => k !== c && storm[k].length).sort((x, y) => storm[y].length - storm[x].length)[0]; if (s === undefined) break;
+      out.push([calm[c].shift().id, storm[s].shift().id]);
+    }
+    return out;
+  }
+  // Everyone's day n is the same: deal the whole bank once per cycle, 7 choices a day.
   function daily(bank, n) {
-    const days = Math.floor(bank.length / CONFIG.perFlight);
+    const days = Math.floor(Math.min(...['calm', 'storm'].map(w => bank.filter(q => q.wind === w).length)) / CONFIG.perFlight);
     const cycle = Math.floor((n - 1) / days), day = (n - 1) % days, rand = rng(7919 * (cycle + 1));
-    const piles = Object.keys(CATS).map(c => shuffle(bank.filter(q => q.cat === c), rand));
-    const deck = [];
-    for (let i = 0; deck.length < bank.length; i++) piles.forEach(p => { if (p[i]) deck.push(p[i]); });
-    return deck.slice(day * CONFIG.perFlight, (day + 1) * CONFIG.perFlight).map(q => q.id);
+    return pairs(bank, l => shuffle(l, rand)).slice(day * CONFIG.perFlight, (day + 1) * CONFIG.perFlight);
+  }
+  // points an answer changes your score by. tier -1 is no answer
+  function gain(wind, tier, score, double) {
+    const w = CONFIG.winds[wind]; return tier > 0 ? w.pts[tier] * (double ? 2 : 1) : -Math.round(score * w.drop);
   }
   const dayStart = CONFIG.firstDay;
   function dayNumber(d) {
@@ -132,5 +147,5 @@
     return T[i - 1][b] + (v - T[i - 1][a]) / (T[i][a] - T[i - 1][a]) * (T[i][b] - T[i - 1][b]); };
   const altitude = pts => along(pts, 0, 1), points = m => along(m, 1, 0);
 
-  root.Rarefy = { altitude, points, CONFIG, TIERS, CATS, norm, parse, match, suggest, rng, shuffle, daily, dayNumber, dayDate };
+  root.Rarefy = { altitude, points, CONFIG, TIERS, CATS, norm, parse, match, suggest, rng, shuffle, pairs, daily, gain, dayNumber, dayDate };
 })(typeof window === 'undefined' ? globalThis : window);

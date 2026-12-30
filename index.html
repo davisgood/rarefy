@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Rarefy</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Seven prompts, 15 seconds each. Rarer answers climb higher and earn extra fuel.">
+<meta name="description" content="Pick calm or storm, name something rare, and land before you drop.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rarefy">
 <meta property="og:title" content="Rarefy">
-<meta property="og:description" content="Seven prompts, 15 seconds each. The rarer your answer, the higher you climb.">
+<meta property="og:description" content="Pick calm or storm, name something rare, and land before you drop.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://davisgood.github.io/rarefy/">
 <meta property="og:image" content="https://davisgood.github.io/rarefy/icons/preview.jpg">
@@ -33,10 +33,12 @@
 <main id="view" tabindex="-1"></main>
 <div id="say" class="sr" aria-live="polite"></div>
 <dialog id="ask"><p id="askText"></p><div class="row"><button id="askYes" class="go" type="button">Leave flight</button><button id="askNo" class="soft" type="button">Keep flying</button></div></dialog>
+<dialog id="dareBox"><form id="dareForm"><p>Your friend gets the same seven choices and tries to beat your height.</p><label for="dareName">Your name, so they know who to beat</label><input type="text" id="dareName" maxlength="14" autocomplete="given-name" placeholder="Name"><p id="dareOut" hidden></p><div class="row"><button class="go" id="dareSend">Send challenge</button><button class="soft" type="button" onclick="this.closest('dialog').close()">Close</button></div></form></dialog>
 <noscript>Rarefy needs JavaScript to fly.</noscript>
 <script src="questions.js"></script>
 <script src="engine.js"></script>
 <script src="flyers.js"></script>
+<script src="weather.js"></script>
 <script src="scene.js"></script>
 <script src="install.js"></script>
 <script src="app.js"></script>

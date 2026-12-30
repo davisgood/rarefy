@@ -1,13 +1,13 @@
 /* Rarefy question bank.
-   Each question is a "category | prompt" line followed by six lines of answers,
+   Each question is a "category | prompt" line, with " | storm" after the harder ones, followed by six lines of answers,
    from most obvious to rarest:
      1 Ground fog (10)  2 Hot air (15)  3 Breeze (30)
      4 Jet stream (60)  5 Thin air (85) 6 Rarefied (100, one answer only)
    Write other accepted spellings after "=": usa=united states=america
    Add new questions at the end, because saved games refer to them by position.
-   Keep the total a multiple of 7. The daily flight uses 7 a day and repeats after every question has been used. */
+   The daily flight offers 7 calm and 7 stormy ones a day, so add both kinds. It repeats after the smaller pile runs out. */
 window.RAREFY_BANK = `
-world | Name a country in Africa with the letter I in its name
+world | Name a country in Africa with the letter I in its name | storm
 south africa,nigeria
 ethiopia
 algeria,tanzania,libya,tunisia,zimbabwe,somalia,ivory coast=cote d'ivoire,democratic republic of the congo=dr congo=drc=democratic republic of congo
@@ -23,7 +23,7 @@ bangladesh,sri lanka,cambodia,afghanistan,syria,lebanon,jordan,united arab emira
 oman,bahrain,uzbekistan,maldives,georgia,armenia,azerbaijan,cyprus,turkmenistan,kyrgyzstan,tajikistan,brunei,east timor=timor-leste,palestine=state of palestine
 bhutan
 
-world | Name a country in Europe with 7 or more letters
+world | Name a country in Europe with 7 or more letters | storm
 germany,united kingdom=uk=great britain=britain=england=scotland=wales=northern ireland
 iceland,vatican city=vatican=holy see
 portugal,ireland,netherlands=holland,belgium,switzerland,denmark,austria,ukraine,finland
@@ -39,7 +39,7 @@ helsinki,bern=berne,bucharest,belgrade,zagreb,sofia,cardiff,belfast,monaco,vatic
 bratislava,ljubljana,vilnius,riga,tallinn,sarajevo,skopje,tirana,minsk,valletta,chisinau,andorra la vella,san marino,nicosia,pristina,tbilisi,yerevan,baku,podgorica
 vaduz
 
-world | Name a US state capital with the letter O in its name
+world | Name a US state capital with the letter O in its name | storm
 boston,sacramento
 honolulu,phoenix
 columbus,richmond,indianapolis,oklahoma city,little rock
@@ -47,7 +47,7 @@ columbia,des moines,madison,topeka,lincoln,boise,hartford,providence,trenton,bat
 olympia,carson city,jackson,montgomery,frankfort,charleston,concord,dover,jefferson city
 montpelier
 
-world | Name a country with no coastline
+world | Name a country with no coastline | storm
 switzerland,austria,mongolia,nepal
 vatican city=vatican,luxembourg,afghanistan
 hungary,czechia=czech republic,slovakia,bolivia,paraguay,serbia,ethiopia,uganda,kazakhstan,chad,mali,niger,zimbabwe
@@ -55,7 +55,7 @@ rwanda,zambia,botswana,laos,liechtenstein,andorra,san marino,belarus,moldova,arm
 burkina faso,burundi,north macedonia=macedonia,kyrgyzstan,tajikistan,turkmenistan,central african republic=car,lesotho,eswatini=swaziland,kosovo
 uzbekistan
 
-world | Name a country that sits entirely on islands
+world | Name a country that sits entirely on islands | storm
 japan,cuba,new zealand
 madagascar,iceland,jamaica
 philippines,sri lanka,singapore,malta,bahamas,fiji,taiwan
@@ -63,7 +63,7 @@ trinidad and tobago=trinidad,barbados,maldives,mauritius,samoa,tonga,seychelles,
 saint lucia=st lucia,antigua and barbuda=antigua,dominica,saint kitts and nevis=st kitts and nevis=st kitts,saint vincent and the grenadines=st vincent and the grenadines=st vincent,cape verde=cabo verde,comoros,kiribati,palau,vanuatu,solomon islands,marshall islands,micronesia=federated states of micronesia,tuvalu,sao tome and principe=sao tome
 nauru
 
-world | Name a river with 6 or fewer letters
+world | Name a river with 6 or fewer letters | storm
 nile,amazon,thames
 ganges,danube
 rhine,seine,congo,volga,hudson,mekong,tigris,jordan,niger,ohio
@@ -71,7 +71,7 @@ po,tiber,loire,rhone,elbe,indus,severn,yukon,tagus,don,murray,avon,trent,mersey
 parana,oder,douro,ob,lena,amur,meuse=maas,tyne,clyde,tay,spey,liffey,platte,ural,yamuna,volta,tweed,dee,wye,main,weser,arno,neva,vltava,sava,drina,fraser,brazos,pecos
 ebro
 
-world | Name a desert
+world | Name a desert | storm
 sahara,gobi,mojave
 atacama,antarctic=antarctica,kalahari
 arabian,sonoran,great victoria=victoria
@@ -79,7 +79,7 @@ namib,negev,chihuahuan,arctic,thar=great indian desert,syrian,great basin,patago
 taklamakan,karakum,kyzylkum,simpson,gibson,great sandy,tanami,judaean=judean,painted desert,colorado desert,rub al khali=empty quarter,libyan,nubian,karoo,lut=dasht-e lut,sechura,strzelecki,tabernas,ordos,wadi rum,white desert,black rock,ogaden,cholistan,sturt stony=sturt
 danakil
 
-world | Name a volcano, active or extinct
+world | Name a volcano, active or extinct | storm
 vesuvius,mount st helens=st helens=saint helens,fuji=mount fuji
 krakatoa=krakatau,yellowstone,eyjafjallajokull
 etna,kilauea,mauna loa,kilimanjaro,rainier=mount rainier,pompeii volcano
@@ -95,7 +95,7 @@ louisiana,virginia,maryland,rhode island,connecticut
 alabama,mississippi
 new hampshire
 
-world | Name a currency that isn't the dollar, euro, or pound
+world | Name a currency that isn't the dollar, euro, or pound | storm
 yen
 rupee,peso
 yuan=renminbi,won,ruble=rouble,franc=swiss franc,real,krona,rand
@@ -103,7 +103,7 @@ lira,krone,dinar,zloty,baht,shekel,riyal=rial,dirham,forint,ringgit,koruna,shill
 rupiah,dong,taka,naira,cedi,birr,hryvnia,lev,leu,tenge,som,kip,riel,kyat,tugrik=togrog,manat,dram,lek,sol,boliviano,guarani,colon,quetzal,lempira,cordoba,balboa,gourde,kwacha,kwanza,metical,ariary,dalasi,leone,lari,somoni,afghani,rufiyaa,kina,vatu,pula,loti,lilangeni,ouguiya,nakfa,denar,pataca,bolivar,tala
 ngultrum
 
-world | Name a sea
+world | Name a sea | storm
 mediterranean,red sea,dead sea,black sea
 caspian,caribbean,sargasso
 baltic,north sea,adriatic,aegean,arabian,south china sea,irish sea,yellow sea
@@ -111,7 +111,7 @@ bering,coral sea,tasman,ionian,sea of japan=east sea,barents,philippine sea,east
 sea of marmara=marmara,azov=sea of azov,okhotsk=sea of okhotsk,tyrrhenian,ligurian,alboran,wadden,white sea,kara,laptev,east siberian,chukchi,beaufort,greenland sea,labrador,weddell,ross,amundsen,bellingshausen,scotia,andaman,java,timor,arafura,banda,celebes,sulu,flores,solomon,salton,levantine,balearic,cretan=sea of crete,salish,sea of cortez=gulf of california,inland sea=seto inland sea,molucca,ceram,savu,bismarck,lincoln sea,wandel
 sea of the hebrides
 
-world | Name a country with exactly four letters in its name
+world | Name a country with exactly four letters in its name | storm
 cuba,iran,iraq,peru
 chad
 fiji
@@ -119,7 +119,7 @@ mali
 laos,oman
 togo
 
-nature | Name a chemical element that doesn't end in -ium
+nature | Name a chemical element that doesn't end in -ium | storm
 oxygen,hydrogen,gold,carbon,iron,silver
 mercury
 nitrogen,copper,lead,aluminum=aluminium,zinc,tin,neon,nickel,chlorine,sulfur=sulphur,platinum
@@ -127,7 +127,7 @@ phosphorus,silicon,iodine,fluorine,argon,krypton,xenon,radon,cobalt,tungsten,ars
 molybdenum,antimony,lanthanum,tantalum,bismuth,tennessine,oganesson
 astatine
 
-nature | Name a bone in the human body
+nature | Name a bone in the human body | storm
 femur=thigh bone,skull,rib,spine=backbone
 tibia=shin bone,patella=kneecap,stapes=stirrup
 fibula,humerus,radius,ulna,collarbone=clavicle,pelvis=hip bone,jaw=mandible=jawbone,sternum=breastbone
@@ -143,7 +143,7 @@ maltese,akita,samoyed,whippet,bichon frise,saint bernard=st bernard,mastiff,bass
 havanese,basenji,vizsla,saluki,borzoi,pointer,irish wolfhound=wolfhound,scottish deerhound=deerhound,rhodesian ridgeback,pekingese,lhasa apso,keeshond,puli,komondor,leonberger,affenpinscher,brussels griffon,cairn terrier,norfolk terrier,norwich terrier,border terrier,bull terrier,staffordshire bull terrier=staffy,belgian malinois=malinois,great pyrenees,kuvasz,briard,bouvier des flandres,schipperke,coton de tulear,lagotto romagnolo,portuguese water dog,shetland sheepdog=sheltie,australian cattle dog=blue heeler,foxhound,harrier,otterhound,coonhound,plott hound,catahoula leopard dog,blackmouth cur,eurasier,spitz,finnish spitz,norwegian elkhound,tibetan mastiff,tibetan terrier,japanese chin,italian greyhound,miniature pinscher=min pin,wheaten terrier,kerry blue terrier,bedlington terrier,boerboel,dogo argentino,azawakh,pharaoh hound,ibizan hound,chinese crested,brittany,munsterlander,clumber spaniel,field spaniel,sussex spaniel,kelpie,anatolian shepherd,kangal,pumi,mudi,bergamasco
 xoloitzcuintli=xolo=mexican hairless
 
-nature | Name a bird that can't fly
+nature | Name a bird that can't fly | storm
 penguin,ostrich,emu
 dodo,kiwi
 cassowary,rhea,chicken
@@ -151,7 +151,7 @@ kakapo,moa,great auk,emperor penguin,king penguin
 takahe,weka,elephant bird,flightless cormorant=galapagos cormorant,steamer duck,titicaca grebe,terror bird,junin grebe,kagu,adelie penguin,gentoo penguin,chinstrap penguin,rockhopper penguin,macaroni penguin,little blue penguin=fairy penguin,african penguin,galapagos penguin,humboldt penguin,magellanic penguin,solitaire=rodrigues solitaire,campbell teal=campbell island teal,auckland teal=auckland island teal,guam rail,gough moorhen=gough island moorhen,calayan rail,tasmanian nativehen=tasmanian native-hen=native hen
 inaccessible island rail
 
-nature | Name a dinosaur
+nature | Name a dinosaur | storm
 tyrannosaurus rex=t rex=tyrannosaurus=trex,triceratops,stegosaurus,velociraptor=raptor
 brachiosaurus,diplodocus,spinosaurus
 brontosaurus,ankylosaurus,allosaurus,iguanodon,apatosaurus
@@ -159,7 +159,7 @@ pachycephalosaurus,dilophosaurus,parasaurolophus,archaeopteryx,megalosaurus,dein
 protoceratops,styracosaurus,baryonyx,therizinosaurus,microraptor,coelophysis,plateosaurus,maiasaura,corythosaurus,edmontosaurus,hadrosaurus,lambeosaurus,euoplocephalus,kentrosaurus,ornithomimus,struthiomimus,troodon,carcharodontosaurus,ceratosaurus,albertosaurus,gorgosaurus,tarbosaurus,yutyrannus,herrerasaurus,eoraptor,psittacosaurus,camarasaurus,patagotitan,titanosaurus,dreadnoughtus,mamenchisaurus,amargasaurus,nigersaurus,deinocheirus,mononykus,sinosauropteryx,caudipteryx,ouranosaurus,stygimoloch,dracorex,kosmoceratops,torosaurus,pachyrhinosaurus,chasmosaurus,centrosaurus,heterodontosaurus,scutellosaurus,scelidosaurus,gastonia,sauropelta,minmi,hypsilophodon,leaellynasaura,megaraptor,rugops,majungasaurus,dromaeosaurus,irritator,suchomimus,acrocanthosaurus,cryolophosaurus,massospondylus,shunosaurus,saltasaurus,tenontosaurus,dryosaurus,nodosaurus,einiosaurus,concavenator
 borogovia
 
-nature | Name a gemstone
+nature | Name a gemstone | storm
 diamond,ruby,emerald,sapphire
 opal,topaz,pearl
 amethyst,garnet,jade,turquoise,aquamarine,onyx,quartz
@@ -167,7 +167,7 @@ peridot,amber,lapis lazuli=lapis,moonstone,tanzanite,citrine,tourmaline,jasper,a
 spinel,alexandrite,beryl,carnelian,chalcedony,morganite,kunzite,labradorite,sunstone,iolite,jet,hematite,rhodonite,rhodochrosite,chrysoprase,chrysoberyl,larimar,ammolite,fluorite,apatite,benitoite,red beryl=bixbite,taaffeite,painite,tsavorite,sodalite,heliodor,sardonyx,diopside,sphene=titanite,kyanite,jadeite,nephrite,andalusite,charoite,sugilite,aventurine,serpentine,amazonite,pyrite,sphalerite,cubic zirconia,moldavite,grandidierite,musgravite,ametrine
 paraiba tourmaline=paraiba
 
-nature | Name a mammal that lives in the sea
+nature | Name a mammal that lives in the sea | storm
 dolphin=bottlenose dolphin,whale,seal
 blue whale,orca=killer whale,narwhal
 sea lion,walrus,manatee=sea cow,porpoise,humpback whale=humpback,sea otter,sperm whale
@@ -183,7 +183,7 @@ serval,caracal,clouded leopard,sand cat,canada lynx=canadian lynx,iberian lynx,a
 margay,jaguarundi,pallas's cat=pallas cat=manul,fishing cat,black-footed cat,kodkod,oncilla,jungle cat,leopard cat,geoffroy's cat,andean mountain cat=andean cat,pampas cat=colocolo,asian golden cat=golden cat=asiatic golden cat,african golden cat,marbled cat,flat-headed cat,bay cat=borneo bay cat,chinese mountain cat,sunda clouded leopard
 rusty-spotted cat
 
-nature | Name a type of cloud
+nature | Name a type of cloud | storm
 cumulus,cirrus,rain cloud,storm cloud,thundercloud
 cumulonimbus,mushroom cloud
 stratus,nimbus,fog,funnel cloud
@@ -191,7 +191,7 @@ nimbostratus,cirrostratus,stratocumulus,altocumulus,altostratus,cirrocumulus,wal
 lenticular,mammatus,noctilucent,shelf cloud,arcus,asperitas,pileus,fallstreak hole,kelvin-helmholtz,cumulus congestus=congestus,roll cloud,castellanus,fractus,undulatus,virga,polar stratospheric=nacreous,pyrocumulus,mackerel sky,scud,banner cloud,cap cloud,cumulus humilis,cumulus mediocris,tuba,velum,flumen
 morning glory
 
-nature | Name a moon that isn't ours
+nature | Name a moon that isn't ours | storm
 europa,titan
 io,ganymede,phobos
 callisto,enceladus,triton,deimos,charon
@@ -215,7 +215,7 @@ taipan=inland taipan,puff adder,gaboon viper,diamondback=western diamondback,bal
 boomslang,fer-de-lance,russell's viper,saw-scaled viper,bandy-bandy,mussurana,vine snake,gopher snake,bull snake=bullsnake,indigo snake,ringneck snake,smooth snake,racer=black racer,coachwhip,rosy boa,rubber boa,sand boa,blind snake=thread snake,eyelash viper,rhinoceros viper,horned viper,massasauga,mulga=king brown,red-bellied black snake,carpet python,green tree python,flying snake,egg-eating snake,sunbeam snake,file snake,horseshoe whip snake,aesculapian,habu,urutu,jararaca,rinkhals,emerald tree boa,rainbow boa,banded krait,golden lancehead,cat snake,worm snake,nose-horned viper
 tentacled snake
 
-nature | Name a type of shark
+nature | Name a type of shark | storm
 great white=great white shark=white shark,hammerhead,tiger shark
 whale shark,megalodon,bull shark
 nurse shark,basking shark,lemon shark,leopard shark,mako,reef shark,blue shark
@@ -223,7 +223,7 @@ goblin shark,thresher,blacktip,whitetip=oceanic whitetip,greenland shark,wobbego
 frilled shark,megamouth,port jackson shark,horn shark,epaulette shark,bonnethead,porbeagle,salmon shark,lantern shark,dwarf lantern shark,sixgill,sevengill,silky shark,dusky shark,sandbar shark,spinner shark,swell shark,smooth-hound=smoothhound,tope=school shark=soupfin shark,galapagos shark,bamboo shark,gulper shark,bramble shark,sleeper shark,copper shark=bronze whaler,scalloped hammerhead,winghead,pyjama shark=pajama shark,pocket shark,crocodile shark,viper shark,kitefin shark,milk shark,finetooth,river shark,houndshark,weasel shark,chain catshark
 tasselled wobbegong=tasseled wobbegong
 
-kitchen | Name a fruit with 7 or more letters
+kitchen | Name a fruit with 7 or more letters | storm
 strawberry
 dragon fruit=pitaya
 pineapple,watermelon,blueberry,raspberry,coconut,avocado,blackberry
@@ -231,7 +231,7 @@ pomegranate,apricot,grapefruit,passion fruit,cantaloupe,nectarine,cranberry,tang
 kumquat,rambutan,mangosteen,jackfruit,tamarind,breadfruit,soursop=guanabana,cherimoya=custard apple,sapodilla,elderberry,mulberry,boysenberry,loganberry,greengage,physalis=cape gooseberry=ground cherry,ugli fruit=ugli,tangelo,cloudberry,lingonberry,huckleberry,goji berry=goji,bergamot,calamansi,finger lime,jabuticaba,langsat,horned melon=kiwano,prickly pear,rosehip,bilberry,tayberry,whitecurrant,blood orange,marionberry,serviceberry,mamey sapote=mamey,sea buckthorn,cupuacu,plumcot=pluot,miracle fruit,tamarillo
 buddha's hand=buddhas hand
 
-kitchen | Name a type of cheese
+kitchen | Name a type of cheese | storm
 cheddar,mozzarella,parmesan=parmigiano reggiano,american
 brie,gouda,blue cheese
 feta,swiss,cream cheese,cottage cheese,goat cheese,provolone,ricotta,camembert,monterey jack,pepper jack,string cheese,edam
@@ -239,7 +239,7 @@ gruyere,halloumi,manchego,gorgonzola,stilton,roquefort,mascarpone,emmental,havar
 limburger,fontina,taleggio,raclette,comte,double gloucester,lancashire,cheshire,caerphilly,cotija,oaxaca,grana padano,port salut,jarlsberg,boursin,reblochon,epoisses,munster,vacherin,morbier,ossau-iraty,saint-nectaire,cantal,mimolette,pont-l'eveque,neufchatel,brillat-savarin,beaufort,tomme,cabrales,idiazabal,mahon,tetilla,caciocavallo,scamorza,stracciatella,robiola,casu marzu,brunost=gjetost,cornish yarg,sage derby,stinking bishop,shropshire blue,dolcelatte,danish blue,leerdammer,quark,labneh,kashkaval,appenzeller,tete de moine,humboldt fog,dubliner,cashel blue,chaource,livarot,langres,saint-marcellin,velveeta,sakura,farmer cheese,oscypek,cambozola,saint agur
 yak cheese=chhurpi
 
-kitchen | Name a pasta shape
+kitchen | Name a pasta shape | storm
 spaghetti,macaroni,penne,lasagna=lasagne
 fettuccine,bow tie=farfalle,rigatoni
 linguine,ravioli,fusilli,shells=conchiglie,angel hair=capellini,tortellini,elbow
@@ -247,7 +247,7 @@ orzo,tagliatelle,vermicelli,gnocchi,orecchiette,cannelloni,manicotti,ziti,pappar
 campanelle,ditalini,gemelli,stelline,mafaldine=mafalda,paccheri,casarecce,strozzapreti,trofie,cavatelli,radiatori=radiatore,tortelloni,agnolotti,cappelletti,mezzelune,anelletti=anelli,acini di pepe,fregola,garganelli,malloreddus,pici,bigoli,maccheroncini,tubetti,lumache,lumaconi,calamarata,fideo,pastina,farfalline,busiate,reginette,tagliolini,chitarra,sagnarelli,corzetti=croxetti,cascatelli,perciatelli,caserecce,quadrefiore,vesuvio,gigli,ruote,filini,maltagliati,scialatielli,occhi di lupo,capunti,sacchettoni,culurgiones
 su filindeu
 
-kitchen | Name an herb or spice
+kitchen | Name an herb or spice | storm
 salt=table salt,pepper=black pepper,basil,cinnamon,oregano
 saffron,turmeric,cumin
 garlic=garlic powder,parsley,thyme,rosemary,paprika,mint,ginger,cilantro=coriander,nutmeg,chili powder=chilli=chili,sage,dill,bay leaf,vanilla,cayenne=cayenne pepper,curry powder
@@ -255,7 +255,7 @@ cloves=clove,cardamom,allspice,tarragon,chives,star anise,fennel,marjoram,mustar
 sumac,za'atar,fenugreek,caraway,mace,chervil,juniper,sichuan pepper=szechuan pepper,pink peppercorn,savory=summer savory=winter savory,sorrel,lovage,borage,asafoetida=hing,nigella,galangal,annatto=achiote,epazote,curry leaf,kaffir lime leaf=makrut lime leaf,celery seed,celery salt,dukkah,five spice=chinese five spice,shiso=perilla,aleppo pepper,urfa biber,tonka bean,ajwain,amchur=mango powder,black cardamom,poppy seed,wasabi,horseradish,lemon balm,lemon verbena,hyssop,angelica,chicory,filé=file powder,shichimi togarashi=togarashi,ras el hanout,berbere,mahlab=mahleb,licorice,stevia,wattleseed,woodruff,rue,costmary,culantro,mexican oregano,long pepper,cubeb
 grains of paradise
 
-kitchen | Name a vegetable that grows underground
+kitchen | Name a vegetable that grows underground | storm
 potato,carrot,onion,beet=beetroot
 radish,turnip,sweet potato
 parsnip,garlic,ginger,yam,rutabaga=swede
@@ -303,7 +303,7 @@ borscht,tom yum,lobster bisque=bisque,gumbo,italian wedding=wedding soup,hot and
 vichyssoise,ribollita,cullen skink,menudo,caldo verde,tom kha=tom kha gai,harira,pepperpot,ajiaco,sinigang,solyanka,shchi,okroshka,zurek,ukha,pasta e fagioli,stracciatella,ezogelin,shark fin,bird's nest,samgyetang,sundubu jjigae,kimchi jjigae,tteokguk,bun bo hue,zuppa toscana,acquacotta,garbure,pistou,sopa de lima,sancocho,callaloo,fufu soup,egusi,groundnut soup=peanut soup,cioppino,brunswick stew,burgoo,mock turtle,turtle soup,nettle,watercress,rasam,sambar,tarator,ciorba=ciorba de burta,shorba,caldo gallego,ajo blanco,salmorejo,snert=erwtensoep,waterzooi,birria,caldo de res,tonjiru,ozoni,buddha jumps over the wall,fanesca,lohikeitto,encebollado,locro
 kharcho
 
-kitchen | Name a coffee drink
+kitchen | Name a coffee drink | storm
 latte=caffe latte,cappuccino,espresso,americano,iced coffee
 flat white,frappuccino,mocha
 macchiato,black coffee=filter coffee=drip coffee,cold brew,decaf,pumpkin spice latte
@@ -319,7 +319,7 @@ mahi mahi=dorado,grouper,monkfish,eel,plaice,perch,pollock,pike,bream=sea bream,
 branzino,arctic char,john dory,sturgeon,wahoo,pompano,orata,sablefish=black cod,orange roughy,smelt,shad,sprat,lingcod,gurnard,whiting,coley=saithe,ling,megrim,brill,dab,zander=pikeperch,tench,grayling,hamachi=yellowtail,amberjack,cobia,croaker,drum=redfish,tilefish,rockfish,opah,escolar,milkfish=bangus,pangasius=basa=swai,hoki,kingfish,trevally,garfish,pilchard,bluefish,porgy=scup,crappie,bluegill,sunfish,burbot,whitefish,cisco,wolffish,lumpfish,parrotfish,snakehead,hilsa=ilish,rohu,saury=sanma,ayu,capelin,barracuda,patagonian toothfish=chilean sea bass=toothfish,marlin,triggerfish,flathead,snoek,kingklip,lamprey,cusk,mullet roe,bombay duck,weakfish,sheepshead
 fugu=pufferfish=puffer fish=blowfish
 
-kitchen | Name a way to eat a potato
+kitchen | Name a way to eat a potato | storm
 fries=french fries=chips,mashed=mashed potatoes=mash,baked=baked potato=jacket potato,crisps=potato chips
 tater tots=tots,hash browns=hash brown,roasted=roast potatoes=roast
 boiled,potato salad,wedges=potato wedges,curly fries,sweet potato fries,scalloped,au gratin=gratin,potato soup,gnocchi,twice-baked=twice baked potato=potato skins,loaded potato,waffle fries
@@ -327,7 +327,7 @@ hasselback,poutine,potato pancake=latke,home fries,croquette,dauphinoise,shepher
 pommes anna,champ,boxty,aligot,lyonnaise,fondant,aloo gobi,bombay potatoes=bombay aloo,saag aloo,aloo tikki,samosa,pierogi,tartiflette,pommes souffles,lefse,raclette,tortilla espanola=spanish omelette=spanish tortilla,papas arrugadas=wrinkly potatoes,causa,papa a la huancaina,tornado potato,janssons frestelse=jansson's temptation,stovies,clapshot,rumbledethumps,kartoffelsalat,kartoffelpuffer,knish,kugel=potato kugel,vichyssoise,hachis parmentier,parmentier,truffade,pommes dauphine,pommes noisettes,scallops=potato scallop,lompe,kroppkaka,potato farl=tattie scone,salchipapas,llapingachos,rappie pie,funeral potatoes,syracuse salt potatoes=salt potatoes,vada pav=batata vada,hot pot,rosti burger,stoemp,hutspot,triple cooked,jojos,pommes puree,klosse=potato dumpling=dumplings
 cepelinai
 
-culture | Name a Shakespeare play
+culture | Name a Shakespeare play | storm
 romeo and juliet,hamlet,macbeth
 a midsummer night's dream=midsummer night's dream,othello,king lear=lear
 julius caesar,the tempest,much ado about nothing,the merchant of venice,twelfth night,the taming of the shrew
@@ -335,7 +335,7 @@ as you like it,richard iii=richard 3,henry v=henry 5,antony and cleopatra,the co
 all's well that ends well,love's labour's lost=love's labor's lost,coriolanus,titus andronicus,troilus and cressida,timon of athens,the two gentlemen of verona,richard ii=richard 2,henry iv=henry iv part 1=henry iv part 2=henry 4,henry vi=henry vi part 1=henry vi part 2=henry vi part 3=henry 6,henry viii=henry 8,king john,pericles=pericles prince of tyre,the two noble kinsmen,edward iii,cardenio
 cymbeline
 
-culture | Name a stage musical
+culture | Name a stage musical | storm
 hamilton,wicked,cats,the lion king=lion king,phantom of the opera
 les miserables=les mis,dear evan hansen,chicago
 grease,mamma mia,annie,rent,hairspray,the sound of music,the book of mormon,west side story,matilda,fiddler on the roof,rocky horror show=rocky horror picture show,cabaret,little shop of horrors,mary poppins,the wizard of oz=wizard of oz,beauty and the beast,frozen,heathers,mean girls
@@ -351,7 +351,7 @@ a bug's life=bugs life,soul,luca,turning red,elemental,incredibles 2,monsters un
 onward,elio,hoppers,toy story 5
 the good dinosaur=good dinosaur
 
-culture | Name a Best Picture winner with a title of one or two words
+culture | Name a Best Picture winner with a title of one or two words | storm
 titanic,the godfather=godfather,forrest gump,gladiator
 parasite,oppenheimer,moonlight
 schindler's list,slumdog millionaire,green book,braveheart,rocky,casablanca
@@ -367,7 +367,7 @@ accordion,xylophone,viola,organ,double bass=upright bass,mandolin,maracas,cymbal
 theremin,timpani,vibraphone,celesta,clavichord,dulcimer,zither,balalaika,bouzouki,oud,kora,mbira=kalimba=thumb piano,djembe,tabla,cajon,steelpan=steel drum,koto,shamisen,erhu,pipa,guzheng,taiko,bandoneon,concertina,bodhran,hurdy-gurdy,nyckelharpa,viola da gamba=viol,theorbo,cittern,psaltery,autoharp,dobro=resonator guitar,pedal steel,hang=handpan,otamatone,stylophone,keytar,ondes martenot,guiro,claves,wood block=woodblock,vibraslap,tubular bells=chimes,rainstick,gamelan,saz=baglama,rebab,sarangi,sarod,veena,tanpura,gayageum,charango,berimbau,jaw harp=jew's harp,musical saw,spoons,washboard,mellotron,hammond organ,cimbalom,waterphone,cuica,agogo,talking drum
 glass armonica=glass harmonica
 
-culture | Name a style of dance
+culture | Name a style of dance | storm
 ballet,hip hop,tap=tap dance,salsa,jazz
 tango,breakdancing=breaking=breakdance,waltz
 ballroom,line dancing=line dance,swing,contemporary,foxtrot,belly dance=belly dancing,square dance,samba,disco,flamenco,modern,rumba,irish dance=irish step dance=riverdance,cha cha=cha cha cha
@@ -375,7 +375,7 @@ quickstep,jive,charleston,bachata,polka,merengue,paso doble,lindy hop,mambo,krum
 bharatanatyam,kathak,odissi,kathakali,kuchipudi,manipuri,mohiniyattam,bhangra,garba,dandiya,kizomba,zouk,forro,cumbia,lambada,bolero,haka,butoh,kabuki,mazurka,minuet,gavotte,quadrille,tarantella,sirtaki,hora,ceilidh,gigue=jig,reel,hornpipe,jitterbug,black bottom,shag=carolina shag,balboa,collegiate shag,turkey trot,bunny hug,cakewalk,tutting,waacking,house,shuffle=melbourne shuffle,dabke,sema=whirling dervish,dancehall,gumboot,toyi-toyi,amapiano,polonaise,galliard,pavane,courante,allemande,sarabande,farandole,zapateado,jarabe tapatio=mexican hat dance,joropo,pasillo,malambo,danzon,cueca,rueda,west coast swing,east coast swing,lion dance,fan dance,clog,buck and wing,schuhplattler,landler,czardas=csardas,kolo,trepak,hopak,flexing,jookin,contra,contact improvisation
 passacaglia=passacaille
 
-culture | Name a Greek god or goddess
+culture | Name a Greek god or goddess | storm
 zeus,poseidon,hades,athena
 aphrodite,apollo,ares
 hera,hermes,artemis,dionysus,persephone,demeter,hephaestus
@@ -383,7 +383,7 @@ nike,cronus=kronos,eros,hestia,pan,gaia,atlas,helios,hypnos,nyx,hecate=hekate,pr
 selene,eos,chaos,tartarus,asclepius,eris,tyche,themis,oceanus,hyperion,mnemosyne,phoebe,theia,tethys,coeus,crius,iapetus,leto,metis,erebus,aether,hemera,pontus,nereus,triton,amphitrite,thetis,proteus,boreas,zephyrus,notus,eurus,aeolus,hebe,harmonia,phobos,deimos,enyo,charon,styx,hygieia,panacea,priapus,plutus,dike,eirene,eunomia,ananke,moros,clotho,lachesis,atropos,momus,hymen,himeros,peitho,ate,epimetheus,pallas,astraeus,asteria,zagreus,calliope,clio,erato,euterpe,melpomene,polyhymnia,terpsichore,thalia,urania,aristaeus,iacchus,melinoe,macaria,maia,dione,hesperus,phosphorus,paean,castor,pollux,heracles,ganymede,lethe,geras,philotes,apate,elpis,bia,kratos,zelus,adephagia
 eileithyia
 
-culture | Name a Beatles song with a person's name in the title
+culture | Name a Beatles song with a person's name in the title | storm
 hey jude
 eleanor rigby
 lucy in the sky with diamonds
@@ -391,7 +391,7 @@ michelle,sgt pepper's lonely hearts club band=sgt pepper=sergeant pepper,maxwell
 rocky raccoon,dear prudence,sexy sadie,martha my dear,julia,bungalow bill=the continuing story of bungalow bill,mean mr mustard,polythene pam,doctor robert,lovely rita,dizzy miss lizzy,mr moonlight,roll over beethoven,anna,lady madonna,maggie mae,long tall sally
 being for the benefit of mr kite
 
-culture | Name a James Bond movie
+culture | Name a James Bond movie | storm
 goldfinger,skyfall,casino royale,no time to die
 spectre,dr no,goldeneye
 quantum of solace,from russia with love,live and let die,moonraker,octopussy,the spy who loved me=spy who loved me,die another day,thunderball
@@ -407,7 +407,7 @@ go,stratego,parcheesi=ludo,pandemic,carcassonne,hungry hungry hippos=hungry hipp
 agricola,puerto rico,twilight imperium,twilight struggle,dominion,power grid,shogi,xiangqi=chinese chess,nine men's morris,senet,royal game of ur=game of ur,hnefatafl=tafl,pachisi,tak,hive,quoridor,abalone,qwirkle,tsuro,diplomacy,mysterium,dixit,forbidden island,forbidden desert,king of tokyo,small world,lords of waterdeep,spirit island,root,everdell,brass birmingham=brass,ark nova,viticulture,castles of burgundy,tigris and euphrates,ra,el grande,acquire,cosmic encounter,camel up,photosynthesis,cascadia,calico,patchwork,takenoko,tokaido,concordia,great western trail,food chain magnate,caverna,le havre,terra mystica,gaia project,nemesis,arkham horror,eldritch horror,mansions of madness,talisman,heroquest,sushi go,captain sonar,scotland yard,lost cities,ingenious,civilization,through the ages,dune,dune imperium,war of the ring,santorini,onitama,inis,heat,downforce,formula d,sagrada,hanabi,stone age,five tribes,istanbul,kingdomino,barenpark,hey that's my fish,escape from colditz,mouse guard,pay day,masterpiece,careers,don't break the ice,crossfire,kerplunk,perfection,pop up pirate,buckaroo,downfall,game of goose=goose,wits and wagers,blood rage,heroscape,hero realms
 fireball island
 
-culture | Name a fictional detective
+culture | Name a fictional detective | storm
 sherlock holmes=sherlock,batman,scooby-doo,nancy drew
 hercule poirot=poirot,miss marple=marple,benoit blanc
 columbo,inspector gadget,hardy boys=frank hardy=joe hardy,dick tracy,velma=velma dinkley,monk=adrian monk,jessica fletcher,veronica mars,inspector clouseau=clouseau,pikachu=detective pikachu,magnum=thomas magnum=magnum pi,sam spade,philip marlowe=marlowe,jake peralta,olivia benson,ace ventura,shaggy=shaggy rogers
@@ -423,7 +423,7 @@ marvin=marvin the paranoid android,k-9=k9,dalek,cyberman,roz=the wild robot,bish
 r daneel olivaw=daneel olivaw,robbie,murderbot,tachikoma,ed-209,bubo,huey,dewey,maximilian,vincent,twiki,muffit,crow t robot=crow,tom servo,cambot,hk-47,chopper=c1-10p,l3-37,gonk droid=gonk,b-4,lore,kamelion,talos,hadaly,olimpia,zane,skeets,machine man,jocasta,h.e.r.b.i.e.,awesome android,bastion,nimrod,amazo,metallo,cyborg 009,android 18,android 17,android 16,cell,arale=arale norimaki,doraemon,legion,edi,connor,kara,markus,2b=2b yorha,9s,a2,robo,aigis,kos-mos,clank,analee call,weebo,rodney copperbottom=rodney,fender,otto=auto,m-o=mo,burn-e,batteries not included,project 2501,teddy,gigolo joe,the maschinenmensch=maschinenmensch,zhora,leon,necron 99,vicky=vicki,small wonder,alpha 5,bishop 341-b,mother=mother robot,jinx,canti,haro,mazinger z,gigantor,tetsujin 28,robotman,warlock,adam link,helen o'loy,speedy,cutie=qt-1,klapaucius,trurl
 radius
 
-play | Name a word that's spelled the same backwards
+play | Name a word that's spelled the same backwards | storm
 racecar,mom,dad,kayak
 level,wow,tacocat
 noon,civic,pop,madam,eye,bob,mum,anna,hannah,did,sis
@@ -431,7 +431,7 @@ radar,refer,rotor,stats,tenet,peep,toot,otto,ava,eve,pup,gag,nun,dud,tot,bib,sol
 rotator,redder,reviver,deified,repaper,kinnikinnik,hallah,murdrum,minim,shahs,kook,sexes,seres,alula,tut,hah,mam,pap,pip,zzz,oxo,terret,marram,devoved,reifier,denned,halalah,debed,dewed,finif,kaiak,put up,siris,tebbet,tirrit,rever,ama,ala,ana,ere,nan,nauruan,malayalam,evitative,rotavator,detartrated,hajjah,selles,succus,sememes,arora,aviva,emme,ede,ono,oto,tnt,vav,waw,yay,heh,goog,keek,naan,sees,teet
 aibohphobia
 
-play | Name a word with no A, E, I, O, or U
+play | Name a word with no A, E, I, O, or U | storm
 rhythm,my,by,fly,sky
 why,gym,try,cry
 myth,dry,shy,hymn,fry,spy,hmm,shh
@@ -439,7 +439,7 @@ lynx,sly,ply,pry,wry,cyst,crypt,sync,nymph,rhythms,spry,sty,psst,pygmy,thy,brr,n
 tryst,glyph,crypts,sylph,syzygy=syzygys,wryly,shyly,slyly,dryly,lynch,flyby,trysts,myrrh,pyx,cwm,cwtch,xylyl,ghyll,synth,psych,lymph,fyrd,wynd,wyn,wynn,sylphs,hymns,nymphs,cysts,synths,glyphs,spryly,flysch,skyr,stymy,tyg,vly,zzz,grr,syncs,xyst,mythy,rynd,styx,brrr,pst,wych,whys,thymy
 crwth
 
-play | Name a word that ends in -ology
+play | Name a word that ends in -ology | storm
 biology,psychology,geology,technology
 astrology,zoology,apology
 sociology,archaeology=archeology,anthropology,mythology,ecology,cardiology,theology,meteorology,neurology,dermatology,radiology,criminology,terminology,methodology
@@ -447,7 +447,7 @@ gynecology=gynaecology,physiology,ideology,pathology,entomology,etymology,ornith
 speleology,cryptozoology,vexillology,campanology,oenology=enology,dendrology,glaciology,limnology,selenology,phycology,histology,cytology,osteology,proctology,otology,laryngology,otolaryngology,rhinology,odontology,deontology,teleology,axiology,penology,philology,phenology,phenomenology,semiology,symbology,typology,tribology,vulcanology,victimology,zymology,thanatology,tocology,somnology,sexology,rheology,psephology,primatology,pomology,petrology,parasitology,papyrology,numismatology,neonatology,nosology,myrmecology,malacology,lepidopterology,lithology,ludology,kremlinology,iridology,hippology,hagiology,gemology=gemmology,ethology,escapology,embryology,egyptology,ecclesiology,doxology,demonology,cetology,cryptology,craniology,climatology,choreology,bryology,batology,bacteriology,astrobiology,assyriology,arachnology,angelology,acarology,algology,aerology,agrology,conchology,cynology,reflexology,soteriology,christology,pneumatology,trichology,venereology,garbology,futurology,dactylology,sinology,sindonology,storiology,scatology,helminthology,carpology,palynology,pedology,planetology,aetiology=etiology,melittology=apiology,nematology,phraseology,martyrology,necrology,lexicology,ophiology,urbanology,psychobiology,sociobiology,gastroenterology,enterology,hepatology,vaccinology,paleobiology,horology,chronobiology,museology,areology,astrogeology,exobiology
 nephology
 
-play | Name a word for a group of animals, like "herd"
+play | Name a word for a group of animals, like "herd" | storm
 flock,pack,school
 murder,pride,swarm
 pod,colony,litter,gaggle,hive,team,brood,troop,nest
@@ -463,7 +463,7 @@ azure,cerulean,sapphire,electric blue=electric,denim,ice blue=icy blue=ice,aquam
 klein blue=international klein blue,yves klein blue,yinmn=yinmn blue,phthalo blue=phthalo,dodger blue=dodger,alice blue,celeste,maya blue,zaffre,persian blue,han blue,delft=delft blue,wedgwood=wedgwood blue,french blue,yale blue=yale,duke blue=duke,space cadet,savoy blue=savoy,azul,berlin blue,cadet blue=cadet,glaucous,uranian blue,capri=capri blue,woad,smalt,bondi blue=bondi,majorelle=majorelle blue,palatinate blue=palatinate,byzantine blue,resolution blue,spanish blue,bleu de france,argentinian blue,pewter blue,queen blue,ruddy blue,vista blue,wild blue yonder,hyacinth,bice,cambridge,neptune,cyanine,chambray,arctic blue,admiral=admiral blue,manganese blue,fluorescent blue,bluebell,bluebonnet,forget-me-not,blue jeans,moonstone,mazarine,watchet,eton blue
 gentian=gentian blue
 
-play | Name a phobia by its proper name
+play | Name a phobia by its proper name | storm
 arachnophobia,claustrophobia,acrophobia
 agoraphobia,trypophobia,coulrophobia
 hydrophobia=aquaphobia,homophobia,xenophobia,germaphobia=mysophobia,aerophobia=aviophobia
@@ -471,7 +471,7 @@ ophidiophobia,nyctophobia,cynophobia,thalassophobia,glossophobia,triskaidekaphob
 thanatophobia,automatonophobia,pediophobia,pogonophobia,arachibutyrophobia,ornithophobia,zoophobia,ichthyophobia,koumpounophobia,nomophobia,philophobia,phobophobia,autophobia=monophobia,chronophobia,chromophobia,xanthophobia,melissophobia=apiphobia,musophobia=murophobia,equinophobia=hippophobia,lepidopterophobia,tokophobia,genophobia,gynophobia,androphobia,pedophobia,anthropophobia,ablutophobia,achluophobia,algophobia,alektorophobia,amaxophobia,anatidaephobia,anginophobia,anglophobia,francophobia,bacteriophobia,basophobia,bathmophobia,bathophobia,batrachophobia,bibliophobia,catoptrophobia=eisoptrophobia,cacophobia,chiroptophobia,chronomentrophobia,cibophobia,coprophobia,cyberphobia,decidophobia,dendrophobia,didaskaleinophobia,ephebiphobia,ergophobia,erythrophobia,gephyrophobia,gerontophobia,gerascophobia,heliophobia,hylophobia,iatrophobia,katagelophobia,kinemortophobia,lachanophobia,lilapsophobia,logophobia,mechanophobia,metathesiophobia,microphobia,nosocomephobia,nosophobia,numerophobia,obesophobia,octophobia,oikophobia,omphalophobia,oneirophobia,osmophobia,panphobia,paraskevidekatriaphobia=friggatriskaidekaphobia,pharmacophobia,phasmophobia,porphyrophobia,pteromerhanophobia,pteronophobia,ranidaphobia,samhainophobia,scoptophobia=scopophobia,selachophobia=galeophobia,selenophobia,siderodromophobia,somniphobia,sophophobia,spectrophobia,tachophobia,taphophobia,taurophobia,telephonophobia,theophobia,tetraphobia,tonitrophobia,toxiphobia,traumatophobia,turophobia,vehophobia,wiccaphobia,cardiophobia,carnophobia,cleithrophobia,hoplophobia,hypnophobia,ligyrophobia=phonophobia,mnemophobia,scoleciphobia,submechanophobia,venustraphobia,verminophobia,athazagoraphobia,atychiphobia,ombrophobia,chionophobia,cryophobia,frigophobia,barophobia,astrophobia,siderophobia,cometophobia,kenophobia,ochlophobia,demophobia,enochlophobia,haphephobia,podophobia,chaetophobia,rhytiphobia,lepidophobia,lutraphobia,vestiphobia,geniophobia,genuphobia,bananaphobia
 nephophobia
 
-play | Name a punctuation mark or symbol
+play | Name a punctuation mark or symbol | storm
 period=full stop,comma,question mark,exclamation mark=exclamation point
 semicolon,ampersand=and sign,hashtag=pound sign=hash=number sign=octothorpe
 colon,apostrophe,quotation mark=quote marks=speech marks=quotation marks=quotes=inverted commas,hyphen,dash,parentheses=brackets=parenthesis=bracket,at sign=at symbol,asterisk=star,slash=forward slash
@@ -479,7 +479,7 @@ ellipsis,em dash,en dash,backslash,percent sign=percent,dollar sign,tilde,unders
 dagger=obelus=obelisk,double dagger=diesis,pilcrow=paragraph mark,section sign=silcrow=section,guillemets=guillemet=angle quotes,manicule,interpunct=middle dot,asterism,fleuron=hedera,lozenge,prime,double prime,inverted question mark,inverted exclamation mark,numero sign=numero,tie=undertie,solidus,virgule,angle brackets=chevrons,diaeresis=dieresis,macron,breve,circumflex,acute,grave,ogonek,caron=hacek,tick=check mark,registered trademark=registered,per mille=per mil,irony mark=percontation point,snark mark,sarcmark,exclamation comma,question comma,love point,certitude point,doubt point,authority point,acclamation point,komejirushi=reference mark,therefore sign=therefore,because sign,tironian et,index,swung dash,figure dash,horizontal bar,double hyphen,paragraphos,punctus elevatus,distinctio,coronis,diple,ano teleia,danda,okina
 interrobang
 
-play | Name a type of hat
+play | Name a type of hat | storm
 baseball cap=cap,cowboy hat=stetson,top hat,beanie
 fedora,sombrero,beret
 bowler=derby=bowler hat,bucket hat,sun hat=sunhat,hard hat,straw hat,visor,snapback,chef's hat=toque=chef hat,party hat,santa hat,witch hat=witch's hat,helmet,winter hat=woolly hat,crown
@@ -487,7 +487,7 @@ trilby,flat cap=newsboy cap=newsboy=paddy cap,panama hat=panama,turban,fez,deers
 homburg,cloche,pillbox=pillbox hat,akubra,bicorne=bicorn,busby,bearskin,pith helmet,shako,kepi,mitre=miter,biretta,zucchetto,papakha,campaign hat,slouch hat,boonie hat,sou'wester,tyrolean hat=alpine hat=tyrolean,ascot cap,ivy cap,balmoral,glengarry,garrison cap=side cap,peaked cap,cocked hat,phrygian cap=liberty cap,capotain=pilgrim hat,cavalier hat,gaucho hat,chullo,conical hat=rice hat=non la,songkok=peci,kufi,taqiyah,gandhi cap,pakol,karakul,keffiyeh,shtreimel,hennin,wimple,coif,skullcap,cartwheel hat,picture hat,breton hat,capeline,tuque,petasos,pileus,galero,kalpak,fontange,juliet cap,mobcap=mob cap,poke bonnet,sailor hat=dixie cup hat,bycocket=robin hood hat,whoopee cap=jughead hat,umbrella hat,opera hat=gibus,stovepipe hat=stovepipe,wideawake,planter's hat,smoking cap,aviator hat=aviator,jockey cap,cricket cap=baggy green,monmouth cap,kolpik,spodik,salakot,gat,futou,mianguan,eboshi,papal tiara,camauro,baker boy=baker boy hat,war bonnet,montera,montecristi,bashlyk,budenovka,buff
 barretina
 
-play | Name a martial art or combat sport
+play | Name a martial art or combat sport | storm
 karate,taekwondo,judo,boxing,kung fu
 jiu-jitsu=jujitsu=brazilian jiu-jitsu=bjj=ju jitsu,krav maga,mma=mixed martial arts
 wrestling,kickboxing,muay thai=thai boxing,tai chi,fencing,sumo=sumo wrestling,kendo,aikido
@@ -495,7 +495,7 @@ capoeira,ninjutsu=ninjitsu,wing chun,jeet kune do,sambo,hapkido,greco-roman=grec
 kali=arnis=eskrima=escrima,silat=pencak silat,systema,bojutsu,iaido,kyudo,naginatajutsu=naginata,kenjutsu,shaolin=shaolin kung fu,shotokan,kyokushin,goju-ryu,wado-ryu,shito-ryu,lethwei,sanda=sanshou,baguazhang=bagua,xingyiquan=xing yi,hung gar,drunken fist=drunken boxing,tang soo do,taekkyon=taekkyeon,kalaripayattu=kalari,vale tudo,shoot wrestling,shootboxing,catch wrestling,glima,bartitsu,pankration,hema=historical european martial arts,la canne=canne de combat,lua=kapu kuialua,dambe,lutte traditionnelle=laamb,kurash,pehlwani=kushti,malla-yuddha,gatka,varma kalai=adimurai,silambam,bokator,pradal serey,vovinam,tomoi,yaw-yaw,combat sambo,shuai jiao,mongolian wrestling=bokh,oil wrestling=yagli gures,ssireum,schwingen,cornish wrestling,backhold=scottish backhold,coreeda,ju-kendo=jukendo,kuk sool won,kajukenbo,american kenpo=kenpo=kempo,shorinji kempo,daito-ryu=daito-ryu aiki-jujutsu,taido,nippon kempo,choy li fut,northern praying mantis=praying mantis,white crane,bajiquan,eagle claw,leopard kung fu,zui quan,wrestling folkstyle=folkstyle wrestling,quarterstaff,singlestick,buhurt,slap fighting,chess boxing=chessboxing,nguni stick-fighting=stick fighting,engolo,donga,musangwe,moraingy=moringue,okichitaw,limalama,sipalki=sipalki-do,rough and rumble=rough and tumble,defendu,mcmap,keysi=keysi fighting method,zipota,juego del palo,jogo do pau,chidaoba,hwa rang do,jodo,hojojutsu,battojutsu
 tahtib
 
-play | Name a Winter Olympics sport or event
+play | Name a Winter Olympics sport or event | storm
 skiing=alpine skiing=downhill=downhill skiing,snowboarding=snowboard,ice skating=figure skating,ice hockey=hockey
 curling,bobsled=bobsleigh,luge
 speed skating,ski jumping,cross-country skiing=cross country,ski jump
@@ -511,7 +511,7 @@ croquet,racquetball,polo,rounders,bocce=boccia=bocce ball,petanque=boules,wiffle
 jai alai=pelota=basque pelota,sepak takraw=kick volleyball,camogie,shinty,bandy,korfball,real tennis=court tennis,fives=eton fives=rugby fives,goalball,cycle ball,bossaball,slamball,tchoukball,kinball=kin-ball,rink hockey=roller hockey=quad hockey,canoe polo,kayak polo,elephant polo,bicycle polo=bike polo,cuju,calcio storico=calcio fiorentino,pato,horseball,ulama,mesoamerican ballgame,pesapallo,brannboll,stoolball,vigoro,oina,lapta,kilikiti,fistball,faustball,pallone,frescobol,matkot,rackets=racquets,soft tennis,platform tennis,carom=carom billiards,bagatelle,trap ball,knattleikr,shrovetide football,ba game=kirkwall ba,cornish hurling,harpastum,kemari,chinlone,ringball,intercrosse,box lacrosse,underwater rugby,motoball,auto polo,push ball=pushball,teqball,footgolf,footvolley,cageball,newcomb ball,gateball,skittles,candlepin=candlepin bowling,duckpin=duckpin bowling,five-pin bowling,ninepin=nine-pin bowling,irish road bowling=road bowling,klootschieten,angleball,international rules=international rules football,cestoball,speedball,la soule,mob football,blind football,powerchair football,walking football
 yubi lakpi
 
-play | Name a yoga pose
+play | Name a yoga pose | storm
 downward dog=downward facing dog,child's pose,tree=tree pose=vrksasana,cobra
 lotus=padmasana,warrior=warrior 1=warrior i=virabhadrasana,corpse=savasana=shavasana
 upward dog=upward facing dog,cat cow=cat=cow,plank,warrior 2=warrior ii,warrior 3=warrior iii,mountain=mountain pose=tadasana,triangle=trikonasana,bridge,pigeon,happy baby,headstand=sirsasana,handstand
@@ -519,7 +519,7 @@ crow=bakasana,chair=utkatasana,boat=navasana,camel=ustrasana,half moon=ardha cha
 firefly=tittibhasana,scorpion=vrschikasana,peacock=mayurasana,king pigeon=rajakapotasana,wild thing=camatkarasana,lizard,thread the needle,pyramid=parsvottanasana,half lord of the fishes=ardha matsyendrasana,humble warrior,peaceful warrior,reclining hero=supta virasana,noose=pasasana,heron=krounchasana,eight-angle pose=eight angle=astavakrasana,flying pigeon=eka pada galavasana,crane,side crow=parsva bakasana,tortoise=kurmasana,bird of paradise=svarga dvijasana,compass=parivrtta surya yantrasana,gate=parighasana,legs up the wall=viparita karani,half frog,revolved triangle,head to knee=janu sirsasana,wide-legged forward bend=prasarita padottanasana,knees to chest=apanasana,puppy=uttana shishosana,rabbit=sasangasana,feathered peacock=pincha mayurasana=forearm stand,shooting bow=akarna dhanurasana=archer,hand to big toe=utthita hasta padangusthasana,cradle,yogi squat,marichi's pose=marichyasana,sleeping swan,mermaid,sugarcane,horse=vatayanasana,cockerel=rooster=kukkutasana,shoulder pressing pose=bhujapidasana,elephant trunk,sage koundinya=koundinyasana,big toe pose=padangusthasana,gorilla=padahastasana,lion=simhasana,crocodile=makarasana,sleeping yogi=yoganidrasana,destroyer of the universe=bhairavasana,little thunderbolt=laghu vajrasana,thunderbolt=vajrasana,supine twist,grasshopper=dragonfly=maksikanagasana,chin stand=ganda bherundasana,embryo=garbha pindasana
 visvamitrasana=pose dedicated to visvamitra
 
-everyday | Name something with a zipper
+everyday | Name something with a zipper | storm
 jacket=coat,jeans,backpack,pants=trousers,hoodie
 suitcase=luggage,tent,purse=handbag=bag
 sleeping bag,dress,boots=boot,wallet,pencil case,skirt,shorts,duffel bag=gym bag,sweater=jumper=sweatshirt,lunch box=lunch bag
@@ -527,7 +527,7 @@ wetsuit,onesie,jumpsuit,garment bag,makeup bag=toiletry bag=wash bag,cushion=pil
 spacesuit,body bag,hazmat suit,baby sleep sack=sleep sack,tote,pop-up canopy=gazebo,binder,cd case=cd wallet,bean bag=beanbag,sofa cover=couch cushion=sofa cushion,catsuit,leather jacket,corset,romper,chaps,golf bag,diaper bag=nappy bag,cooler bag=cooler,car seat cover=seat cover,convertible roof=convertible top,flight suit,fencing jacket,camera bag,violin case,stroller cover=pram=stroller,motorcycle suit=racing suit,cargo pants,leggings,tennis bag,jewelry case=jewellery case,sewing kit,shoe bag,ziploc bag=ziploc=freezer bag,costume=mascot costume,straitjacket,bivvy=bivy sack,dry suit=drysuit,greenhouse cover=greenhouse,mosquito net,punching bag
 bouncy castle
 
-everyday | Name something that has teeth but can't bite
+everyday | Name something that has teeth but can't bite | storm
 comb,saw,zipper=zip,gear=cog
 fork,key,rake
 chainsaw,hairbrush=brush,dentures=false teeth,skull,statue
@@ -535,7 +535,7 @@ bear trap=trap,bread knife=serrated knife=knife,hacksaw,sprocket,jack-o'-lantern
 pinking shears,ratchet,rack and pinion=rack,rotary cutter,garden fork,harrow,tiller=rototiller,crampon,ice skate toe pick=toe pick=ice skate=figure skate,tape dispenser,cling film box=foil box=cling film dispenser,timing belt,chainring=bicycle chainring,cassette=bike cassette,leaf=dandelion=leaves,pliers,wrench=pipe wrench,file,rasp,paper shredder=shredder,winch,clockwork=clock=watch,meat tenderizer,trowel=notched trowel,cheese grater=grater,music box comb,winding gear,worm gear,dental mould=dental model=dental mold,typodont,denture,mannequin,mask=halloween mask,wind-up teeth=chattering teeth,crocodile clip=alligator clip,plastic knife,steak knife,pizza cutter,escalator=escalator step,flea comb=nit comb,plow=plough,backhoe,ski binding,hole punch,loom reed,cog railway=rack railway,screw,starter ring=flywheel,castle=battlements
 music box
 
-everyday | Name something that comes in pairs
+everyday | Name something that comes in pairs | storm
 shoes=shoe,socks=sock,gloves=glove,earrings=earring,eyes=eye
 twins=twin,scissors,chopsticks=chopstick
 pants=trousers,glasses=spectacles,boots,ears=ear,hands=hand,feet=foot,jeans,dice=die,mittens=mitten,legs=leg,arms=arm,lungs=lung,kidneys=kidney,headphones=earbuds=airpods,sunglasses,shorts,sneakers=trainers
@@ -543,7 +543,7 @@ skis=ski,ice skates=skates=roller skates,cufflinks=cufflink,tweezers,pliers,bino
 maracas,castanets,stilts=stilt,ballet shoes=pointe shoes,oars=oar=paddles,shin guards=shin pads=shin pad,knee pads=elbow pads,stirrups=stirrup,saddlebags=panniers=saddlebag,swim fins=flippers=fins,ski poles=trekking poles=ski pole,chromosomes=chromosome,base pairs=dna=dna bases,electrons=electron,antlers=antler,tusks=tusk,ovaries=ovary,testicles=testicle=balls,shears,clogs,lovebirds=lovebird,parentheses=brackets=quotation marks,magnetic poles=poles,parents=couple,shoelaces=shoelace=laces,ear plugs=earplugs=earplug,bicycle pedals=pedals,stereo speakers,cherries,double doors=saloon doors,goalposts=goal posts=goals,epaulettes=epaulette,spurs=spur,snowshoes=snowshoe,tonsils=tonsil,suspenders=braces,shoulder pads,figure skaters=pairs skaters,bongos=bongo,forceps,calipers,tongs,nunchucks=nunchaku,tennis partners=doubles partners,wedding rings=rings,adrenal glands=adrenal gland,breasts=boobs,cheeks=cheek,elbows=elbow,thumbs=thumb,shoulders=shoulder,jumper cables,tassels,castors,swans,pistols=dueling pistols,pigtails=pigtail
 quantum entangled particles=entangled particles
 
-everyday | Name something that spins
+everyday | Name something that spins | storm
 wheel,top=spinning top,fan,earth=globe=world,record=vinyl=lp
 ballerina=dancer,washing machine,fidget spinner
 merry-go-round=carousel=roundabout,windmill,dreidel,propeller=helicopter blade=helicopter=rotor,planet,basketball,roulette wheel=roulette,ferris wheel,cd=dvd=compact disc,ceiling fan,tornado,tire=tyre
@@ -559,7 +559,7 @@ tricycle,tandem=tandem bike,moped=vespa,atv=quad bike=quad=four wheeler,segway,s
 penny-farthing,monorail,funicular,dog sled=dogsled,luge,bobsled=bobsleigh,banana boat,yak,water buffalo=buffalo,zebra,sheep=ram,pig,giraffe,ox,reindeer,whale,turtle=tortoise,seahorse,hippogriff,griffin,pegasus,centaur,space hopper=hoppity hop,pogo stick,rocking horse,hobby horse,motorized suitcase,sandworm,rodeo bronco=bronco,moving walkway=travelator,longboard,bodyboard=boogie board,paddleboard=stand up paddleboard,wakeboard,kiteboard=kitesurf,windsurfer=windsurf board,hang glider,paraglider,jet pack=jetpack,space shuttle=rocket=spaceship,submarine,hydrofoil,hovercraft,airboat,rollerblades=roller skates,recumbent bike=recumbent,sidecar,bmx,mountain bike,dirt bike,trike,exercise bike=peloton,mustang,shetland pony,stagecoach,sulky,horse and buggy=buggy,chariot,palanquin=sedan chair=litter,handcar,dune buggy,combine harvester=combine,forklift,steamboat=paddle steamer,hay ride=hayride=hay wagon,log flume,drop tower,pirate ship,snow tube=inner tube=tube ride,sandboard,velociraptor=dinosaur,goat,cow,falkor,appa,chocobo,yoshi,warg,bantha,tauntaun,dumbwaiter,pedalo=swan boat
 paternoster
 
-everyday | Name something you might find in a glove compartment
+everyday | Name something you might find in a glove compartment | storm
 gloves=glove,registration=car registration,napkins=napkin=tissues=kleenex,insurance=insurance card=insurance papers,manual=owner's manual=car manual
 map=maps=atlas,sunglasses,gun=pistol
 pen=pens=pencil,flashlight=torch,gum=chewing gum,phone charger=charger=cable=usb cable,tire gauge=tyre gauge=pressure gauge,hand sanitizer=sanitizer,receipts=receipt,mints=mint=tic tacs,change=coins=money=cash,first aid kit,parking ticket=ticket=tickets,masks=mask=face mask
@@ -567,7 +567,7 @@ ketchup packets=ketchup=sauce packets=condiments,cds=cd,lotion=hand cream,lip ba
 fuses=fuse,window breaker=escape hammer=seatbelt cutter,wheel lock key=lug nut key=locking wheel nut,cassette=cassettes=tapes,aux cord,bluetooth adapter,tweezers=nail clippers,nail file,pepper spray=mace,road flare=flare,whistle,duct tape=tape,zip ties,rubber bands,safety pins,sewing kit,dog bags=poop bags,dog treats,golf tees=golf ball,fishing license,library card,business cards=business card,sticky notes=post-its,shopping bag=plastic bag=bags,shopping list,love letter=letter,photo=photographs=photos,rosary,rabbit's foot=lucky charm,dead spider=spider,crumbs,old french fries=french fries=fries,alcohol=whiskey=flask,breathalyzer=breathalyser,passport,birth certificate,speeding ticket,bill of sale=title=car title,accident report form,inspection certificate=mot certificate,warning triangle,reflective vest=hi vis vest,cloth=microfiber cloth=rag,tire repair kit,bulb=spare bulb,earplugs=headphones=earbuds,calculator,tape measure,toothpicks=toothpick,toothbrush=toothpaste,eye drops,makeup=lipstick=mascara,mirror,bottle opener=corkscrew,playing cards,diary=mileage log=logbook,parking disc,trolley coin=trolley token,stamps,camera=disposable camera,yo-yo,crayons=crayon,toy=toy car=mcdonald's toy,hand warmers,walkie talkie,compass
 driving gloves
 
-everyday | Name a car brand that isn't American
+everyday | Name a car brand that isn't American | storm
 toyota,honda,bmw,mercedes-benz=mercedes=benz,ferrari
 audi,volkswagen=vw,lamborghini
 porsche,nissan,hyundai,kia,mazda,subaru,volvo,lexus,jaguar,bentley,rolls-royce,land rover=range rover,mini=mini cooper,mitsubishi,fiat
@@ -575,7 +575,7 @@ acura,infiniti,suzuki,maserati,bugatti,aston martin,alfa romeo,mclaren,peugeot,r
 seat,opel,vauxhall,dacia,lancia,koenigsegg,pagani,scion,daewoo,daihatsu,tata,mahindra,lada,geely,great wall=gwm,cupra,mg,morgan,rover,austin,austin-healey,triumph,hillman,reliant,tvr,caterham,ariel,alpine,ds,simca,panhard,delahaye,abarth,iveco,de tomaso,autobianchi,wiesmann,maybach,borgward,trabant,wartburg,nsu,dkw,rimac,zastava=yugo,tatra,moskvitch,gaz,uaz,volga,ssangyong=kg mobility,samsung=renault samsung,datsun,mitsuoka,holden,chery,nio,xpeng,li auto,saic,wuling,haval,hongqi,zeekr,lynk and co,xiaomi,faw,changan,maruti=maruti suzuki,hindustan,force,proton,perodua,vinfast,togg,ineos,noble,bristol,jensen,riley,wolseley,singer,sunbeam,daimler,spyker,donkervoort,gumpert,brabus,alpina,ruf,facel vega,hispano-suiza,pegaso,isotta fraschini,matra,talbot,venturi,ligier,microcar,aixam,man,scania,omoda,jaecoo,leapmotor,messerschmitt,isetta,goggomobil
 bond
 
-everyday | Name a brand with an animal in its logo
+everyday | Name a brand with an animal in its logo | storm
 puma,lacoste,ferrari,twitter,jaguar
 red bull,lamborghini,duolingo
 firefox=mozilla firefox,wwf=world wildlife fund,playboy,ram=dodge ram=dodge,dove,peugeot,penguin=penguin books=puffin,american eagle=american eagle outfitters,angry birds,porsche,ford mustang=mustang,bacardi,nbc,geico
@@ -599,7 +599,7 @@ grape-nuts,golden grahams,cookie crisp,corn pops,count chocula,honeycomb,golden 
 franken berry=frankenberry,boo berry=booberry,fruit brute,yummy mummy=fruity yummy mummy,kashi=kashi golean,puffins=barbara's puffins,magic spoon,waffle crisp,quisp,king vitaman,product 19,basic 4,fiber one,oatmeal squares=quaker oatmeal squares,cracklin' oat bran,great grains,smart start,oatmeal crisp,mueslix,just right,start,golden nuggets,curiously cinnamon=cinnamon grahams,ricicles,sugar puffs=honey monster puffs,oatibix,ready brek,country crisp,jordan's,dorset cereals,alpen,fruit n fibre=fruit and fibre,clusters,lion cereal=lion,nesquik,chocapic,cini minis,milo,nutri-grain,vita brits,weet-bix,sultana bran,ezekiel=ezekiel 4:9,catalina crunch,three wishes,love grown,heritage flakes,koala crisp,gorilla munch,panda puffs,leapin' lemurs,mighty bites,berry berry kix,berry kix,nerds cereal=nerds,donkey kong crunch,pac-man cereal=pac-man,smurf-berry crunch,mr t cereal=mr t,c-3po's=c3pos,urkel-os=urkelos,ice cream cones,rice krispies treats cereal,twinkies cereal,sprinkles cookie crisp,hidden treasures,oj's,cinnamon life,frosted cheerios,multigrain cheerios=multi grain cheerios,chocolate cheerios,apple cinnamon cheerios,cinnamon chex,vanilla chex,blueberry chex,chocolate chex,wheat chex,pops,marshmallow mateys=malt-o-meal,cream of wheat,grits,shredded spoonfuls,uncle sam,kaboom,crispy wheats n raisins,sir grapefellow,baron von redberry,circus fun,dunkaroos,cupcake pebbles,pumpkin spice cheerios
 freakies
 
-everyday | Name a social network or messaging app, living or dead
+everyday | Name a social network or messaging app, living or dead | storm
 instagram,facebook,tiktok,twitter=x,snapchat
 myspace,vine,reddit
 youtube,whatsapp,linkedin,discord,tumblr,pinterest,facebook messenger=messenger,telegram,threads,bluesky,bereal,skype
@@ -607,7 +607,7 @@ wechat,signal,twitch,msn messenger=msn=windows live messenger,aim=aol instant me
 icq,livejournal,orkut,weibo=sina weibo,qq=tencent qq,qzone,douyin,kuaishou,xiaohongshu=rednote=red note,kakaotalk=kakao,zalo,vk=vkontakte=vkontacte,odnoklassniki=ok.ru,xing,strava,letterboxd,goodreads,last.fm,deviantart,digg,delicious,stumbleupon,fark,slashdot,4chan,something awful,gab,gettr,minds,mewe,ello,peach,path,google wave,google buzz,houseparty,dubsmash,triller,lemon8,yahoo messenger=yahoo,bbm=blackberry messenger,xanga,piczo,hi5,tagged,sixdegrees=six degrees,classmates=classmates.com,friends reunited,club penguin,habbo=habbo hotel,neopets,gaia online,second life,imvu,ravelry,untappd,hive social=hive,post news,cohost,pillowfort,diaspora,lemmy,misskey,pixelfed,matrix=element,session,threema,wire,wickr,imo,hike,marco polo,microsoft teams=teams,google chat,google meet,meerkat,yo,secret,whisper,ask.fm,formspring,curious cat=curiouscat,ngl,sarahah,tbh,gas,poparazzi,dispo,locket=locket widget,lapse,weverse,vlive,amino,renren,douban,tieba,mixi,ameba,gree,cyworld,studivz,skyrock=skyblog,tuenti,hyves,nasza klasa,draugiem,iwiw,taringa,sharechat,koo,moj,geocities,theglobe,friendfeed,plurk,pownce,jaiku,dodgeball,gowalla,ping=itunes ping,color,app.net=app net,airtime,noplace,sora,spill
 makeoutclub
 
-everyday | Name a famous dog, real or fictional
+everyday | Name a famous dog, real or fictional | storm
 snoopy,scooby-doo,lassie,clifford=clifford the big red dog,toto
 air bud=buddy,pluto,goofy
 beethoven,marley,bluey,bolt,hachiko=hachi,balto,old yeller,santa's little helper,scrappy-doo,brian griffin=brian,courage=courage the cowardly dog,pongo,perdita,blue,lady,tramp,odie,doge=kabosu,dug,slinky dog=slinky,laika,rin tin tin,cujo,fluffy,marmaduke
@@ -615,7 +615,7 @@ gromit,jake=jake the dog,benji,hooch,bingo,frank the pug=frank,copper,max,mcgruf
 greyfriars bobby,togo,strelka,belka,bullseye,checkers,fala=falla,stubby=sergeant stubby,smoky,barry,montmorency,timmy,snowy=milou,dogmatix=idefix,rowlf=rowlf the dog,tock,dogtanian,fly,rex=inspector rex,wellard,roly,schmeichel,hairy maclary,bouncer,nana,einstein,verdell,skip=my dog skip,winn-dixie=because of winn-dixie,white fang,buck,bull's-eye,cafall,garm,laelaps,maera,crab,flush,boatswain,peps,pickles,uggie,moose,terry,higgins,strongheart,pal,handsome dan,uga,smokey,reveille,bamse,gelert,just nuisance,red dog,dog on the tuckerbox,shep,owney,igloo,chips,conan,cairo,cupid,sunny,buddy clinton,millie,barney bush,major,champ,commander,him,her,king timahoe,rob roy,heidi,susan,dookie,muick,sandy,holly,willow,seaman,maida,dynomutt,hong kong phooey,mumbly,augie doggie,doggie daddy,mr peabody=peabody,underdog,scamp,trusty,jock,rowdy,dodger,rita,georgette,percy,little brother,chief,rolly,patch,lucky,dante,russell,alpha,beta,gamma,vincent,jack,bear,stella,seymour=seymour asses,brandy,charlie b barkin=charlie barkin=charlie,itchy=itchy itchiford,carface,martha=martha speaks,ribsy,henry's dog mudge=mudge,biscuit,sounder,old dan,little ann,ripper,trouble,jip,diogenes,nop,gnasher,gnipper,pilot,gaspode,dogmeat,d-dog=dd,barkspawn,rush,amaterasu,koromaru,repede,torgal,boney,duck hunt dog=duck hunt,poochy,polterpup
 garryowen
 
-everyday | Name a superhero who can't fly
+everyday | Name a superhero who can't fly | storm
 batman,spider-man=spiderman,captain america,hulk=the hulk=incredible hulk,the flash=flash
 wolverine,black panther,deadpool
 black widow,hawkeye,robin,aquaman,ant-man,daredevil,batgirl,catwoman,mr incredible,elastigirl,green arrow,cyclops,dash,violet=violet parr,the thing=thing,mr fantastic=reed richards
@@ -623,7 +623,7 @@ nightwing,punisher=the punisher,luke cage,jessica jones,iron fist,moon knight,sh
 the question=question,elongated man,huntress,mister terrific=mr terrific,wildcat,jay garrick,impulse=bart allen,spoiler=stephanie brown,orphan=cassandra cain,red hood=jason todd,oracle,speedy,vixen,congo bill,metamorpho,atom=the atom,sandman=wesley dodds,hourman,doctor mid-nite=dr mid-nite,swamp thing,john constantine=constantine,animal man,robotman,elasti-girl=elasti-woman,crazy jane,nite owl,ozymandias,silk spectre,the shadow=shadow,the phantom=phantom,the spirit=spirit,dick tracy,judge dredd,tank girl,witchblade,the crow=crow,savage dragon,the maxx,mockingbird,echo,elektra,misty knight,colleen wing,white tiger,squirrel girl,speedball,tigra,shroud,cloak,dagger,hercules,black knight,quake=daisy johnson,agent venom=venom,madrox=multiple man=jamie madrox,forge,bishop,cable,domino,longshot,jubilee,dazzler,emma frost,iceman,boom-boom,cypher,wolfsbane,magik,x-23=laura kinney,daken,puck,sasquatch,shaman,patriot,kate bishop,stature=cassie lang,scarlet spider=ben reilly,prowler,silk=cindy moon,spider-ham=peter porker,spider-man noir,silver sable,union jack,spitfire,blazing skull,mr furious,the shoveler=shoveler,the bowler=bowler,the blue raja=blue raja,invisible boy,the spleen=spleen,big daddy,red mist,eraserhead=eraser head,froppy=tsuyu asui,red riot=kirishima,todoroki=shoto todoroki,mumen rider,rena rouge,carapace,sharkboy,mystery men,freakazoid,american maid,die fledermaus,toxic avenger=toxie,defendor,crimson bolt,super
 matter-eater lad
 
-everyday | Name a movie with a number in the title
+everyday | Name a movie with a number in the title | storm
 101 dalmatians=one hundred and one dalmatians,ocean's eleven=ocean's 11,toy story 2=toy story 3=toy story 4=toy story,fantastic four=the fantastic four,12 angry men=twelve angry men
 21 jump street,the sixth sense,se7en=seven
 300,10 things i hate about you,2001 a space odyssey=2001,apollo 13,the 40-year-old virgin=40 year old virgin,127 hours,8 mile,13 going on 30,12 years a slave,home alone 2,terminator 2,50 first dates,snow white and the seven dwarfs,1917,three men and a baby,22 jump street,shrek 2
@@ -639,7 +639,7 @@ wham,erasure,eurythmics,europe,poison,ratt,warrant,cinderella,extreme,asia,yes,k
 steps,exo,twice,seventeen,enhypen,aespa,newjeans,itzy,mamamoo,bigbang,shinee,astro,winner,ateez,fugees,salt-n-pepa,aqua,vengaboys,m83,mgmt,beirut,interpol,spoon,wilco,low,television,wire,x,fear,rancid,nofx,pennywise,lagwagon,thursday,thrice,underoath,cream,traffic,free,bread,america,badfinger,hawkwind,focus,can,neu,faust,camel,marillion,caravan,gong,magma,squeeze,madness,ultravox,visage,yazoo=yaz,sparks,roxette,ladytron,goldfrapp,stereolab,slowdive,ride,lush,mogwai,tortoise,slint,earth,sunn=sunn o))),boris,sleep,kyuss,clutch,helmet,melvins,mudhoney,soundgarden,silverchair,ween,cake,phish,moe,lettuce,khruangbin,parcels,jungle,alvvays,wednesday,geese,boygenius,muna,pentatonix,labelle,chic,parliament,funkadelic,cameo,zapp,mandrill,war,santana,redbone,ambrosia,bananarama,berlin,animotion,nena,trio,scorpions,accept,helloween,venom,bathory,mayhem,emperor,death,obituary,cynic,atheist,brujeria,mana,molotov,aventura,menudo,rbd,timbiriche,kneecap,clannad,horslips,runrig,capercaillie,pentangle,planxty,stars,metric,sloan,rheostatics,alabama,sugarland,whitesnake,rainbow,ufo,saxon,sweet,slade,mud,smokie,showaddywaddy,gwar,mudvayne,sevendust,loathe,turnstile,converge,neurosis,isis,pelican,botch,ministry,laibach,swans
 hoobastank
 
-culture | Name a US president who served one term or less
+culture | Name a US president who served one term or less | storm
 jimmy carter=carter,john f kennedy=jfk=kennedy=john kennedy,joe biden=biden
 george h w bush=george bush senior=george bush sr=hw bush=bush senior,gerald ford=ford,john adams
 herbert hoover=hoover,william howard taft=taft=william taft
@@ -663,7 +663,7 @@ howl's moving castle,princess mononoke,ponyo,kiki's delivery service,akira,your 
 grave of the fireflies,castle in the sky,nausicaa=nausicaa of the valley of the wind,porco rosso,the wind rises,the boy and the heron=boy and the heron,arrietty=the secret world of arrietty,the cat returns,whisper of the heart,the tale of the princess kaguya=princess kaguya,when marnie was there,pom poko,only yesterday,from up on poppy hill,tales from earthsea,ocean waves,my neighbors the yamadas,perfect blue,paprika,millennium actress,tokyo godfathers,ghost in the shell,ninja scroll,metropolis,steamboy,redline,wolf children,the girl who leapt through time=girl who leapt through time,summer wars,mirai,belle,the boy and the beast,a silent voice,weathering with you,suzume,5 centimeters per second=5 centimetres per second,the garden of words=garden of words,look back,inu-oh,promare,the first slam dunk=first slam dunk,ne zha=nezha,ne zha 2=nezha 2,persepolis,the triplets of belleville=triplets of belleville=belleville rendez-vous,the illusionist,ernest and celestine,my life as a zucchini=my life as a courgette,i lost my body,fantastic planet,loving vincent,the breadwinner=breadwinner,song of the sea,the secret of kells=secret of kells,wolfwalkers,paranorman,kubo and the two strings=kubo,the boxtrolls=boxtrolls,missing link,anomalisa,waltz with bashir,flee,mary and max,memoir of a snail,yellow submarine,watership down,the plague dogs,when the wind blows,the snowman,the last unicorn=last unicorn,the secret of nimh=secret of nimh,thumbelina,the pebble and the penguin,rock-a-doodle,a troll in central park,titan ae,quest for camelot,the swan princess=swan princess,cats don't dance,ferngully=ferngully the last rainforest,once upon a forest,we're back=we're back a dinosaur's story,fievel goes west,the thief and the cobbler=thief and the cobbler,heavy metal,wizards,fritz the cat,american pop,fire and ice,the phantom tollbooth=phantom tollbooth,gay purr-ee,gulliver's travels,a boy named charlie brown,the peanuts movie=peanuts movie,the rugrats movie=rugrats movie,beavis and butt-head do america,jimmy neutron=jimmy neutron boy genius,barnyard,hoodwinked,igor,planet 51,9,the tale of despereaux=tale of despereaux,legend of the guardians,turbo,epic,mr peabody and sherman,home,penguins of madagascar,abominable,spies in disguise,ferdinand,the angry birds movie=angry birds movie=angry birds,sing 2,trolls world tour,orion and the dark,ruby gillman teenage kraken=ruby gillman,dog man,leo,nimona,vivo,wish dragon,over the moon,the willoughbys,the sea beast=sea beast,next gen,entergalactic,the house,guillermo del toro's pinocchio=pinocchio,wendell and wild,the magician's elephant,robot dreams,chico and rita,wrinkles,shaun the sheep movie=shaun the sheep,early man,the pirates band of misfits=pirates band of misfits,arthur christmas,vengeance most fowl,food fight=foodfight!,norm of the north,pokemon the first movie=pokemon,digimon the movie=digimon,the adventures of prince achmed=adventures of prince achmed,transformers one,transformers the movie,my little pony the movie=my little pony,the care bears movie=care bears,the brave little toaster=brave little toaster,batman mask of the phantasm=mask of the phantasm,beowulf,the adventures of tintin=adventures of tintin=tintin,final fantasy the spirits within=final fantasy,the end of evangelion=end of evangelion,cowboy bebop the movie=cowboy bebop,vampire hunter d,sword of the stranger,the wolf house,mad god,funan,marona's fantastic tale,away,it's such a beautiful day
 angel's egg
 
-nature | Name a flower that's also a person's first name
+nature | Name a flower that's also a person's first name | storm
 rose,lily,daisy,violet
 iris,jasmine,poppy
 heather,lavender,marigold,dahlia,magnolia
@@ -727,7 +727,7 @@ armenia,azerbaijan,albania
 andorra,angola
 antigua and barbuda=antigua
 
-world | Name a country that starts with G
+world | Name a country that starts with G | storm
 germany
 greece
 guatemala,ghana,georgia
@@ -759,7 +759,7 @@ sudan,libya,syria,qatar,yemen,nepal
 malta,samoa,tonga,niger,gabon,benin,palau
 nauru
 
-world | Name a country with exactly six letters in its name
+world | Name a country with exactly six letters in its name | storm
 canada,mexico
 france,brazil,russia
 greece,sweden,norway,poland,israel,turkey=turkiye,serbia,panama
@@ -767,7 +767,7 @@ uganda,rwanda,jordan,kuwait,taiwan,cyprus,monaco,latvia,kosovo
 belize,angola,zambia,gambia,guinea,malawi,guyana,bhutan,brunei
 tuvalu
 
-world | Name a country with a double letter in its name
+world | Name a country with a double letter in its name | storm
 russia
 greece
 morocco,philippines,andorra
@@ -775,7 +775,7 @@ cameroon,sierra leone,seychelles
 guinea-bissau,saint kitts and nevis=st kitts and nevis=st kitts
 marshall islands
 
-world | Name a country with the letter Y in its name
+world | Name a country with the letter Y in its name | storm
 germany,italy
 egypt,norway
 kenya,turkey=turkiye,malaysia,hungary,uruguay
@@ -799,7 +799,7 @@ honduras,el salvador,nicaragua,bahamas,barbados,trinidad and tobago=trinidad
 belize,grenada,saint lucia=st lucia,antigua and barbuda=antigua,dominica,saint kitts and nevis=st kitts and nevis=st kitts
 saint vincent and the grenadines=st vincent and the grenadines=st vincent
 
-world | Name a country in Africa that starts with a letter from A to G
+world | Name a country in Africa that starts with a letter from A to G | storm
 egypt,ethiopia
 ghana,algeria
 democratic republic of the congo=dr congo=drc=congo,cameroon,chad,angola,botswana,gambia
@@ -807,7 +807,7 @@ guinea,eritrea,djibouti,burundi,gabon,benin
 burkina faso,central african republic=car,equatorial guinea,guinea-bissau,eswatini=swaziland,cape verde=cabo verde
 comoros
 
-world | Name a country in Africa that starts with a letter from M to Z
+world | Name a country in Africa that starts with a letter from M to Z | storm
 south africa,nigeria
 morocco,somalia
 sudan,tunisia,uganda,rwanda,tanzania,zimbabwe,madagascar
@@ -815,7 +815,7 @@ senegal,mali,niger,zambia,mozambique,namibia,sierra leone
 malawi,south sudan,togo,mauritania,mauritius,seychelles,republic of the congo=congo brazzaville
 sao tome and principe=sao tome
 
-world | Name a capital city in Asia
+world | Name a capital city in Asia | storm
 beijing,tokyo,new delhi=delhi
 moscow,jerusalem,tehran,baghdad
 seoul,pyongyang,bangkok,hanoi,ankara,riyadh,islamabad,kabul,jakarta,manila,singapore,kuala lumpur,damascus
@@ -823,7 +823,7 @@ beirut,amman,abu dhabi,doha,kuwait city,sanaa,kathmandu,dhaka,colombo=sri jayawa
 astana=nur-sultan,tashkent,tbilisi,yerevan,baku,nicosia,muscat,manama,male,thimphu,bandar seri begawan,dili,ashgabat,bishkek
 dushanbe
 
-world | Name a capital city in Africa
+world | Name a capital city in Africa | storm
 cairo,pretoria=cape town=bloemfontein,abuja
 nairobi,rabat,addis ababa,accra
 mogadishu,khartoum,tripoli,algiers,tunis,kampala,kigali,dodoma,harare,antananarivo,kinshasa,dakar,yaounde,yamoussoukro=abidjan,bamako
@@ -831,7 +831,7 @@ niamey,n'djamena,luanda,lusaka,maputo,windhoek,gaborone,freetown,monrovia,banjul
 libreville,lome,porto-novo,ouagadougou,nouakchott,port louis,victoria,bangui,brazzaville,malabo,bissau,maseru,mbabane=lobamba,praia,moroni
 sao tome
 
-world | Name a capital city in the Americas
+world | Name a capital city in the Americas | storm
 washington dc=washington,ottawa
 mexico city,brasilia,buenos aires
 havana,kingston,bogota,lima,santiago,caracas,port-au-prince,santo domingo,san jose
@@ -839,7 +839,7 @@ panama city,guatemala city,tegucigalpa,san salvador,managua,quito,la paz=sucre,m
 bridgetown,port of spain,belmopan,georgetown,paramaribo,saint george's,castries,saint john's,roseau,basseterre
 kingstown
 
-world | Name a national capital that starts with B
+world | Name a national capital that starts with B | storm
 beijing,berlin
 brasilia,buenos aires
 bern=berne,baghdad,bangkok,bogota,brussels,budapest
@@ -847,7 +847,7 @@ bucharest,belgrade,beirut,baku,bratislava,bridgetown,belmopan
 bamako,banjul,bangui,brazzaville,bissau,bandar seri begawan,bishkek
 basseterre
 
-world | Name a national capital with five or fewer letters
+world | Name a national capital with five or fewer letters | storm
 paris,rome
 tokyo,cairo,oslo
 bern=berne,kyiv=kiev,seoul,hanoi,lima,abuja,rabat,kabul,sofia
@@ -855,7 +855,7 @@ quito,la paz=sucre,accra,tunis,amman,doha,sanaa,dhaka,baku,riga
 minsk,vaduz,suva,apia,dakar,juba,lome,praia,male,dili
 yaren
 
-world | Name a US state with exactly eight letters
+world | Name a US state with exactly eight letters | storm
 illinois
 colorado
 michigan,virginia,missouri
@@ -887,7 +887,7 @@ mississippi,wisconsin,missouri,kentucky
 wyoming,new mexico,connecticut
 vermont
 
-world | Name a US state capital that starts with a letter from A to D
+world | Name a US state capital that starts with a letter from A to D | storm
 austin,boston
 albany,denver
 atlanta,columbus,baton rouge,annapolis
@@ -895,7 +895,7 @@ des moines,boise,carson city,columbia
 charleston,concord,augusta,bismarck,cheyenne
 dover
 
-world | Name a US state capital that starts with a letter from M to Z
+world | Name a US state capital that starts with a letter from M to Z | storm
 sacramento,phoenix
 nashville,salt lake city
 tallahassee,santa fe,saint paul=st paul,madison,olympia
@@ -903,7 +903,7 @@ salem,springfield,oklahoma city,richmond,raleigh
 trenton,providence,topeka,montgomery,montpelier
 pierre
 
-nature | Name a chemical element that ends in -ium
+nature | Name a chemical element that ends in -ium | storm
 helium,sodium,calcium,potassium,uranium
 titanium,lithium,magnesium,plutonium,radium,chromium
 beryllium,palladium,einsteinium,barium,polonium,cadmium,selenium,cesium=caesium,strontium,francium,gallium,germanium,vanadium,americium,californium,iridium,rubidium,thorium,zirconium,scandium,osmium
@@ -911,7 +911,7 @@ curium,nobelium,rhodium,indium,europium,neodymium,yttrium,tellurium,thallium,nio
 bohrium,seaborgium,copernicium,darmstadtium,roentgenium,meitnerium,hassium,dubnium,nihonium,flerovium,moscovium,livermorium,ytterbium,erbium,terbium,gadolinium,samarium,promethium,holmium,dysprosium,thulium,lutetium,praseodymium
 protactinium
 
-nature | Name an element with a one-letter symbol
+nature | Name an element with a one-letter symbol | storm
 hydrogen
 oxygen
 carbon,nitrogen,potassium,uranium
@@ -919,7 +919,7 @@ sulfur=sulphur,phosphorus,iodine,fluorine
 boron,tungsten,vanadium
 yttrium
 
-nature | Name an element that starts with C
+nature | Name an element that starts with C | storm
 carbon
 copper
 calcium,chlorine,cobalt
@@ -927,7 +927,7 @@ chromium,cadmium,cesium=caesium
 californium,curium,cerium
 copernicium
 
-nature | Name an element that starts with S, T, or R
+nature | Name an element that starts with S, T, or R | storm
 silver,sodium
 titanium,tin
 silicon,sulfur=sulphur,radium,radon,tungsten,selenium,strontium
@@ -1007,7 +1007,7 @@ mole,vole,boar,orca=killer whale,tuna,clam,slug,moth,wasp,flea,tick,kite,ibis,ki
 dove,lark,wren,loon,ibex,oryx,kudu,zebu,gaur,paca,hare,pika,rhea,tern
 rook
 
-nature | Name an animal with ten or more letters in its name
+nature | Name an animal with ten or more letters in its name | storm
 grasshopper,salamander
 komodo dragon,wildebeest,rattlesnake
 boa constrictor,black mamba=mamba,chimpanzee=chimp,tasmanian devil,chinchilla,prairie dog,pufferfish,caterpillar
@@ -1015,7 +1015,7 @@ hummingbird,woodpecker,kingfisher,kookaburra,nightingale,road runner=roadrunner,
 sea cucumber,sea anemone,howler monkey,umbrellabird,vampire bat,natterjack toad,yellowjacket,zebra finch,hartebeest
 sidewinder
 
-nature | Name an animal that starts with A
+nature | Name an animal that starts with A | storm
 alligator
 ant
 antelope,anaconda,armadillo
@@ -1031,7 +1031,7 @@ warthog,walrus,wasp,woodpecker
 wren,water buffalo,wahoo,waxwing,weevil
 wobbegong
 
-nature | Name an animal that starts with L
+nature | Name an animal that starts with L | storm
 lion,leopard
 llama,lizard
 lobster,ladybug,lynx
@@ -1055,7 +1055,7 @@ dove,dingo,dugong,dormouse
 dhole,dik-dik,drongo
 dunlin
 
-nature | Name an animal that starts with E or F
+nature | Name an animal that starts with E or F | storm
 elephant,fish
 fox,frog
 eagle,ferret,flamingo,fly,elk
@@ -1087,7 +1087,7 @@ scone=scones,stuffing,seaweed=nori,sauerkraut,stromboli,schnitzel,strudel,shephe
 sundae,shortbread,sweetbreads,spam,scrapple,succotash,swordfish,snapper=red snapper,sea bass,shallot=shallots,scallion=scallions=green onion=spring onion,sunchoke=jerusalem artichoke,salsify,soursop,souvlaki,spanakopita,shakshuka
 sopapilla=sopapillas
 
-world | Name a country that borders Germany
+world | Name a country that borders Germany | storm
 france
 poland
 austria,switzerland
@@ -1095,7 +1095,7 @@ belgium,netherlands=holland
 denmark,czechia=czech republic
 luxembourg
 
-world | Name a country that borders China
+world | Name a country that borders China | storm
 russia
 india
 mongolia,north korea,vietnam,nepal
@@ -1103,7 +1103,7 @@ pakistan,kazakhstan,afghanistan,myanmar=burma
 laos,kyrgyzstan,tajikistan
 bhutan
 
-world | Name a country that borders Russia
+world | Name a country that borders Russia | storm
 ukraine
 china
 finland,north korea,mongolia,norway
@@ -1119,7 +1119,7 @@ costa rica,dominican republic,guatemala,ecuador,panama
 honduras,el salvador,bolivia,uruguay,nicaragua,paraguay
 equatorial guinea
 
-world | Name a city that has hosted the Summer Olympics
+world | Name a city that has hosted the Summer Olympics | storm
 los angeles=la,london
 paris,tokyo
 rio de janeiro=rio,beijing,atlanta,athens,sydney,barcelona
@@ -1215,7 +1215,7 @@ malawi=nyasa,chad,ladoga,nicaragua,maracaibo,balaton,windermere,lake of the ozar
 turkana,volta,onega,vanern,atitlan,chapala,eyre,taupo,wakatipu,wanaka,tonle sap,inle,qinghai,van,issyk-kul,balkhash,aral sea=aral,caspian sea=caspian,dead sea,poyang
 saimaa
 
-world | Name an island in the Caribbean
+world | Name an island in the Caribbean | storm
 jamaica,cuba,puerto rico
 aruba,bahamas,barbados,haiti=hispaniola=dominican republic
 st lucia=saint lucia,trinidad,cayman islands=grand cayman,curacao,grenada,antigua,st thomas=saint thomas,turks and caicos,st barts=saint barthelemy=st barths,st martin=saint martin=st maarten=sint maarten,martinique,guadeloupe
@@ -1231,7 +1231,7 @@ petronas towers,shanghai tower,flatiron building,transamerica pyramid,rialto bri
 trump tower,charles bridge,millau viaduct,mackinac bridge,verrazzano bridge=verrazano-narrows bridge,chesapeake bay bridge,sunshine skyway,forth bridge,oriental pearl tower,burj al arab,akashi kaikyo bridge,oresund bridge,royal gorge bridge,galata tower
 torre glories
 
-world | Name a famous palace, castle, or fortress
+world | Name a famous palace, castle, or fortress | storm
 buckingham palace,versailles,windsor castle
 neuschwanstein,alhambra,edinburgh castle,cinderella castle=disney castle
 tower of london,kremlin,forbidden city,bran castle=dracula's castle,hearst castle,balmoral,kensington palace,louvre,alamo,prague castle,himeji castle,osaka castle,schonbrunn
@@ -1239,7 +1239,7 @@ hampton court,blenheim palace,topkapi palace,winter palace,catherine palace,doge
 highclere castle,leeds castle,warwick castle,stirling castle,dover castle,caernarfon castle,blarney castle,bastille,carcassonne,red fort,amber fort,agra fort,malbork,wawel
 predjama castle
 
-nature | Name a bird of prey or scavenger
+nature | Name a bird of prey or scavenger | storm
 eagle=bald eagle=golden eagle,hawk
 falcon,owl
 vulture,condor,osprey,buzzard,kite,red-tailed hawk,peregrine falcon=peregrine
@@ -1255,7 +1255,7 @@ cockatoo,cockatiel,parakeet,budgie,nightingale,ibis,egret,loon,cormorant,pheasan
 buzzard,mallard,teal,coot,grebe,booby,frigatebird,hornbill,kookaburra,lyrebird,cassowary,rhea,mynah=myna,waxwing,junco,vireo,phoebe,kinglet,roadrunner,killdeer,curlew,snipe,woodcock,rail,bittern,spoonbill,hoopoe,lapwing,avocet,jackdaw,rook,ptarmigan,guinea fowl=guineafowl,shoebill
 shrike
 
-nature | Name a breed of cat
+nature | Name a breed of cat | storm
 siamese,persian,maine coon
 ragdoll,sphynx,bengal,russian blue
 scottish fold,british shorthair,american shorthair,manx,abyssinian,himalayan,burmese,munchkin,norwegian forest,savannah,siberian,birman,cornish rex
@@ -1263,7 +1263,7 @@ devon rex,turkish angora=angora,egyptian mau,turkish van,exotic shorthair,americ
 somali,selkirk rex,singapura,oriental shorthair=oriental,toyger,laperm,snowshoe,ragamuffin,havana brown,american wirehair,nebelung,pixie-bob,peterbald,lykoi
 kurilian bobtail
 
-nature | Name a breed or type of horse
+nature | Name a breed or type of horse | storm
 mustang,clydesdale,arabian
 pony=shetland pony=shetland,thoroughbred,quarter horse=american quarter horse
 appaloosa,palomino,paint,shire,friesian,percheron,draft horse,morgan,belgian,andalusian,lipizzaner=lipizzan,pinto
@@ -1279,7 +1279,7 @@ earwig,silverfish,katydid,damselfly,horsefly,mayfly,weevil,dung beetle,yellow ja
 assassin bug,leafhopper,treehopper,froghopper=spittlebug,thrips,antlion,caddisfly,stonefly,botfly,tsetse fly,boll weevil,emerald ash borer,lanternfly,velvet ant,rove beetle,whirligig beetle,snakefly,scorpionfly
 webspinner
 
-nature | Name a rodent
+nature | Name a rodent | storm
 rat,mouse
 squirrel,hamster,guinea pig
 beaver,gerbil,chipmunk,porcupine,groundhog=woodchuck,gopher,prairie dog,chinchilla,capybara
@@ -1287,7 +1287,7 @@ vole,muskrat,lemming,nutria=coypu,dormouse,marmot,agouti,degu,jerboa
 naked mole rat=mole rat,kangaroo rat,flying squirrel,paca,mara=patagonian mara,hutia,springhare,cane rat,gundi
 viscacha=vizcacha
 
-nature | Name a marsupial
+nature | Name a marsupial | storm
 kangaroo,koala
 opossum=possum,wallaby
 wombat,tasmanian devil,sugar glider,bandicoot,quokka,numbat
@@ -1295,7 +1295,7 @@ quoll,bilby,tasmanian tiger=thylacine,potoroo,wallaroo,glider
 cuscus,tree kangaroo,pademelon,dunnart,bettong,marsupial mole
 monito del monte
 
-nature | Name a primate
+nature | Name a primate | storm
 monkey,gorilla
 chimpanzee=chimp,human,orangutan
 baboon,lemur,gibbon,bonobo,marmoset,spider monkey,capuchin,howler monkey,macaque,mandrill
@@ -1343,7 +1343,7 @@ armadillo,gecko,scorpion,mosquito,lion,tiger,red panda,flying squirrel,kiwi,tasm
 toad,nightingale,nightjar=whippoorwill,ocelot,civet,chinchilla,crocodile,snake,bobcat,deer,jaguar,bed bug,earwig,octopus,kakapo,night heron,bilby,gerbil,tapir
 spider
 
-nature | Name an extinct animal
+nature | Name an extinct animal | storm
 dodo,dinosaur=t rex=tyrannosaurus rex=triceratops=stegosaurus=velociraptor,woolly mammoth=mammoth
 saber-toothed tiger=sabertooth=smilodon=saber tooth tiger,megalodon,tasmanian tiger=thylacine
 mastodon,passenger pigeon,great auk,dire wolf,giant sloth=ground sloth=megatherium,moa,quagga,trilobite,pterodactyl=pteranodon=pterosaur,woolly rhino=woolly rhinoceros,steller's sea cow,cave bear
@@ -1367,7 +1367,7 @@ monsoon,tropical storm,cold snap=polar vortex=deep freeze,sleet,waterspout,storm
 whiteout,black ice,atmospheric river,bomb cyclone,squall,gale,acid rain,heavy rain=rain=downpour,firestorm=fire whirl=fire tornado,thundersnow,ball lightning
 graupel
 
-nature | Name a natural disaster that isn't caused by weather
+nature | Name a natural disaster that isn't caused by weather | storm
 earthquake,tsunami=tidal wave
 volcanic eruption=volcano=eruption,landslide
 avalanche,sinkhole,asteroid=meteor=asteroid impact=meteorite,wildfire=forest fire
@@ -1375,7 +1375,7 @@ mudslide=mudflow,solar flare=solar storm=geomagnetic storm,famine,pandemic=epide
 rockslide=rockfall,lahar,pyroclastic flow,geyser eruption=hydrothermal explosion
 limnic eruption
 
-nature | Name a kind of rock
+nature | Name a kind of rock | storm
 granite,limestone,marble
 sandstone,slate,basalt,obsidian
 lava=lava rock,pumice,shale,coal,quartzite,chalk,flint,gneiss,schist,conglomerate,travertine,soapstone
@@ -1383,7 +1383,7 @@ dolomite,chert,gabbro,diorite,andesite,rhyolite,tuff,mudstone,siltstone,breccia,
 serpentinite,anthracite,bauxite,scoria,pegmatite,igneous,sedimentary,metamorphic,dunite,alabaster,porphyry,hornfels
 mylonite
 
-nature | Name a constellation
+nature | Name a constellation | storm
 big dipper=ursa major,orion,little dipper=ursa minor,leo,scorpius=scorpio
 gemini,cassiopeia,taurus,aquarius,pisces,cancer,virgo
 libra,sagittarius,capricornus=capricorn,aries,pegasus,hercules,andromeda,draco,perseus,southern cross=crux,centaurus,canis major,canis minor,cygnus,lyra,hydra,phoenix,aquila,cepheus,corona borealis,bootes,ophiuchus,delphinus,auriga
@@ -1391,7 +1391,7 @@ cetus,lepus,corvus,carina,vela,serpens,lupus,monoceros,eridanus,pavo,tucana,vulp
 coma berenices,sagitta,equuleus,lacerta,scutum,corona australis,piscis austrinus,hydrus,dorado,indus,musca,apus,chamaeleon,octans,mensa,horologium,reticulum,caelum,pyxis,antlia,sextans,norma,circinus,triangulum australe,telescopium
 microscopium
 
-nature | Name a star or a galaxy by name
+nature | Name a star or a galaxy by name | storm
 sun,north star=polaris,milky way
 andromeda=andromeda galaxy,sirius=dog star,betelgeuse,alpha centauri
 proxima centauri,rigel,vega,antares,arcturus,aldebaran,pollux,castor,altair,deneb,canopus,procyon,spica,regulus
@@ -1415,7 +1415,7 @@ palm,calf,brow,gum,lash,lung,vein,bone,sole,lid,butt=rear=bum,cell,iris,ulna,wom
 nape,face,cord,arch,lap,tear,gut,disc,pore,anus,limb,fist,ball,lens,cusp,axon
 coxa
 
-nature | Name a muscle in the human body
+nature | Name a muscle in the human body | storm
 bicep=biceps,tricep=triceps,heart=cardiac muscle=cardiac
 quad=quadriceps=quads,hamstring=hamstrings,glute=gluteus maximus=glutes=gluteus,ab=abs=abdominals=abdominal
 calf=calves=gastrocnemius,pec=pectoral=pecs=pectorals=pectoralis major=pectoralis,deltoid=delt=delts,trapezius=traps=trap,lat=latissimus dorsi=lats,tongue,diaphragm,oblique=obliques,forearm,soleus,rhomboid=rhomboids,hip flexor=iliopsoas=psoas,rotator cuff
@@ -1423,7 +1423,7 @@ groin=adductor=adductors,masseter,sartorius,rectus abdominis,brachialis,brachior
 teres major,teres minor,subscapularis,vastus lateralis,vastus medialis,rectus femoris,biceps femoris,piriformis,pronator teres,gracilis,transverse abdominis,orbicularis oculi,orbicularis oris,buccinator
 stapedius
 
-nature | Name a word for a baby animal
+nature | Name a word for a baby animal | storm
 puppy=pup,kitten,calf
 cub,chick,lamb,foal
 piglet,duckling,tadpole,joey,fawn,kid,gosling,cygnet,fry,owlet,hatchling,kit
@@ -1495,7 +1495,7 @@ olive,lychee=litchi,prune,quince,raisin,pomelo,citron,loquat,longan,durian,yuzu,
 damson,medlar,sloe,ugli,feijoa,salak,acai,noni,pawpaw,jujube,mamey,marula
 bael
 
-kitchen | Name a fruit that's red
+kitchen | Name a fruit that's red | storm
 apple=apples,strawberry=strawberries
 cherry=cherries,raspberry=raspberries,watermelon
 tomato=tomatoes,cranberry=cranberries,pomegranate,grape=grapes=red grapes,plum,red pear=pear,blood orange,dragon fruit=pitaya,red currant=redcurrant=currants=currant
@@ -1503,7 +1503,7 @@ goji berry=goji berries,lychee=litchi,rambutan,peach=nectarine,grapefruit,bell p
 rose hip=rosehip=rose hips,mountain apple,hawthorn berry=haw,crab apple=crabapple,ackee,loganberry,tayberry,salmonberry,rowan berry=rowanberry,jujube
 arbutus=yumberry=yangmei
 
-kitchen | Name a berry
+kitchen | Name a berry | storm
 strawberry=strawberries,blueberry=blueberries,raspberry=raspberries
 blackberry=blackberries,cranberry=cranberries,huckleberry,boysenberry
 gooseberry,elderberry,mulberry,acai=acai berry,goji berry=goji=wolfberry,juniper berry=juniper,holly berry=holly,black raspberry,marionberry,lingonberry,currant=blackcurrant=redcurrant,loganberry
@@ -1511,7 +1511,7 @@ bilberry,dewberry,cloudberry,grape,banana,tomato,salmonberry,chokeberry=aronia,t
 olallieberry,barberry,bearberry,crowberry,thimbleberry,youngberry,jostaberry,partridgeberry,snowberry,maqui=maqui berry,miracle berry=miracle fruit,beautyberry,wineberry
 rowan berry=rowanberry
 
-kitchen | Name a green vegetable
+kitchen | Name a green vegetable | storm
 broccoli,lettuce,spinach
 green beans=green bean=string beans,cucumber,peas=pea,celery
 kale,asparagus,cabbage,zucchini=courgette,brussels sprouts=brussel sprouts,green pepper=bell pepper=pepper,pickle,artichoke,leek=leeks,okra,arugula=rocket,avocado,bok choy=pak choi,collard greens=collards
@@ -1519,7 +1519,7 @@ green onion=scallion=spring onion,swiss chard=chard,jalapeno,edamame,romaine,sno
 savoy cabbage,romanesco,seaweed,kohlrabi,beet greens=beet tops,dandelion greens,tomatillo,fiddleheads=fiddlehead,cactus=nopales=nopal,chayote,samphire,mache=lamb's lettuce,bitter melon,sorrel
 celtuce
 
-kitchen | Name a type of bean
+kitchen | Name a type of bean | storm
 black=black beans,pinto=pinto beans,kidney=kidney beans
 green=green beans=string bean,lima=lima beans=butter bean,baked=baked beans
 jelly bean=jelly=jelly beans,coffee=coffee beans,garbanzo=chickpea=chickpeas=garbanzo beans,soy=soybean=soya bean=edamame,navy=navy beans,refried=refried beans,white=white beans,vanilla=vanilla bean,cocoa=cacao=cocoa bean,mung=mung bean,red=red beans
@@ -1527,7 +1527,7 @@ fava=broad bean=fava bean=broad beans,cannellini=cannellini beans,great northern
 tonka=tonka bean,flageolet,anasazi,tepary,mayocoba=canary=peruano,pigeon pea,lupini=lupin,winged=winged bean,scarlet runner,hyacinth=hyacinth bean,yardlong=long bean=yardlong bean,jumping=mexican jumping bean
 velvet=velvet bean
 
-kitchen | Name a nut or seed people eat
+kitchen | Name a nut or seed people eat | storm
 peanut=peanuts,almond=almonds,cashew=cashews
 walnut=walnuts,pecan=pecans,pistachio=pistachios,sunflower=sunflower seeds=sunflower seed
 macadamia=macadamia nut,pumpkin=pumpkin seeds=pepitas=pumpkin seed,hazelnut=filbert=hazelnuts,chia=chia seeds=chia seed,sesame=sesame seeds=sesame seed,brazil nut=brazil nuts,flax=flaxseed=flax seed=linseed,chestnut=chestnuts,pine nut=pine nuts=pignoli,poppy=poppy seed=poppy seeds,coconut,acorn=acorns
@@ -1559,7 +1559,7 @@ keurig,espresso machine,ice maker,panini press=sandwich press=sandwich maker,can
 food dehydrator=dehydrator,vacuum sealer,electric knife,steamer,range hood=hood=extractor fan,sodastream=soda maker,egg cooker,milk frother=frother,meat grinder,wine cooler=wine fridge,quesadilla maker,fondue pot,rotisserie,yogurt maker,spiralizer,warming drawer
 raclette grill
 
-kitchen | Name a pot, pan, or baking dish
+kitchen | Name a pot, pan, or baking dish | storm
 frying pan=skillet=fry pan,saucepan,cast iron=cast iron skillet=cast iron pan
 wok,baking sheet=cookie sheet=sheet pan=baking tray,stock pot=stockpot=soup pot,muffin tin=cupcake tin=muffin pan
 cake pan=cake tin,casserole dish=casserole,dutch oven,pressure cooker,griddle,crock pot=slow cooker,loaf pan=bread pan=loaf tin,pie pan=pie dish=pie plate=pie tin,roasting pan=roaster,teapot=tea kettle=kettle,saute pan,double boiler=bain marie,coffee pot
@@ -1567,7 +1567,7 @@ bundt pan=bundt,pizza pan=pizza stone,pyrex=glass dish,grill pan,nonstick pan=no
 paella pan=paellera,tart pan=tart tin,tagine=tajine,jelly roll pan,cauldron,sauciere,clay pot=donabe,comal,madeleine pan,rondeau,cocotte,terrine,fish poacher=fish kettle,karahi=kadai,brazier=braiser
 cataplana
 
-kitchen | Name a cut of beef
+kitchen | Name a cut of beef | storm
 ribeye=rib eye,sirloin,filet mignon=filet=tenderloin
 t-bone,brisket,new york strip=strip=strip steak=ny strip
 flank=flank steak,chuck=chuck roast,porterhouse,rump,skirt=skirt steak,round=bottom round=top round,short rib=short ribs=ribs,prime rib=rib roast=rib,tomahawk,ground beef=mince,flat iron
@@ -1575,7 +1575,7 @@ shank,tri-tip,london broil,hanger=hanger steak=onglet,eye of round,shoulder,cube
 tongue,chateaubriand,silverside,topside,bavette,ranch steak,bistro filet=teres major,delmonico,tournedos,blade=blade steak,merlot steak=merlot,vegas strip=vegas strip steak
 spider steak=oyster steak
 
-kitchen | Name a cut of pork, or something made from a pig
+kitchen | Name a cut of pork, or something made from a pig | storm
 bacon,ham,pork chop=chop=pork chops
 sausage,ribs=spare ribs=baby back ribs,pulled pork,tenderloin=pork tenderloin
 hot dog=hot dogs,pork loin=loin,pork belly=belly,pork rinds=pork rind=chicharron=crackling=pork scratchings,pepperoni,salami,prosciutto,spam,lard,shoulder=pork shoulder=pork butt=boston butt,canadian bacon=back bacon,carnitas,chorizo,pancetta
@@ -1583,7 +1583,7 @@ bologna,ham hock=hock=ham hocks,trotters=pig's feet=pig feet,bratwurst=brat,gela
 scrapple,liverwurst=liver pate,mortadella,capicola=capocollo=coppa,black pudding=blood sausage,snout,pig's ears=pig ear,soppressata,porchetta,speck,gammon,head cheese,heparin,nduja,lardo
 culatello
 
-kitchen | Name a kind of sausage or cured meat
+kitchen | Name a kind of sausage or cured meat | storm
 hot dog=frankfurter=wiener=frank,bratwurst=brat,pepperoni
 salami=genoa salami,italian sausage=italian,chorizo,ham
 bacon,bologna,breakfast sausage=breakfast links=sausage links,prosciutto,kielbasa,pastrami,summer sausage,andouille,corned beef,jerky=beef jerky,polish sausage=polish,knockwurst=knackwurst,liverwurst=braunschweiger,pancetta,capicola=capocollo=coppa=gabagool
@@ -1599,7 +1599,7 @@ snapper=red snapper,haddock,flounder,caviar=roe,sea urchin=uni,mackerel,herring,
 cuttlefish,whale,turbot,jellyfish,sea snail=whelk=periwinkle,langoustine=scampi,puffer fish=pufferfish=fugu=blowfish,stingray=skate=ray,krill,geoduck,cockles=cockle,barnacles=goose barnacles=percebes=barnacle,samphire=sea beans,sea turtle=turtle,limpet=limpets,razor clam=razor clams,bottarga
 sea squirt=sea pineapple=hoya
 
-kitchen | Name a food that's usually yellow
+kitchen | Name a food that's usually yellow | storm
 banana=bananas,lemon=lemons,corn
 cheese,butter,mustard,pineapple
 egg yolk=egg=yolk,mac and cheese=macaroni=macaroni and cheese,popcorn,squash=yellow squash=summer squash,yellow pepper=pepper=bell pepper,pasta=noodles,honey,mango,chips=potato chips,french fries=fries,potato=potatoes,custard,cake=pound cake,curry
@@ -1607,7 +1607,7 @@ cornbread,scrambled eggs,pancakes=pancake,grits,turmeric,grapefruit,pear,lemonad
 wax beans=wax bean,golden delicious=apple=yellow apple,peeps,tortilla chips=nachos,hollandaise,plantain=plantains,lemon meringue pie=lemon bar=lemon bars,piccalilli,ghee,quince,yellow tomato,golden beet=golden beets,canary melon,jackfruit,durian,ackee
 passion fruit
 
-kitchen | Name a food that's usually orange
+kitchen | Name a food that's usually orange | storm
 orange=oranges,carrot=carrots,pumpkin=pumpkin pie
 cheetos=cheeto,sweet potato=sweet potatoes=yam=yams,cheddar=cheddar cheese=cheese=american cheese,mac and cheese=macaroni and cheese
 tangerine,doritos=dorito,goldfish=goldfish crackers,cantaloupe,peach=peaches,apricot=apricots,orange pepper=bell pepper=orange bell pepper,buffalo wings=wings=hot wings,salmon,cheez-its=cheez-it,clementine=cuties=mandarin,butternut squash=squash,mango,papaya
@@ -1623,7 +1623,7 @@ chipotle,jambalaya,gumbo,pad thai,red pepper flakes=chili flakes,chorizo,tom yum
 gochujang,hot pot,sambal=sambal oelek,dan dan noodles,frank's=frank's redhot,peri peri=piri piri,red hots=hot tamales,fireball,green curry,laksa,tteokbokki,phaal=phall,berbere=doro wat,papaya salad=som tam,zhug=zhoug,aguachile
 nduja
 
-kitchen | Name a type of pepper
+kitchen | Name a type of pepper | storm
 bell=bell pepper=green pepper=red pepper,jalapeno,black=black pepper=peppercorn
 ghost=ghost pepper=bhut jolokia,habanero,cayenne,chili=chile
 banana=banana pepper,serrano,poblano,carolina reaper=reaper,chipotle,anaheim,scotch bonnet,pepperoncini=peperoncino,paprika,thai=thai chili=bird's eye=birds eye chili,white=white pepper,ancho,shishito
@@ -1647,7 +1647,7 @@ whey=whey protein,creamer,flan,curds=cheese curds,sherbet,powdered milk=milk pow
 rice pudding,lassi,tres leches=tres leches cake,skyr,clotted cream,quark,mascarpone,casein,ayran,labneh,junket,kulfi,koumiss=kumis,malted milk,leben,milk paint,rasgulla=gulab jamun,posset
 galalith
 
-kitchen | Name something made from corn
+kitchen | Name something made from corn | storm
 popcorn,tortilla=tortillas=corn tortilla,corn bread=cornbread
 corn chips=tortilla chips=fritos=doritos=nachos,corn flakes=cornflakes=cereal,corn syrup=high fructose corn syrup,taco shells=taco=tacos
 grits,cornstarch=corn starch,tamales=tamale,corn dog=corndog,ethanol=fuel,cornmeal,corn on the cob,whiskey=bourbon,polenta,creamed corn,corn chowder,corn nuts,corn oil,corn muffin
@@ -1655,7 +1655,7 @@ hominy,corn pops=kix,cheetos,candy corn,masa=masa harina,hush puppies=hushpuppie
 johnnycake=johnny cakes,animal feed=feed,plastic=bioplastic=biodegradable plastic,corn fritters=corn fritter,sope=sopes=gordita=gorditas,corn husk doll=corn dolly,corn salsa,tostada=tostadas,chicha=chicha morada,atole=champurrado,ugali=pap=nshima=sadza,spoonbread,scrapple,baby corn,kenkey=banku,corn cob pipe=corncob pipe=pipe
 huitlacoche
 
-kitchen | Name something made from grapes
+kitchen | Name something made from grapes | storm
 wine=red wine=white wine,raisins=raisin
 juice=grape juice,jelly=grape jelly,jam
 champagne=sparkling wine=prosecco,vinegar=wine vinegar=balsamic vinegar=balsamic,brandy,sangria,cognac,port,fruit salad,grapeseed oil=grape seed oil,vermouth,sherry
@@ -1663,7 +1663,7 @@ popsicle=grape popsicle,fruit leather,grappa,currants=zante currants,sultanas=su
 pisco,armagnac,mulled wine=gluhwein,ice wine=icewine=eiswein,raki=arak=ouzo,raisin bread,must=grape must,molasses=pekmez=grape molasses,saba=vincotto,resveratrol=grape seed extract
 churchkhela
 
-kitchen | Name a wine or a wine grape
+kitchen | Name a wine or a wine grape | storm
 merlot,chardonnay,cabernet sauvignon=cabernet=cab sauv,pinot noir
 pinot grigio=pinot gris,champagne,rose,moscato=muscat,sauvignon blanc
 riesling,prosecco,malbec,zinfandel=white zinfandel,chianti,bordeaux,syrah=shiraz,port,sangria,burgundy,cava,sangiovese,tempranillo,rioja,sherry,beaujolais=gamay,chablis
@@ -1671,7 +1671,7 @@ concord,barolo,cabernet franc,montepulciano,gewurztraminer,chenin blanc,madeira,
 mourvedre,sancerre,primitivo,brunello=brunello di montalcino,gruner veltliner=gruner,soave,albarino,chateauneuf-du-pape,pinotage,carmenere,semillon,petit verdot,pinot blanc,nero d'avola,sauternes,verdejo,tokaji=tokay=furmint,pinot meunier
 assyrtiko
 
-kitchen | Name a kind of tea
+kitchen | Name a kind of tea | storm
 green=green tea,black=black tea,chamomile,earl grey
 iced=iced tea=sweet tea,mint=peppermint,chai=masala chai,oolong,english breakfast
 matcha,white=white tea,herbal=herbal tea,lemon=lemon tea,ginger,bubble=boba=bubble tea,hibiscus,jasmine,raspberry=raspberry leaf,rooibos=red tea,darjeeling,irish breakfast,lavender,ceylon,assam,orange pekoe,spearmint
@@ -1743,7 +1743,7 @@ antipasto=antipasti,parmesan,polenta,chicken marsala=marsala,stromboli,salami,ca
 amatriciana=bucatini all'amatriciana,frittata,aglio e olio=spaghetti aglio e olio,carpaccio,panettone,pasta e fagioli=pasta fagioli,puttanesca=spaghetti alla puttanesca,porchetta,caponata,ribollita,panzanella,sfogliatella=sfogliatelle,vitello tonnato,supplì,bagna cauda,zeppole=zeppola,semifreddo,bistecca alla fiorentina=florentine steak,panforte
 trippa=tripe
 
-kitchen | Name a Japanese dish or food
+kitchen | Name a Japanese dish or food | storm
 sushi,ramen,rice,teriyaki=teriyaki chicken=chicken teriyaki
 sashimi,tempura,miso soup=miso,udon,soba
 mochi,edamame,tofu,gyoza,onigiri=rice ball,katsu=tonkatsu=chicken katsu,wasabi,seaweed=nori,yakisoba,bento=bento box,wagyu=kobe beef,yakitori,takoyaki,matcha,okonomiyaki,dango
@@ -1751,7 +1751,7 @@ curry=japanese curry=curry rice=katsu curry,donburi=gyudon=beef bowl=oyakodon,sh
 hibachi,anko=red bean paste,daifuku,takuan=tsukemono=pickles,oden,chawanmushi,melonpan=melon pan,okayu,ikura,fugu=puffer fish,soy sauce,yuzu,konjac=shirataki=konnyaku,yokan,nikujaga,champon,basashi
 shiokara
 
-kitchen | Name an Indian dish or food
+kitchen | Name an Indian dish or food | storm
 curry,naan,tikka masala=chicken tikka masala,samosa=samosas
 butter chicken,rice,biryani,tandoori chicken=tandoori,chai
 dal=daal=lentils,paneer,vindaloo,roti=chapati,korma,saag paneer=palak paneer=saag=palak,dosa=masala dosa,lassi=mango lassi,chutney,pakora=pakoras=bhaji,raita,gulab jamun,papadum=poppadom=papad=pappadum,chana masala=chole=chickpea curry,aloo gobi,idli,mango=mangoes,pani puri=golgappa=puchka
@@ -1759,7 +1759,7 @@ basmati=basmati rice,rogan josh,kheer,paratha,vada pav,kebab=seekh kebab,jalebi,
 halwa,masala,mutter paneer=matar paneer,khichdi,upma,vada=medu vada,baingan bharta,poha,barfi=burfi,jalfrezi,dhansak,bhindi masala=bhindi,dhokla,thali,rasam,rasgulla,nihari,haleem
 litti chokha
 
-kitchen | Name a food or drink named after a place
+kitchen | Name a food or drink named after a place | storm
 french fries,hamburger=burger,swiss cheese=swiss,french toast,belgian waffle=belgian waffles
 philly cheesesteak=philly,buffalo wings,champagne,cheddar,italian sausage=italian sub,brussels sprouts
 danish,new york strip=new york cheesecake,boston cream pie=boston cream,kentucky fried chicken,canadian bacon,english muffin,frankfurter,greek yogurt=greek salad,parmesan,long island iced tea,california roll,black forest cake=black forest ham=black forest gateau,irish coffee=irish stew=irish cream,bologna,mongolian beef,baked alaska,chicago deep dish=deep dish=chicago dog=chicago style pizza,key lime pie=key lime,bourbon,turkish delight,scotch,dijon=dijon mustard
@@ -1767,7 +1767,7 @@ yorkshire pudding,vienna sausage=wiener,peking duck,moscow mule,singapore sling=
 burgundy=beef bourguignon,bordeaux,cornish pasty=cornish hen=cornish game hen,scotch egg,jerusalem artichoke,lima beans=lima bean,bolognese,chicken kiev=chicken kyiv,mocha,java,darjeeling=ceylon tea,brazil nut,gouda,edam,gorgonzola,welsh rarebit,kobe beef=kobe,basque cheesecake,pilsner,port,seville orange,currant=currants,lancashire hotpot
 eccles cake
 
-kitchen | Name something that's usually pickled, or tastes good pickled
+kitchen | Name something that's usually pickled, or tastes good pickled | storm
 cucumber=cucumbers=pickle=pickles,onion=onions=red onion,egg=eggs
 cabbage=sauerkraut=kimchi,beet=beets=beetroot,jalapeno=jalapenos,pepper=peppers=bell pepper
 herring,okra,ginger,carrot=carrots,garlic,olive=olives,radish=radishes=daikon,green bean=green beans=dilly beans,pigs feet,cauliflower,fish,asparagus,banana pepper=banana peppers=pepperoncini
@@ -1775,7 +1775,7 @@ tomato=tomatoes=green tomatoes,watermelon rind=watermelon,mushroom=mushrooms,cor
 brussels sprouts,grape leaves=grapes=grape,lime=limes,cherry=cherries,peach=peaches,walnut=walnuts,eggplant,garlic scapes=ramps,mustard greens,crab apple=crabapple=crab apples,beef=corned beef=tongue,rhubarb,fiddleheads=fiddlehead,eel,lotus root
 samphire
 
-kitchen | Name something you'd find in a baker's pantry
+kitchen | Name something you'd find in a baker's pantry | storm
 flour,sugar,yeast,baking soda
 salt,baking powder,vanilla=vanilla extract,chocolate chips=chocolate,butter
 eggs,cocoa powder=cocoa,brown sugar,sprinkles,cinnamon,powdered sugar=icing sugar=confectioners sugar,oil=vegetable oil,milk,nuts=walnuts=pecans=almonds,food coloring,cornstarch,oats,honey,raisins,shortening=crisco,frosting=icing,molasses,cream of tartar,almond extract
@@ -1783,7 +1783,7 @@ nutmeg,ginger,corn syrup,cloves,coconut=coconut flakes=shredded coconut,maple sy
 rye flour,lemon extract=lemon,fondant,espresso powder,pudding mix,semolina,vital wheat gluten=gluten,xanthan gum,malt=malt powder=diastatic malt,meringue powder,cake flour,rolling pin,tapioca starch,marzipan=almond paste,mace,turbinado sugar=demerara,dragees,citric acid,orange blossom water=rose water
 lye
 
-kitchen | Name a way to cook something
+kitchen | Name a way to cook something | storm
 bake=baking,fry=frying=pan fry,boil=boiling
 grill=grilling=barbecue=bbq,roast=roasting,microwave=microwaving=nuke,steam=steaming
 saute=sauteing,broil=broiling,deep fry=deep frying,simmer=simmering,smoke=smoking,poach=poaching,toast=toasting,air fry=air frying,slow cook=slow cooking,braise=braising,stir fry=stir frying,sear=searing
@@ -1799,7 +1799,7 @@ crisp=apple crisp=crumble,cream puff=cream puffs=profiteroles=profiterole,panna 
 cherries jubilee,meringue,rice pudding,baked alaska,pavlova,sticky toffee pudding,granita,shaved ice=snow cone,gulab jamun,zabaglione=sabayon,peach melba,halva=halwa,spumoni,affogato,clafoutis,semifreddo,eton mess,syllabub,blancmange,spotted dick,junket,floating island=ile flottante
 posset
 
-kitchen | Name something that melts
+kitchen | Name something that melts | storm
 ice,ice cream,chocolate
 butter,cheese,snow,candle=wax=candles,popsicle
 marshmallow=marshmallows,snowman,crayon=crayons,plastic,metal,gold,iron,glacier=glaciers=ice cap,ice cube=ice cubes,steel,sugar,lead,silver,margarine,lava=rock=rocks,cotton candy
@@ -1927,7 +1927,7 @@ code geass,gundam=mobile suit gundam,mob psycho 100=mob psycho,re:zero,black but
 lupin iii=lupin the third,paprika,perfect blue,a silent voice=silent voice,rurouni kenshin,dandadan,monster,hellsing,flcl,slam dunk,ranma 1/2=ranma,parasyte,psycho-pass,k-on,zatch bell,azumanga daioh,porco rosso,whisper of the heart,weathering with you,kaguya-sama=kaguya sama love is war,violet evergarden,gurren lagann,serial experiments lain=lain,mushishi,revolutionary girl utena=utena,barakamon,ping pong=ping pong the animation
 legend of the galactic heroes
 
-culture | Name a Steven Spielberg movie
+culture | Name a Steven Spielberg movie | storm
 jaws,jurassic park
 e.t.=e.t. the extra-terrestrial,indiana jones=raiders of the lost ark=indiana jones and the raiders of the lost ark,saving private ryan
 schindler's list,ready player one,hook,war of the worlds,catch me if you can,close encounters of the third kind=close encounters,west side story,the fabelmans=fabelmans,lincoln,minority report
@@ -1935,7 +1935,7 @@ the bfg=bfg,the lost world=lost world=jurassic park 2=the lost world jurassic pa
 the color purple=color purple,munich,adventures of tintin=tintin,amistad,empire of the sun,duel,1941,always,sugarland express,twilight zone the movie
 disclosure day
 
-culture | Name a Tom Hanks movie
+culture | Name a Tom Hanks movie | storm
 forrest gump,toy story,cast away=castaway,saving private ryan
 big,polar express,apollo 13,green mile,the da vinci code=da vinci code
 the terminal=terminal,captain phillips,sully,you've got mail,sleepless in seattle,a league of their own=league of their own,catch me if you can,philadelphia,splash,a man called otto=man called otto,elvis,turner & hooch,the post=post,toy story 3,toy story 2,toy story 4
@@ -1983,7 +1983,7 @@ you rock my world,jam,in the closet,say say say,the girl is mine=girl is mine,le
 rockin' robin,blood on the dance floor,this is it,the lady in my life=lady in my life,baby be mine,give in to me,smile,hollywood tonight,xscape,gone too soon,childhood,2 bad,workin' day and night=working day and night,break of dawn,money,tabloid junkie,cry
 whatever happens
 
-culture | Name a rock band whose name starts with "The"
+culture | Name a rock band whose name starts with "The" | storm
 beatles=the beatles,rolling stones=the rolling stones,who=the who,doors=the doors,eagles=the eagles
 beach boys=the beach boys,killers=the killers,police=the police,cure=the cure,clash=the clash,smiths=the smiths,strokes=the strokes
 white stripes=the white stripes,black keys=the black keys,kinks=the kinks,monkees=the monkees,fray=the fray,lumineers=the lumineers,cranberries=the cranberries,smashing pumpkins=the smashing pumpkins,bangles=the bangles,byrds=the byrds,cars=the cars,offspring=the offspring,b-52's=the b-52s=b52s,band=the band,allman brothers band=the allman brothers band=allman brothers,zombies=the zombies,stooges=the stooges,velvet underground=the velvet underground,yardbirds=the yardbirds,animals=the animals,hollies=the hollies,pretenders=the pretenders
@@ -2007,7 +2007,7 @@ rosalia,aaliyah,monica,jewel,maluma,ozuna,anitta,bebe,birdy,duffy,hozier,feist,b
 morrissey,donovan,nico,melanie,lulu,des'ree,liberace,yanni,dion,fabian,odetta,basia,ginuwine,normani,aurora,mitski,nena,falco,haddaway,yungblud,laufey,cascada,kiesza
 anohni
 
-culture | Name a jazz musician
+culture | Name a jazz musician | storm
 louis armstrong,miles davis,duke ellington,ella fitzgerald,john coltrane,billie holiday
 frank sinatra,charlie parker,dizzy gillespie,nat king cole,count basie,thelonious monk,herbie hancock,dave brubeck
 nina simone,kenny g,benny goodman,norah jones,glenn miller,etta james,chet baker,charles mingus,wynton marsalis,michael buble,tony bennett,cab calloway,sonny rollins,art blakey,bill evans,sarah vaughan,stan getz,jelly roll morton,max roach,buddy rich,quincy jones,django reinhardt,oscar peterson,ornette coleman,cannonball adderley,fats waller
@@ -2015,7 +2015,7 @@ wes montgomery,pat metheny,chick corea,keith jarrett,wayne shorter,art tatum,jac
 kid ory,earl hines,artie shaw,woody herman,clifford brown,lee morgan,dexter gordon,joe henderson,ahmad jamal,alice coltrane,pharoah sanders,mary lou williams,king oliver,laufey,george benson,bobby mcferrin,snarky puppy,samara joy,eric dolphy,freddie hubbard,milt jackson,gil evans,hugh masekela,stephane grappelli,charlie christian,albert ayler,gerry mulligan,paul desmond
 carla bley
 
-culture | Name a classical composer
+culture | Name a classical composer | storm
 mozart=wolfgang amadeus mozart,beethoven=ludwig van beethoven,bach=johann sebastian bach,chopin=frederic chopin,tchaikovsky=pyotr tchaikovsky,vivaldi=antonio vivaldi
 handel=george frideric handel,brahms=johannes brahms,debussy=claude debussy,haydn=joseph haydn,wagner=richard wagner,schubert=franz schubert,strauss=johann strauss=richard strauss
 liszt=franz liszt,verdi=giuseppe verdi,rachmaninoff=rachmaninov=sergei rachmaninoff,stravinsky=igor stravinsky,mendelssohn=felix mendelssohn,schumann=robert schumann=clara schumann,puccini=giacomo puccini,mahler=gustav mahler,dvorak=antonin dvorak,grieg=edvard grieg,rossini=gioachino rossini,holst=gustav holst,pachelbel=johann pachelbel,ravel=maurice ravel,copland=aaron copland,prokofiev=sergei prokofiev,shostakovich=dmitri shostakovich,bizet=georges bizet,gershwin=george gershwin,satie=erik satie,elgar=edward elgar,salieri=antonio salieri,saint-saens=camille saint-saens,bernstein=leonard bernstein,philip glass=glass
@@ -2023,7 +2023,7 @@ john williams,hans zimmer,sibelius=jean sibelius,berlioz=hector berlioz,mussorgs
 gounod=charles gounod,massenet=jules massenet,steve reich=reich,arvo part=part,palestrina,gluck,boccherini,donizetti=gaetano donizetti,bellini=vincenzo bellini,khachaturian=aram khachaturian,albinoni=tomaso albinoni,byrd=william byrd,tallis=thomas tallis,hildegard=hildegard von bingen=hildegard of bingen,janacek=leos janacek,scriabin=alexander scriabin,poulenc=francis poulenc,webern,berg=alban berg,ligeti,orff=carl orff,buxtehude,couperin,sousa=john philip sousa,amy beach,florence price
 gesualdo
 
-culture | Name a famous painter
+culture | Name a famous painter | storm
 picasso=pablo picasso,van gogh=vincent van gogh,da vinci=leonardo da vinci=leonardo,monet=claude monet,michelangelo,rembrandt
 bob ross,frida kahlo=kahlo,dali=salvador dali,andy warhol=warhol,jackson pollock=pollock,georgia o'keeffe=o'keeffe=georgia okeefe,raphael
 matisse=henri matisse,vermeer=johannes vermeer,edvard munch=munch,cezanne=paul cezanne,degas=edgar degas,renoir=pierre-auguste renoir,manet=edouard manet,botticelli=sandro botticelli,klimt=gustav klimt,caravaggio,gauguin=paul gauguin,edward hopper=hopper,rothko=mark rothko,norman rockwell=rockwell,basquiat=jean-michel basquiat,kandinsky=wassily kandinsky,grant wood,mondrian=piet mondrian,seurat=georges seurat,roy lichtenstein=lichtenstein,banksy,diego rivera=rivera,goya=francisco goya,magritte=rene magritte,titian
@@ -2031,7 +2031,7 @@ el greco,velazquez=diego velazquez,rubens=peter paul rubens,hieronymus bosch=bos
 cy twombly=twombly,lucian freud,willem de kooning=de kooning,artemisia gentileschi=gentileschi,giotto,tintoretto,hilma af klint=af klint,rousseau=henri rousseau,john constable=constable,gainsborough=thomas gainsborough,david=jacques-louis david,ingres,courbet,caspar david friedrich=friedrich,berthe morisot=morisot,max ernst=ernst,modigliani=amedeo modigliani,andrew wyeth=wyeth,grandma moses,jacob lawrence,amy sherald,helen frankenthaler=frankenthaler,lee krasner=krasner,tamara de lempicka=lempicka,leonora carrington,remedios varo,sofonisba anguissola=anguissola
 judith leyster
 
-culture | Name a famous painting
+culture | Name a famous painting | storm
 mona lisa,starry night=the starry night,last supper=the last supper,the scream=scream,girl with a pearl earring
 american gothic,the birth of venus=birth of venus,guernica,water lilies,creation of adam=the creation of adam,persistence of memory=the persistence of memory
 the kiss=kiss,sunflowers,night watch=the night watch,campbell's soup cans,a sunday on la grande jatte=sunday afternoon on the island of la grande jatte=a sunday afternoon on the island of la grande jatte,nighthawks,whistler's mother,the son of man=son of man,las meninas,school of athens=the school of athens,the great wave=great wave off kanagawa=great wave,cafe terrace at night,dogs playing poker,the two fridas=two fridas,washington crossing the delaware,impression sunrise,garden of earthly delights=the garden of earthly delights,christina's world,the potato eaters=potato eaters,wanderer above the sea of fog,liberty leading the people
@@ -2039,7 +2039,7 @@ arnolfini portrait=the arnolfini portrait,self-portrait with thorn necklace and 
 the ambassadors=ambassadors,the tower of babel=tower of babel,the death of marat=death of marat,salvator mundi,lady with an ermine,the fighting temeraire=fighting temeraire,the anatomy lesson of dr nicolaes tulp=anatomy lesson,the sleeping gypsy=sleeping gypsy,the hunters in the snow=hunters in the snow,the calling of st matthew=calling of saint matthew,judith slaying holofernes,the problem we all live with,nude descending a staircase=nude descending a staircase no 2,woman with a parasol,the old guitarist=old guitarist,irises,almond blossoms=almond blossom,bedroom in arles=the bedroom,composition viii,drowning girl,the elephants=elephants,the ninth wave=ninth wave,the fallen angel=fallen angel
 stag at sharkey's
 
-culture | Name a famous novel you might read in school
+culture | Name a famous novel you might read in school | storm
 to kill a mockingbird,great gatsby=the great gatsby,of mice and men,lord of the flies,animal farm,1984
 catcher in the rye=the catcher in the rye,fahrenheit 451,the outsiders=outsiders,pride and prejudice,frankenstein,holes,scarlet letter=the scarlet letter,adventures of huckleberry finn=huckleberry finn=huck finn
 tom sawyer=adventures of tom sawyer,the giver=giver,brave new world,dracula,grapes of wrath=the grapes of wrath,moby-dick,wuthering heights,jane eyre,a tale of two cities=tale of two cities,great expectations,old man and the sea=the old man and the sea,things fall apart,little women,crime and punishment,the color purple=color purple,beloved,the hunger games=hunger games,the kite runner=kite runner,war and peace,the pearl=pearl,number the stars,hatchet,heart of darkness,the picture of dorian gray=picture of dorian gray,charlotte's web,bridge to terabithia,where the red fern grows,les miserables,don quixote
@@ -2047,7 +2047,7 @@ all quiet on the western front,slaughterhouse-five,the call of the wild=call of 
 speak,the chocolate war=chocolate war,roll of thunder hear my cry,the red badge of courage=red badge of courage,ethan frome,the awakening=awakening,the stranger=stranger,anna karenina,gulliver's travels,my antonia,the alchemist=alchemist,persuasion,the time machine=time machine,war of the worlds=the war of the worlds,siddhartha,middlemarch,tess of the d'urbervilles,the poisonwood bible=poisonwood bible,as i lay dying,the sound and the fury=sound and the fury,native son,kindred,a clockwork orange=clockwork orange,never let me go,maniac magee,johnny tremain,the jungle=jungle,the turn of the screw=turn of the screw,ulysses,silas marner
 the mayor of casterbridge=mayor of casterbridge
 
-culture | Name a Stephen King book
+culture | Name a Stephen King book | storm
 it,the shining=shining,carrie,misery,pet sematary
 the green mile=green mile,cujo,the stand=stand,the shawshank redemption=rita hayworth and shawshank redemption=shawshank redemption,doctor sleep,salem's lot,christine
 under the dome,11/22/63=11.22.63,the dark tower=dark tower=gunslinger=the gunslinger,firestarter,the running man=running man,the outsider=outsider,children of the corn,the mist=mist,the long walk=long walk,the dead zone=dead zone,the institute=institute,mr mercedes,dreamcatcher,gerald's game,dolores claiborne,fairy tale,the dark half=dark half,needful things,thinner,holly,cell,the body=stand by me
@@ -2055,7 +2055,7 @@ the tommyknockers=tommyknockers,joyland,bag of bones,insomnia,billy summers,lise
 the langoliers=langoliers,sleeping beauties,never flinch,later,cycle of the werewolf,eyes of the dragon=the eyes of the dragon,skeleton crew,full dark no stars,the regulators=regulators,from a buick 8,black house,the colorado kid=colorado kid,elevation,danse macabre,roadwork,rage,blaze,wolves of the calla,four past midnight,just after sunset,secret window secret garden=secret window,nightmares & dreamscapes,you like it darker,gwendy's button box
 the wind through the keyhole=wind through the keyhole
 
-culture | Name a Dr. Seuss book
+culture | Name a Dr. Seuss book | storm
 the cat in the hat=cat in the hat,green eggs and ham,how the grinch stole christmas=the grinch=grinch
 the lorax=lorax,one fish two fish red fish blue fish=one fish two fish,horton hears a who,oh the places you'll go
 hop on pop,fox in socks,horton hatches the egg,the sneetches=sneetches=the sneetches and other stories,there's a wocket in my pocket,mr brown can moo can you,yertle the turtle=yertle the turtle and other stories,the cat in the hat comes back=cat in the hat comes back,if i ran the zoo,and to think that i saw it on mulberry street=mulberry street,dr seuss's abc=abc,the foot book=foot book
@@ -2063,7 +2063,7 @@ the butter battle book=butter battle book,if i ran the circus,the 500 hats of ba
 what pet should i get,marvin k mooney will you please go now,the king's stilts=king's stilts,hunches in bunches,you're only old once,great day for up,did i ever tell you how lucky you are,oh say can you say,i am not going to get up today,hooray for diffendoofer day,the shape of me and other stuff=shape of me and other stuff,daisy-head mayzie
 the seven lady godivas=seven lady godivas
 
-culture | Name a children's book series
+culture | Name a children's book series | storm
 harry potter,diary of a wimpy kid,percy jackson,captain underpants,magic tree house,goosebumps
 junie b jones,magic school bus,dog man,narnia=chronicles of narnia,series of unfortunate events=a series of unfortunate events,boxcar children,nancy drew,berenstain bears
 curious george,clifford=clifford the big red dog,dork diaries,babysitters club=baby-sitters club,hardy boys,american girl,hunger games,wings of fire,warriors=warrior cats,animorphs,i survived,little house on the prairie=little house,ramona=ramona quimby,amelia bedelia,winnie the pooh,eragon=inheritance cycle,frog and toad,encyclopedia brown,sweet valley high,the 39 clues=39 clues,artemis fowl,big nate,wayside school,spiderwick chronicles=spiderwick,maximum ride
@@ -2071,7 +2071,7 @@ pete the cat,arthur,judy moody,cam jansen,henry and mudge,bone,cirque du freak,g
 heroes of olympus,keeper of the lost cities,the last kids on earth=last kids on earth,ivy and bean=ivy + bean,elephant and piggie,fancy nancy,bunnicula,indian in the cupboard,the borrowers=borrowers,mrs piggle-wiggle,alex rider,famous five=the famous five,the secret seven=secret seven,noddy,horrible histories,horrid henry,the worst witch=worst witch,moomins=moomin,asterix,tintin,bobbsey twins,betsy-tacy,swallows and amazons,anne of green gables,mary poppins,pippi longstocking,the dark is rising=dark is rising
 prydain=chronicles of prydain
 
-culture | Name a famous poet
+culture | Name a famous poet | storm
 shakespeare=william shakespeare,edgar allan poe=poe,robert frost=frost,emily dickinson=dickinson,maya angelou=angelou,langston hughes=hughes
 dr seuss,shel silverstein=silverstein,walt whitman=whitman,homer,sylvia plath=plath,dante=dante alighieri,william wordsworth=wordsworth,lord byron=byron
 john keats=keats,t.s. eliot=eliot,e.e. cummings=cummings,oscar wilde=wilde,amanda gorman=gorman,pablo neruda=neruda,percy shelley=shelley=percy bysshe shelley,william blake=blake,henry wadsworth longfellow=longfellow,rudyard kipling=kipling,rumi,allen ginsberg=ginsberg,rupi kaur=kaur,alfred lord tennyson=tennyson,john milton=milton,virgil,sappho,ovid,w.b. yeats=yeats=william butler yeats,robert burns=burns,john donne=donne,elizabeth barrett browning,robert browning=browning,samuel taylor coleridge=coleridge,geoffrey chaucer=chaucer,charles bukowski=bukowski,dylan thomas,gwendolyn brooks
@@ -2095,7 +2095,7 @@ little boy blue,hot cross buns,i'm a little teapot,you are my sunshine,there was
 down by the bay,skip to my lou,miss mary mack,little bunny foo foo,wee willie winkie,five little speckled frogs=five green and speckled frogs,john jacob jingleheimer schmidt,oranges and lemons,the grand old duke of york=grand old duke of york,ding dong bell,solomon grundy,there was a crooked man=crooked man,goosey goosey gander,kookaburra,alouette,skinnamarink,tom tom the piper's son,the queen of hearts=queen of hearts,monday's child,who killed cock robin=cock robin,pussycat pussycat=pussy cat pussy cat,ride a cock horse=ride a cock-horse to banbury cross,little tommy tucker,polly put the kettle on,lavender's blue
 bobby shafto
 
-culture | Name a Roman god or goddess
+culture | Name a Roman god or goddess | storm
 mars,jupiter=jove,venus,neptune
 mercury,pluto,cupid,saturn,minerva
 apollo,diana,vulcan,juno,bacchus,ceres,vesta,janus,sol,luna,aurora,faunus,fortuna,proserpina=proserpine,victoria,bellona,somnus
@@ -2103,7 +2103,7 @@ flora,terra=tellus,hercules,quirinus,pomona,nox,trivia,juventas,discordia,invidi
 lucina,pales,cybele=magna mater,cloacina,terminus,robigus,mithras,salacia,caelus,dis pater=dis,liber,ops,summanus,orcus,aesculapius,morta,viduus
 cardea
 
-culture | Name a Norse or Egyptian god or goddess
+culture | Name a Norse or Egyptian god or goddess | storm
 thor,ra=re,odin,loki
 anubis,osiris,isis,horus,bastet=bast
 set=seth,freya=freyja,hel=hela,thoth,heimdall,sekhmet,hathor,balder=baldur=baldr,frigg=frigga,tyr,freyr=frey,ptah,amun=amon=amun-ra,geb,nut,sobek,skadi,njord
@@ -2119,7 +2119,7 @@ cockatrice,banshee,angel,gargoyle,sea serpent,imp,wendigo,manticore,orc,jackalop
 succubus=incubus,lamia,boogeyman=bogeyman,tooth fairy=santa=easter bunny,bunyip,barghest=black shuck,wraith,skinwalker,simurgh,ouroboros,garuda,oni,cait sith=cat sith,nuckelavee,quetzalcoatl,behemoth,dryad,sleipnir,fenrir,jormungandr,valkyrie,dullahan=headless horseman,rusalka,lindworm,krampus,peryton,questing beast,amphisbaena,catoblepas,wolpertinger
 squonk
 
-culture | Name a famous scientist or inventor
+culture | Name a famous scientist or inventor | storm
 albert einstein=einstein,isaac newton=newton,thomas edison=edison,nikola tesla=tesla,marie curie=curie,benjamin franklin=ben franklin=franklin
 alexander graham bell=bell,stephen hawking=hawking,charles darwin=darwin,galileo=galileo galilei,wright brothers=orville wright=wilbur wright,leonardo da vinci=da vinci,henry ford=ford,neil degrasse tyson
 bill nye,louis pasteur=pasteur,robert oppenheimer=oppenheimer=j robert oppenheimer,george washington carver=carver,jane goodall=goodall,copernicus=nicolaus copernicus,eli whitney=whitney,carl sagan=sagan,archimedes,johannes kepler=kepler,alan turing=turing,gregor mendel=mendel,alexander fleming=fleming,rosalind franklin,aristotle,guglielmo marconi=marconi,johannes gutenberg=gutenberg,samuel morse=morse,steve jobs=steve wozniak,niels bohr=bohr,richard feynman=feynman,werner heisenberg=heisenberg,erwin schrodinger=schrodinger,ada lovelace=lovelace,james watt=watt,alfred nobel=nobel,jonas salk=salk,edwin hubble=hubble
@@ -2127,7 +2127,7 @@ max planck=planck,tim berners-lee,michael faraday=faraday,ernest rutherford=ruth
 tycho brahe=brahe,edmond halley=halley,grace hopper=hopper,paul dirac=dirac,lise meitner=meitner,barbara mcclintock=mcclintock,jacques cousteau,sigmund freud=freud,ivan pavlov=pavlov,cyrus mccormick,elias howe=isaac singer,karl benz=carl benz,louis braille=braille,garrett morgan,granville woods,chien-shiung wu,antonie van leeuwenhoek=leeuwenhoek,joseph priestley=priestley,henry cavendish=cavendish,mae jemison,mary anning,subrahmanyan chandrasekhar=chandrasekhar,srinivasa ramanujan=ramanujan,henrietta leavitt=henrietta swan leavitt,alessandro volta=volta,andre-marie ampere=ampere,georg ohm=ohm,emmy noether,al-khwarizmi,hypatia
 jocelyn bell burnell
 
-culture | Name a US president whose last name has six or fewer letters
+culture | Name a US president whose last name has six or fewer letters | storm
 trump=donald trump,obama=barack obama
 biden=joe biden,bush=george bush=george w bush
 adams=john adams=john quincy adams,carter=jimmy carter,reagan=ronald reagan,nixon=richard nixon,ford=gerald ford
@@ -2135,7 +2135,7 @@ truman=harry truman=harry s truman,grant=ulysses s grant=ulysses grant,hoover=he
 polk=james k polk=james polk,taft=william howard taft,tyler=john tyler,taylor=zachary taylor,hayes=rutherford b hayes=rutherford hayes,pierce=franklin pierce
 arthur=chester a arthur=chester arthur
 
-culture | Name a famous ship or boat, real or fictional
+culture | Name a famous ship or boat, real or fictional | storm
 titanic=rms titanic,mayflower,black pearl,nina,pinta
 santa maria,lusitania,noah's ark=ark,ss minnow=minnow,uss arizona=arizona,bismarck
 flying dutchman,uss constitution=constitution=old ironsides,queen mary=qm2=queen mary 2,going merry=thousand sunny,jolly roger,edmund fitzgerald=ss edmund fitzgerald,the orca=orca,pequod,britannic,beagle=hms beagle,love boat=pacific princess,uss enterprise=enterprise,boaty mcboatface,queen anne's revenge,olympic,victory=hms victory,bounty=hms bounty,monitor=uss monitor,merrimack=css virginia=virginia,costa concordia
@@ -2143,7 +2143,7 @@ carpathia,andrea doria,endurance,mary celeste,argo,nautilus,cutty sark,uss maine
 kon-tiki,calypso,dawn treader,african queen,uss indianapolis=indianapolis,theseus=ship of theseus,potemkin,rainbow warrior,erebus=hms erebus,terror=hms terror,half moon,susan constant,uss midway=midway,uss nimitz=nimitz,great eastern,savannah,fram,gypsy moth iv,hopewell,surprise=hms surprise,demeter,naglfar
 wager=hms wager
 
-culture | Name a US president who served more than one term
+culture | Name a US president who served more than one term | storm
 george washington=washington,barack obama=obama
 abraham lincoln=lincoln,donald trump=trump
 franklin d roosevelt=fdr=franklin roosevelt=roosevelt,ronald reagan=reagan,bill clinton=clinton,george w bush=bush,thomas jefferson=jefferson
@@ -2151,7 +2151,7 @@ theodore roosevelt=teddy roosevelt,richard nixon=nixon,andrew jackson=jackson,dw
 harry truman=truman=harry s truman,james madison=madison,william mckinley=mckinley,james monroe=monroe,lyndon b johnson=lbj=lyndon johnson,calvin coolidge=coolidge
 grover cleveland=cleveland
 
-culture | Name a famous queen or princess from history
+culture | Name a famous queen or princess from history | storm
 queen elizabeth ii=elizabeth=queen elizabeth=elizabeth ii,cleopatra,princess diana=diana
 queen victoria=victoria,marie antoinette,elizabeth i=queen elizabeth i,kate middleton=princess kate=catherine middleton
 anne boleyn,mary queen of scots,nefertiti,catherine the great,grace kelly=princess grace,bloody mary=mary i=queen mary=mary tudor,catherine of aragon,isabella=isabella i=isabella of castile,camilla=queen camilla,anastasia,pocahontas,jane seymour,eleanor of aquitaine,boudica=boudicca,lady jane grey=jane grey
@@ -2159,7 +2159,7 @@ liliuokalani=queen liliuokalani,queen anne=anne,hatshepsut,princess margaret=mar
 princess charlotte,esther=queen esther,nzinga=queen nzinga=njinga,theodora=empress theodora,cixi=empress dowager cixi,ranavalona=ranavalona i,isabeau of bavaria,christina of sweden=queen christina,wilhelmina=queen wilhelmina,zenobia,empress matilda=matilda,mumtaz mahal,rani of jhansi=lakshmibai=rani lakshmibai,yaa asantewaa,amanirenas
 tomyris
 
-culture | Name a famous explorer
+culture | Name a famous explorer | storm
 christopher columbus=columbus,lewis and clark=meriwether lewis=william clark=lewis=clark,neil armstrong=armstrong,ferdinand magellan=magellan
 marco polo,amerigo vespucci=vespucci,vasco da gama=da gama,james cook=captain cook=cook,hernan cortes=cortes=hernando cortes
 leif erikson=leif ericson,ponce de leon=juan ponce de leon,francis drake=sir francis drake=drake,sacagawea,jacques cousteau=cousteau,henry hudson=hudson,ernest shackleton=shackleton,john cabot=cabot,francisco pizarro=pizarro,hernando de soto=de soto,jacques cartier=cartier,amelia earhart,edmund hillary=hillary,buzz aldrin,roald amundsen=amundsen,yuri gagarin,daniel boone=boone
@@ -2175,7 +2175,7 @@ zoella=zoe sugg,lilly singh=superwoman,liza koshy,nigahiga=ryan higa,tommyinnit,
 danny gonzalez,kurtis conner,captainsparklez,ssundee,ldshadowlady,tyler1,summit1g,amouranth,valkyrae,safiya nygaard,nikkietutorials,michelle phan,simply nailogical,yes theory,tom scott,cgp grey,contrapoints,cinemasins,slow mo guys,numberphile,primitive technology,technology connections,wendover productions,lazarbeam,muselk,corpse husband,quackity
 ironmouse
 
-culture | Name a song title that's also a person's first name
+culture | Name a song title that's also a person's first name | storm
 roxanne=roxxanne,jolene,billie jean,delilah=hey there delilah,layla,rosanna
 barbara ann,angie,valerie,gloria,michelle,come on eileen=eileen,cecilia,lola,peggy sue
 julia,mandy,maybellene,betty,dani california=dani,ruby,sherry,daniel,rhiannon,alejandro,fernando,sara,maggie may=maggie,carrie anne=carrie,wake up little susie=susie,aubrey,oh sherrie=sherrie,amie,stella,suzanne,windy,sweet caroline=caroline,ben,martha my dear=martha,mary jane,clementine,sylvia's mother=sylvia,annie's song=annie,lucille
@@ -2287,7 +2287,7 @@ paddle tennis=padel=paddleball,stickball,bandy,shinty,air hockey,roller hockey,f
 pesapallo,crokinole,real tennis=court tennis,jai alai=pelota,trap ball,camogie,bike polo,tip-cat=gilli danda,spec tennis=frontenis,speedminton=crossminton,gateball,lapta,brannboll,novuss
 elephant polo
 
-play | Name a swimming stroke, dive, or trick in the pool
+play | Name a swimming stroke, dive, or trick in the pool | storm
 freestyle=front crawl=crawl,backstroke
 breaststroke,butterfly,doggy paddle=dog paddle
 cannonball,belly flop,back flip=backflip,handstand,dive=swan dive,sidestroke=side stroke,front flip,elementary backstroke,treading water=tread water,floating=back float=float
@@ -2319,7 +2319,7 @@ highlight,twilight,stoplight,insight,overnight,parasite,meteorite,stalactite,sta
 foresight,hindsight,eyesight,oversight,contrite,erudite,incite,indict,requite,socialite,suburbanite,expedite,extradite,reunite,gigabyte,megabyte,vegemite,marmite,plebiscite,wight,dight,wright,bedight,anthracite,malachite,hematite,acolyte,troglodyte,neophyte,aconite
 luddite
 
-play | Name a word with a silent K at the start
+play | Name a word with a silent K at the start | storm
 knife,knee,know
 knock,knight,knit,knot
 kneel,knuckle,knob,knowledge,known,knew,knack,knead,knapsack,knitting,knave,knickers
@@ -2327,7 +2327,7 @@ knickknack=knick-knack,knoll,kneecap=knee cap,knelt,knockout,knowing,knell,knurl
 knout,knavery,knavish,knotty,knobby,knitwear,knighthood,knucklehead,knacker,knockoff=knock-off,knowledgeable,knowable,kneepad,knobkerrie
 knag
 
-play | Name a word that starts with a silent letter other than K
+play | Name a word that starts with a silent letter other than K | storm
 gnome,write,wrong,psychology
 gnat,wrap,wrist,honest,hour,wreck
 pneumonia,psychic,wrench,wrestle,gnaw,gnarly,honor=honour,heir,pterodactyl,wrinkle,wreath,writer=writing,psychiatrist=psychiatry,psycho,wrote=written,psalm,wrath,wren,gnash,psoriasis
@@ -2351,7 +2351,7 @@ sunspot,sunfish,sunbathe=sunbathing=sunbather,moonstruck,sunstroke,sunlit,moonsc
 sunburst,sundeck,moonless,sunward,mooncalf,moonraker,sunchoke,moonseed,moonlighting=moonlighter,sundrop,sundew,sunbelt,sunporch,moonquake,moonsail,moonfish,sunrays,moonwort
 sunbittern
 
-play | Name a word that means "big"
+play | Name a word that means "big" | storm
 large,huge,giant
 gigantic,enormous,massive,ginormous
 humongous,colossal,great,mammoth,immense,jumbo,vast,grand,tremendous,monstrous,mega,tall,towering,gargantuan,bulky
@@ -2367,7 +2367,7 @@ snarled,hissed,roared,bellowed,barked,shrieked,screeched,squealed,squeaked,stamm
 reported,revealed,recounted,retorted,quipped,opined,averred,asserted,affirmed,alleged,implied,hinted,inquired,wondered,queried,babbled,blurted,rambled,ranted,prattled,drawled,croaked,rasped,gasped,panted,purred,cooed,chirped,chimed in=chimed,concluded,contended,declaimed,ejaculated,intoned,interjected
 quoth
 
-play | Name a word for a color that isn't in a basic crayon box
+play | Name a word for a color that isn't in a basic crayon box | storm
 teal,turquoise,magenta,maroon,lavender,navy=navy blue
 beige,gold,silver,tan,violet,indigo,cyan,burgundy
 aqua,crimson,coral,lime=lime green,salmon,peach,cream,scarlet,olive,mint=mint green,fuchsia=fuschia,mauve,lilac,charcoal,periwinkle,ivory,khaki,emerald,plum,hot pink,chartreuse,ruby,mustard,rust,copper,bronze,amber,taupe
@@ -2375,7 +2375,7 @@ sapphire,rose,forest green,sky blue,royal blue,baby blue,cerulean,cobalt,azure,j
 tangerine,aubergine=eggplant,cerise,carmine,mulberry,chestnut,auburn,blush,buff,fawn,champagne,pearl,jet,onyx,russet,sangria,oxblood,ultramarine,celadon,viridian,heliotrope,gamboge,cinnabar,alizarin,wisteria,thistle,amaranth,xanadu,fulvous
 smaragdine
 
-play | Name a shape or solid
+play | Name a shape or solid | storm
 circle,square,triangle,rectangle,oval
 diamond=rhombus,star,hexagon,octagon,pentagon,heart
 cube,trapezoid=trapezium,sphere,cylinder,pyramid,cone,parallelogram,crescent,rectangular prism=cuboid,triangular prism,prism,heptagon=septagon,decagon,nonagon,semicircle=half circle,ellipse,quadrilateral,polygon,dodecagon,kite,cross=plus
@@ -2383,7 +2383,7 @@ arrow,right triangle,isosceles triangle=isosceles,equilateral triangle=equilater
 squircle,stadium,annulus,lune,frustum,rhomboid,parabola,chiliagon,mobius strip,pentagram,hexagram=star of david,cuboctahedron,rhombicuboctahedron,parallelepiped,tesseract=hypercube,megagon,klein bottle,reuleaux triangle,nephroid,cardioid,astroid,lemniscate
 gomboc
 
-play | Name a type of poem or a poetry term
+play | Name a type of poem or a poetry term | storm
 haiku,limerick,rhyme=rhyming,sonnet,stanza
 acrostic,free verse,alliteration,metaphor,simile,ode
 couplet,verse,ballad,epic,line,onomatopoeia,personification,rhythm,meter=metre,iambic pentameter=iamb,hyperbole,imagery,rhyme scheme,lyric,refrain,quatrain,elegy,repetition,slam=slam poem=slam poetry,assonance,symbolism,cinquain
@@ -2391,7 +2391,7 @@ villanelle,blank verse,narrative=narrative poem,consonance,nursery rhyme,line br
 anapest,dactyl,spondee,pantoum,epitaph,clerihew,octave,sestet,volta,aubade,synecdoche,metonymy,terza rima,rondeau,ottava rima,doggerel,kenning,apostrophe,dithyramb,envoi=envoy,heroic couplet,hexameter,triolet,epithalamium
 pyrrhic
 
-play | Name a chess piece, move, or term
+play | Name a chess piece, move, or term | storm
 king,queen,pawn,rook,knight
 bishop,checkmate,check,castle=castling,stalemate,en passant,queen's gambit
 gambit,fork,pin,board=chessboard,sicilian defense=sicilian=sicilian defence,promotion=queening,grandmaster,capture=take,opening,endgame,draw,resign=resignation,skewer,sacrifice,blunder,scholar's mate=four move checkmate,french defense=french defence,ruy lopez=spanish opening,middlegame,file,rank,diagonal
@@ -2399,7 +2399,7 @@ discovered check=discovered attack,double check,clock=chess clock,fianchetto,zug
 outpost,pawn structure,vienna=vienna game,pirc=pirc defense,scandinavian=scandinavian defense,scotch game=scotch,dutch defense=dutch,alekhine's defense,nimzo-indian,grunfeld,bongcloud=bongcloud attack,zwischenzug=intermezzo,j'adoube=adjust,en prise,windmill,luft,desperado,x-ray,prophylaxis,patzer,fried liver attack=fried liver,simul=simultaneous exhibition,fischer random=chess960,philidor=philidor position
 lucena position=lucena
 
-play | Name a dance move or viral dance
+play | Name a dance move or viral dance | storm
 moonwalk,floss=flossing,twerk=twerking,worm=the worm,dab=dabbing
 macarena,whip=nae nae=whip and nae nae=whip nae nae,robot=the robot,splits=split,gangnam style,ymca,cha cha slide
 renegade,griddy=the griddy,electric slide,chicken dance,cupid shuffle,running man,twist=the twist,orange justice,sprinkler=the sprinkler,spin=twirl=pirouette,disco=disco point,hokey pokey=hokey cokey,conga=conga line,harlem shake,dougie=teach me how to dougie,hustle=the hustle,carlton=the carlton,backflip,two-step=texas two-step,thriller=thriller dance,default dance=fortnite default=default,cotton eye joe=cotton-eyed joe
@@ -2407,7 +2407,7 @@ shuffle=shuffling=melbourne shuffle,crip walk=c walk,shoot dance=shoot,headspin=
 cartwheel,arabesque,jete=grand jete,fouette,six step=6 step,tootsee roll,bernie=the bernie,lean and rock=rockaway,swim=the swim,watusi=the watusi,jerk=the jerk,pony=the pony,locomotion=the loco-motion,time warp,charleston=the charleston,kick ball change=ball change,freddie=the freddie,hully gully,apache=jump on it,batusi,buffalo=shuffle off to buffalo,black bottom=the black bottom,shim sham,suzie q=susie q
 lindy hop=lindy
 
-play | Name a magic trick or something a magician uses
+play | Name a magic trick or something a magician uses | storm
 hat=top hat,rabbit=rabbit out of a hat=pulling a rabbit out of a hat,wand=magic wand,cards=card trick=deck of cards
 disappearing=vanishing=vanish=disappearing act,coin=coin trick=coin behind the ear,sawing a woman in half=saw a woman in half=saw=sawing in half,scarf=scarves=handkerchief,cape=cloak
 levitation=levitate=floating,dove=doves=bird,assistant=lovely assistant,flowers=bouquet=fake flowers,cups and balls=cup and ball=shell game,box=trick box,smoke=smoke bomb,mirror=mirrors,escape=straitjacket=escape act=straight jacket,rings=linking rings=chinese linking rings,mind reading=mentalism=telepathy,rope=rope trick,handcuffs,sleight of hand=palming,sword swallowing=sword=swords,abracadabra=magic words=hocus pocus
@@ -2415,7 +2415,7 @@ false thumb=thumb tip=fake thumb,trap door=trapdoor,fire,removing thumb=detachab
 bullet catch=catching a bullet,teleportation=teleporting,watch=stealing a watch,milk can=milk pitcher=milk trick,needles=needle swallowing,disappearing elephant=elephant,force=card force,misdirection,zig zag girl,flight=flying,double lift,svengali deck=stripper deck,servante,metamorphosis=substitution trunk,indian rope trick,pepper's ghost,ambitious card,topit
 french drop
 
-play | Name a yo-yo, juggling, or circus act or performer
+play | Name a yo-yo, juggling, or circus act or performer | storm
 clown=clowns,lion tamer=lions=lion,juggler=juggling
 trapeze=trapeze artist,acrobat=acrobats,tightrope=tightrope walker=tightrope walking=tight rope,elephant=elephants
 ringmaster,strongman=strong man,human cannonball=cannonball,fire breather=fire breathing=fire eater,magician,contortionist,sword swallower=sword swallowing,bearded lady,unicycle=unicyclist=unicycling,bear=dancing bear,horse=horses=equestrian,stilts=stilt walker=stilt walking,trampoline,monkey=monkeys,gymnast
@@ -2431,7 +2431,7 @@ weezing,rhydon,chansey,kangaskhan,horsea,goldeen,staryu,starmie,mr mime,scyther,
 turtwig,chimchar,piplup,infernape,empoleon,torterra,garchomp,luxray,shinx,bidoof,riolu,dialga,palkia,giratina,arceus,darkrai,snivy,tepig,oshawott,zoroark,reshiram,zekrom,kyurem,chandelure,hydreigon,volcarona,froakie,fennekin,chespin,talonflame,aegislash,goodra,xerneas,yveltal,rowlet,litten,popplio,decidueye,incineroar,mimikyu,lycanroc,solgaleo,lunala,scorbunny,sobble,grookey,cinderace,dragapult,corviknight,wooloo,yamper,zacian,sprigatito,fuecoco,quaxly,lechonk,koraidon,miraidon,gholdengo,tinkaton,pawmi,unown
 dunsparce
 
-play | Name a golf term or piece of golf equipment
+play | Name a golf term or piece of golf equipment | storm
 hole=hole in one,birdie,par,club=golf club,tee
 putt=putting,bogey,eagle,driver,ball=golf ball,caddie=caddy,green
 fore,putter,iron=irons,swing,fairway,cart=golf cart,sand trap=bunker=sand,flag=pin=flagstick,rough,wedge=sand wedge=pitching wedge,mulligan,drive,chip=chipping,handicap,slice,hook,double bogey,divot,wood=woods,albatross=double eagle,hybrid,stroke,bag=golf bag
@@ -2439,7 +2439,7 @@ links,water hazard=hazard,gimme,shank,course=golf course,driving range=range,scr
 dogleg,lie,drop,condor,flop shot=flop,penalty=penalty stroke,skins,stroke play=match play,yips,backspin,loft,shaft,grip,cleats=golf shoes,worm burner,apron=fringe,stymie,mashie=niblick,ostrich,snowman,stimpmeter=stimp,duck hook,punch shot,rangefinder,best ball
 sandbagger
 
-play | Name a poker hand or poker term
+play | Name a poker hand or poker term | storm
 royal flush,full house,straight,flush
 fold=folding,pair=one pair=two of a kind,all in,three of a kind=set=trips,four of a kind=quads,bluff=bluffing
 two pair,straight flush,call,raise,check,chips=chip,ante,high card,bet=betting,river,flop,pot,dealer,blind=big blind=small blind,texas hold'em,turn,poker face,hand,ace=aces=pocket aces
@@ -2447,7 +2447,7 @@ tell,deck=cards,deal,kicker,showdown,buy-in,house,hole cards=hole card,wild card
 nuts=the nuts,shuffle,sit and go,rake,under the gun,cowboys,burn card=burn,side pot,limp=limping,community cards,check raise,suited connectors=suited,gutshot=inside straight,dead man's hand,drawing dead,float,backdoor=backdoor flush,wheel,satellite,hijack=cutoff,donk bet=donkey bet=donkey
 kojak
 
-play | Name a famous tennis player
+play | Name a famous tennis player | storm
 serena williams=serena=williams,roger federer=federer,rafael nadal=rafa nadal=nadal,novak djokovic=djokovic,venus williams=venus
 coco gauff=gauff,naomi osaka=osaka,andre agassi=agassi,maria sharapova=sharapova,carlos alcaraz=alcaraz,pete sampras=sampras,john mcenroe=mcenroe
 billie jean king,andy murray=murray,jannik sinner=sinner,anna kournikova=kournikova,arthur ashe=ashe,steffi graf=graf,iga swiatek=swiatek,aryna sabalenka=sabalenka,andy roddick=roddick,martina navratilova=navratilova,emma raducanu=raducanu,bjorn borg=borg,chris evert=evert,monica seles=seles,jimmy connors=connors,boris becker=becker,martina hingis=hingis,taylor fritz=fritz,frances tiafoe=tiafoe,ben shelton=shelton,madison keys=keys,jessica pegula=pegula
@@ -2455,7 +2455,7 @@ daniil medvedev=medvedev,alexander zverev=zverev,stefanos tsitsipas=tsitsipas,sl
 goran ivanisevic=ivanisevic,lleyton hewitt=hewitt,marat safin=safin,ilie nastase=nastase,evonne goolagong=goolagong,tracy austin,jennifer capriati=capriati,kei nishikori=nishikori,john isner=isner,gael monfils=monfils,casper ruud=ruud,holger rune=rune,david ferrer=ferrer,rene lacoste=lacoste,fred perry=perry,stan smith,gabriela sabatini=sabatini,jana novotna=novotna,mats wilander=wilander,gustavo kuerten=kuerten=guga,guillermo vilas=vilas,ken rosewall=rosewall,suzanne lenglen=lenglen,bobby riggs=riggs
 maureen connolly
 
-play | Name a famous pro wrestler
+play | Name a famous pro wrestler | storm
 john cena=cena,the rock=dwayne johnson=rock,hulk hogan=hogan,stone cold steve austin=stone cold=steve austin,the undertaker=undertaker,rey mysterio
 triple h,randy orton,ric flair,andre the giant,roman reigns,macho man=randy savage=macho man randy savage,big show,cm punk
 shawn michaels,mankind=mick foley,kane,brock lesnar,bret hart=bret the hitman hart,edge,cody rhodes,seth rollins,batista=dave bautista,chris jericho,eddie guerrero,becky lynch,charlotte flair,rhea ripley,goldberg=bill goldberg,booker t,jeff hardy,sting,ultimate warrior=the ultimate warrior,kevin nash,kurt angle,rowdy roddy piper=roddy piper,razor ramon=scott hall,logan paul,daniel bryan=bryan danielson,the miz=miz,chyna
@@ -2527,7 +2527,7 @@ bear spray,socks,pot=pots=pan=cast iron skillet,canoe=kayak,toothbrush,tarp,card
 mallet=hammer,water filter,sunglasses,garbage bags=trash bags,dog,whistle,camera,bear canister=bear box,trowel=shovel,book,skewers=roasting sticks,duct tape,propane,bungee cords,mosquito net,gps=satellite phone,iodine tablets=water purification tablets,spork,carabiner,flare,tin foil=aluminum foil,moleskin
 jiffy pop
 
-everyday | Name something in a first aid kit
+everyday | Name something in a first aid kit | storm
 band-aid=band-aids=bandage=bandages,gauze,neosporin=antibiotic ointment=ointment=antiseptic
 scissors,alcohol wipes=alcohol=rubbing alcohol,tape=medical tape,tweezers
 gloves=rubber gloves=latex gloves,ice pack=cold pack,advil=ibuprofen=aspirin=tylenol=painkillers=pain killers,wrap=ace bandage=elastic bandage=ace wrap,hydrogen peroxide=peroxide,cotton balls=cotton,thermometer,splint,tourniquet,cotton swabs=q-tips,burn cream,needle=thread,medicine=pills,mask=face mask
@@ -2551,7 +2551,7 @@ charger=phone charger,comb,mascara,bobby pins=bobby pin,coupons=coupon,pepper sp
 photos=pictures,lint,book=kindle,gun,business card=business cards,earrings=jewelry,deodorant,tide pen=tide to go,shopping list=list,toy=toys,crumbs,inhaler=epipen,floss=toothpicks,small dog=dog,sewing kit,punch card=loyalty card,flask,rosary
 ketchup packets=sugar packets=hard candy=werther's
 
-everyday | Name something people lose all the time
+everyday | Name something people lose all the time | storm
 keys=car keys,phone=cell phone,wallet=purse,socks=sock
 remote=tv remote=remote control,glasses,money,sunglasses,pen=pens
 pencil=pencils,hair ties=hair tie,jewelry=ring=earring=earrings,airpods=earbuds=headphones,game=games,teeth=tooth,hair,umbrella,weight,chapstick=lip balm,mind=their mind=sanity,charger=phone charger,time,water bottle,hat,gloves=glove=mittens,credit card=debit card,patience=temper,shoe=shoes
@@ -2583,7 +2583,7 @@ carriage=horse and buggy=buggy,trash can=garbage can,rolling backpack=backpack,h
 cooler,computer mouse=mouse,luggage cart,mop bucket,steamroller,parade float=float,book cart=library cart,covered wagon,walker,watch=clock,mars rover=rover,big wheel,penny farthing,creeper=mechanic's creeper,pizza cutter,ice cream truck=food truck,vacuum=vacuum cleaner,teacher's cart=av cart=tv cart,pottery wheel=potter's wheel,gypsy caravan=vardo,sulky
 tumbrel=tumbril
 
-everyday | Name something with buttons
+everyday | Name something with buttons | storm
 shirt,remote=remote control,phone=telephone,jacket=coat
 keyboard,calculator,elevator,controller=video game controller=game controller=xbox controller,pants=jeans,tv=television
 microwave,computer=laptop,sweater=cardigan,car,radio,watch,blouse,oven=stove,alarm clock=clock,camera,mouse,washing machine=dryer=washer,blazer=suit=tuxedo,doorbell,vest,dress,snowman,piano,dishwasher
@@ -2599,7 +2599,7 @@ wheelbarrow,stroller,saw,shopping cart,backpack,gate,trash can,flashlight,milk j
 jump rope,razor,cane,kettlebell,cabinet=cupboard,ping pong paddle=paddle,water pump=pump,love handles,coffin=casket,guitar case,tackle box=toolbox,whip,pizza cutter,ice cream scoop,truck=cb radio=trucker,beer stein=stein=beer mug,amphora=urn=vase,can opener,watering can,dagger,twitter=username=social media account,rotary phone,scythe
 organ grinder=barrel organ
 
-everyday | Name something that's sharp
+everyday | Name something that's sharp | storm
 knife=knives,scissors,needle=needles,sword,razor=razor blade
 glass=broken glass,nail=nails,thorn=thorns=rose thorn,cactus,pencil,saw
 teeth=tooth,axe,pin=pushpin=thumbtack=tack,claws=claw,blade,shark teeth=shark tooth,fork,rock=rocks,paper,fangs=fang,screw,dagger,porcupine=porcupine quill,box cutter=utility knife,cheese=cheddar=cheddar cheese,spike=spikes,arrow=arrowhead,corner=table corner=edge,scalpel,spear,icicle=ice
@@ -2607,7 +2607,7 @@ barbed wire,fish hook=hook,metal,pain,staple=staples,pen,tongue=wit=mind,cat cla
 suit=dresser=outfit,tv=calculator=brand,pine needles=pine needle,obsidian,shell=seashell,safety pin,skewer=kebab stick,sea urchin,chisel,can lid=tin can,syringe,sickle=scythe,pizza cutter,guillotine,shrapnel,harpoon=trident,bone shard=bone,diamond,cholla,swordfish,flint,rapier=epee=foil,stiletto
 ulu
 
-everyday | Name something that's sticky
+everyday | Name something that's sticky | storm
 glue,tape=duct tape,honey,gum=bubble gum=chewing gum
 syrup=maple syrup,sticky note=post-it=sticky notes=post it note,candy=lollipop=taffy,sap=tree sap,jam=jelly,stickers=sticker
 caramel,peanut butter,slime,marshmallow=marshmallows=fluff,tar,spider web=web=spiderweb,hands=kids' hands=fingers,rice=sticky rice,cinnamon roll=cinnamon buns=sticky bun,band-aid=bandage,cotton candy,gorilla glue=super glue,ice cream,velcro,soda,frosting=icing,paint=wet paint,stamp=stamps,dough=pizza dough=bread dough
@@ -2631,7 +2631,7 @@ africa=sahara,steam,fever,microwave,july=august,potato=hot potato,kettle,campfir
 seat=leather seat,yoga studio=hot yoga,kiln,sweatshirt=jacket=sweater,geyser=hot spring=hot springs,tin roof,me=you=my wife=my husband=chris hemsworth,plate=pan,goods=stolen goods,mess,attic,soldering iron=welding torch=blowtorch,equator,branding iron,lightning,dog=dog breath,earth's core=core,bunsen burner,crematorium,plasma,reactor=nuclear reactor,compost=compost pile,wok
 supernova=quasar
 
-everyday | Name something that floats
+everyday | Name something that floats | storm
 boat=ship,balloon,ice=ice cube=iceberg,duck=rubber duck=ducks,wood=log
 beach ball,life jacket=life vest,feather,cloud=clouds,raft,leaf=leaves
 bubble=bubbles,cork,pool noodle=noodle,styrofoam,ghost,person=people=swimmer,astronaut,apple=apples,kayak=canoe,surfboard=paddle board=paddleboard,inner tube=tube=floatie=floaties,buoy,oil,blimp=hot air balloon,paper=paper boat,lily pad=lily pads,poop,pool float,helium,ball,dead fish=fish
@@ -2639,7 +2639,7 @@ plastic=plastic bottle=water bottle,root beer float=root beer=ice cream,bobber,s
 cheerios=cereal=marshmallows,frisbee,message in a bottle,pumice=pumice stone,wiffle ball=ping pong ball,lemon=orange=pumpkin,boogie board,bath toy=bath toys,jellyfish=man o' war=portuguese man o' war,water strider=bug=bugs,hovercraft,hippo=whale,croutons=crouton,candle,maglev train=maglev,driftwood,bowling ball,currency=exchange rate,moses=basket=moses basket,duckweed,saturn,cranberry=cranberries
 ambergris
 
-everyday | Name something you can blow
+everyday | Name something you can blow | storm
 bubbles=bubble,nose,balloon=balloons,candle=candles=birthday candles
 whistle,kiss=kisses,trumpet=horn,leaves=leaf blower,wind
 air,smoke=smoke rings,money,tire=tires=tire a,bubble gum=gum,fuse=a fuse,dandelion=dandelions,harmonica=flute=recorder=clarinet=saxophone=tuba=trombone,kazoo,glass,hair=hair dryer,raspberry=raspberries,up a building=dynamite=explosives=bomb,snow=snow blower,tissue,dust,your mind=mind,your chance=chance=opportunity=an opportunity
@@ -2647,7 +2647,7 @@ cover=your cover,steam=off steam,hot soup=soup=food=hot chocolate,beach ball,pin
 up a photo=photo=picture,a breathalyzer=breathalyzer,house=house down,dart=blowgun=blow dart,ocarina,shofar,sail=sailboat=sails,duck call,inner tube=floaties=pool float,nintendo cartridge=cartridge,bottle=jug,blood vessel,pan flute,alphorn,peashooter=spitball,eggs=egg,speaker=a speaker,embers=coals
 organ=pipe organ
 
-everyday | Name something people collect
+everyday | Name something people collect | storm
 stamps=stamp,coins=coin,baseball cards=trading cards=sports cards,rocks=rock,pokemon cards=cards
 shells=seashells,toys,cars,dolls=barbies=barbie dolls,art=paintings,shoes=sneakers,books
 money,comic books=comics,stuffed animals=beanie babies=squishmallows,action figures,magnets=fridge magnets,records=vinyl=vinyl records,funko pops=funko pop=pops,antiques,buttons,bottle caps,keychains=key chains,postcards=post cards,jewelry,hot wheels,snow globes,pins=enamel pins,spoons,stickers,guns,trophies,shot glasses,figurines=statues,watches
@@ -2671,7 +2671,7 @@ robe,denim jacket=jean jacket,camisole=cami,suspenders,shawl,cape=cloak,bow tie,
 wetsuit=rash guard,bib,peplum,sash,bustier,dashiki,sari,bolero,shrug,peacoat=pea coat,letterman jacket=varsity jacket,bomber jacket=bomber,gilet,duster,anorak,smock,straitjacket=straight jacket,waistcoat,cummerbund,kaftan=caftan,serape,jerkin,doublet,cuirass
 spencer
 
-everyday | Name a type of fabric or material clothes are made of
+everyday | Name a type of fabric or material clothes are made of | storm
 cotton,silk,wool,polyester,denim
 leather,velvet,nylon,linen,spandex=lycra=elastane,lace,rayon
 cashmere,satin,fleece,flannel,suede,corduroy,fur=faux fur,canvas,tweed,mesh,chiffon,felt,hemp,jersey,rubber,tulle,plastic=vinyl=pvc,burlap,mohair,latex,khaki,seersucker,angora
@@ -2679,7 +2679,7 @@ terry cloth=terrycloth,yarn=knit,acrylic,muslin,viscose,gore-tex,merino=merino w
 damask,poplin,gabardine,chambray,georgette,bamboo,jacquard,flax,oilcloth=oilskin=waxed cotton,buckram,kevlar,madras,calico,batiste,crinoline,voile,lame,vicuna,bark cloth=barkcloth,pique,dupioni,ramie,boucle,camel hair
 sackcloth
 
-everyday | Name a type of car, truck, or vehicle body
+everyday | Name a type of car, truck, or vehicle body | storm
 sedan,truck=pickup=pickup truck,suv,van=minivan,convertible
 sports car,coupe,jeep,hatchback,limousine=limo,station wagon=wagon
 crossover,race car,semi=semi truck=18 wheeler,electric car=ev,bus=school bus,fire truck,police car,ambulance,taxi=cab,dump truck,monster truck,muscle car,rv=motorhome=camper,hybrid,tow truck,garbage truck,golf cart,hot rod,smart car,supercar=hypercar
@@ -2703,7 +2703,7 @@ buildings=houses,hitchhiker,accident=car accident=crash,tunnel,fields=field=gras
 tire=shredded tire=tires=blown tire,ditch,scenic overlook=scenic view=lookout,power lines=telephone poles,runaway truck ramp=truck ramp,world's largest ball of twine=roadside attraction,weigh station,adopt a highway sign=adopt-a-highway,crosses=cross=roadside memorial,sunset,hay bales=hay=hay bale,buc-ee's=bucees,cracker barrel,silo,south of the border,couch=mattress,historical marker,overpass=underpass,water tower,rumble strip=rumble strips,armadillo,fireworks stand
 wall drug
 
-everyday | Name something in an airplane or airport
+everyday | Name something in an airplane or airport | storm
 seats=seat,pilot,luggage=suitcase=bags=baggage,flight attendant=flight attendants=stewardess,passengers=people=passenger
 window=windows,security=tsa,wings=wing,planes=plane=airplane,gate=gates,bathroom=lavatory
 food=snacks,seatbelt=seat belt,tickets=ticket=boarding pass,cockpit,engine=engines,peanuts=pretzels,runway,baggage claim,tray table=tray,metal detector=body scanner=x-ray=scanner,drinks=ginger ale,aisle,oxygen mask=oxygen masks,starbucks=restaurants=restaurant=coffee,life vest=life jacket,overhead bin=overhead compartment=overhead bins,duty free=duty-free shop,passport,emergency exit=exit,headphones
@@ -2711,7 +2711,7 @@ conveyor belt=luggage carousel=carousel,moving walkway=people mover,barf bag=air
 wheelchair,lounge,safety card=safety instructions,sleeping people,jet bridge=jetway,co-pilot=copilot,flaps=rudder,neck pillow,kiosk,hangar,sbarro=cinnabon=hudson news,snakes,wine=tiny liquor bottles,massage chair,tug=baggage cart=luggage cart,windsock,chapel,galley,autopilot,bird=trapped bird,ailerons=aileron,slide=emergency slide
 ashtray
 
-everyday | Name something in a hospital
+everyday | Name something in a hospital | storm
 doctor=doctors,nurse=nurses,bed=beds=hospital bed,patient=patients=sick people,needle=needles=shots=syringe
 medicine=drugs,iv=ivs,stethoscope,wheelchair,x-ray=x-ray machine=xray,mask=masks
 gloves=latex gloves,emergency room=er,ambulance,surgeon,babies=baby=newborn,mri=mri machine=ct scanner=cat scan,scalpel,bandages=band-aids=gauze,operating room=surgery,waiting room,crutches,gown=hospital gown,cafeteria,blood,gift shop,heart monitor=ekg=ekg machine=monitor,scrubs,computer=computers,tv,clipboard=charts=chart,stretcher=gurney
@@ -2719,7 +2719,7 @@ flowers=balloons,defibrillator,oxygen=oxygen tank,germs=bacteria=viruses,morgue=
 lab=laboratory,bedpan,chapel,visitors=family,bills=bill,forceps,incubator,magazines,organs=organ,pager=beeper,helicopter=helipad,call button,anesthesiologist=anesthesia,dialysis machine=dialysis,catheter,tongue depressor,crash cart,surgical tools=retractor,curtain,biohazard bin=sharps container,ultrasound=ultrasound machine,chaplain,candy striper
 iron lung
 
-everyday | Name a job that requires a uniform
+everyday | Name a job that requires a uniform | storm
 police officer=cop=police=policeman,firefighter=fireman,nurse,doctor=surgeon
 soldier=army=military=marine,chef=cook,flight attendant,pilot,mailman=mail carrier=postal worker,security guard
 fast food worker=mcdonald's worker=cashier,waiter=waitress=server,paramedic=emt,construction worker,janitor=custodian,athlete=baseball player=football player,maid=housekeeper,mechanic,lifeguard,astronaut,bus driver,garbage man=garbage collector=sanitation worker,ups driver=delivery driver=fedex driver,referee=umpire,butler,judge,dentist=dental hygienist,plumber,sailor=navy,barista
@@ -2727,7 +2727,7 @@ bellhop=bellman=doorman,prison guard=correctional officer,park ranger,nun=priest
 exterminator,ghostbuster=ghostbusters,factory worker,beekeeper,disney character=mascot=disneyland employee,coal miner=miner,jockey,geek squad,hazmat worker,royal guard=queen's guard=beefeater=king's guard,tour guide,zookeeper,usher,blackjack dealer=casino dealer=dealer,admiral=general,swat=swat team,chauffeur=limo driver,fencer=fencing instructor,bobby,chimney sweep,playboy bunny
 swiss guard
 
-everyday | Name an occupation that starts with P
+everyday | Name an occupation that starts with P | storm
 police officer=policeman=police,pilot,plumber,professor,painter,photographer
 president,priest,principal,pharmacist,programmer,paramedic,psychologist
 psychiatrist,pediatrician,politician,physical therapist,pastor,poet,paralegal,postman=postal worker,producer,preacher,phlebotomist,physicist,physician,personal trainer,paleontologist,pianist,publicist,publisher,podiatrist,playwright,park ranger,pizza delivery driver=pizza maker,private investigator=private eye,prison guard,prosecutor
@@ -2735,7 +2735,7 @@ podcaster,project manager,probation officer=parole officer,porter,party planner,
 piano tuner,pilates instructor,philanthropist,pirate,pipefitter,patent attorney=patent lawyer,palm reader=psychic,proofreader,pet sitter,prompter,patissier=pastry chef,periodontist,press secretary,perfusionist,purser,paratrooper,parson,page,paperhanger,procurement officer,puppet maker,pollster,polygraph examiner,piercer,papyrologist,phrenologist
 ploughman=plowman
 
-everyday | Name a kind of doctor or medical specialist
+everyday | Name a kind of doctor or medical specialist | storm
 pediatrician,surgeon,dentist,cardiologist=heart doctor=heart surgeon
 eye doctor=optometrist=ophthalmologist,dermatologist=skin doctor,neurologist=brain surgeon=neurosurgeon,psychiatrist,gynecologist=obgyn=ob/gyn
 orthopedist=orthopedic surgeon=orthopedic,podiatrist=foot doctor,family doctor=general practitioner=gp=family medicine=primary care=pcp,vet=veterinarian,oncologist=cancer doctor,anesthesiologist,radiologist,chiropractor,er doctor=emergency medicine=emergency room doctor,plastic surgeon,urologist,orthodontist,ent=otolaryngologist=ear nose and throat doctor=ear nose and throat,obstetrician,psychologist,allergist=immunologist,endocrinologist,gastroenterologist
@@ -2751,7 +2751,7 @@ vanity,stand,chaise lounge=chaise=chaise longue,footstool=footrest,filing cabine
 pouf,divan,grandfather clock,lectern=podium,adirondack chair,workbench,secretary=secretary desk=rolltop desk,wingback=wingback chair,eames chair,hope chest,card table,throne,davenport,etagere,plant stand,room divider=folding screen,curio cabinet=curio,bassinet=cradle,chesterfield,campaign desk,fainting couch,canterbury,tuffet,whatnot
 escritoire
 
-everyday | Name a chore people do around the house
+everyday | Name a chore people do around the house | storm
 dishes=washing dishes=wash the dishes=doing the dishes,laundry=doing laundry=do laundry,vacuuming=vacuum
 sweeping=sweep=sweep the floor,mopping=mop=mop the floor,taking out the trash=trash=take out the trash=garbage,dusting=dust
 making the bed=make the bed=make bed,cleaning the bathroom=clean the bathroom=bathroom,mowing the lawn=mow the lawn=mowing=mow lawn,cooking=making dinner=cook,cleaning the toilet=clean the toilet=toilets=toilet,folding clothes=fold clothes=folding laundry=fold laundry,feeding the dog=feed the dog=feed the pets=feeding the pets=feed the cat,cleaning=clean room=cleaning your room=clean your room,raking leaves=rake leaves=raking,walking the dog=walk the dog,washing windows=windows=clean windows=cleaning windows,watering plants=water plants=water the plants=watering the plants,ironing=iron
@@ -2759,7 +2759,7 @@ unloading the dishwasher=empty the dishwasher=unload the dishwasher=loading the 
 scrubbing the shower=clean the shower=scrubbing the tub=clean the tub,cleaning the oven=clean the oven,changing light bulbs=change light bulbs=change a light bulb,babysitting=watching siblings,bringing in the mail=get the mail=getting the mail,painting,polishing silver=polish silver,paying bills=pay bills,changing the air filter=change the air filter=change air filter,cleaning the pool=clean the pool,chopping wood=chop wood,trimming hedges=trim the hedges=pruning=hedges,beating rugs=beat the rugs=beating the rugs,descaling the kettle=descaling the coffee maker=descale the kettle
 cleaning baseboards=baseboards=wiping baseboards=dust baseboards
 
-everyday | Name a reason people are late for work or school
+everyday | Name a reason people are late for work or school | storm
 traffic=traffic jam=bad traffic,overslept=oversleeping=slept in=sleeping in,alarm didn't go off=alarm clock=alarm=forgot to set alarm=missed alarm
 car trouble=car broke down=car problems=car wouldn't start,sick=being sick=illness,missed the bus=missed bus=bus was late=bus=late bus,flat tire
 weather=bad weather=snow=rain=storm,kids=children=getting kids ready,accident=car accident=car crash,lost keys=can't find keys=keys=couldn't find keys,doctor appointment=doctor=appointment=dentist=dentist appointment,lazy=laziness,coffee=getting coffee=stopped for coffee,breakfast=eating breakfast,got lost=lost,hungover=hangover=drunk,getting dressed=picking an outfit=clothes=couldn't find clothes,train=train delay=missed the train=subway=train was late
@@ -2775,7 +2775,7 @@ doctors=doctor=hospital=hospitals,rejection,bears=bear,the unknown=unknown,eleva
 bats,taxes=irs,debt=being poor=money problems,cats,moths=butterflies=moth,nuclear war=nuclear weapons,escalators=escalator,friday the 13th=number 13=13,love=intimacy,success,math=numbers,balloons=balloon,mirrors=mirror,ai=robots,santa=mall santa=easter bunny,phone calls,geese=goose,embarrassment=being embarrassed=judgment,mannequins=mannequin,open spaces=agoraphobia,ventriloquist dummies=ventriloquist dummy=dummies,feet,sinkholes=quicksand,buttons
 long words
 
-everyday | Name something you shouldn't do while driving
+everyday | Name something you shouldn't do while driving | storm
 text=texting=use your phone=be on your phone,sleep=fall asleep,drink=drink alcohol=drink and drive
 eat,talk on the phone=phone calls=call,put on makeup=makeup=do makeup,read=read a book
 close your eyes,speed=speeding,watch tv=watch a movie=watch videos=youtube,smoke=vape,look away=look back=turn around,shave,run a red light=run red lights=run a stop sign,take off your seatbelt=not wear a seatbelt=unbuckle,play video games=play games,take a selfie=take pictures=selfie=take photos,road rage=yell=get angry,change clothes=get dressed=take off your clothes,kiss=make out,brush your teeth,sing=dance
@@ -2791,7 +2791,7 @@ parents=mother of the bride=father of the bride,garter=garter toss,toast=speeche
 tent,table numbers=seating chart=place cards,decorations=balloons=streamers,chicken dance=electric slide=conga line,party favors=favors,something blue=something borrowed=something old,high heels=shoes,boutonniere=corsage,singles table=kids table,marriage license,ice sculpture,broken glass=breaking the glass=glass,chuppah,horse and carriage=horse=carriage,wedding crashers=wedding crasher,cake topper,jordan almonds=sugared almonds,unity candle=unity sand,broom=jumping the broom,money dance=dollar dance,string quartet=harpist=harp
 mehndi=henna
 
-everyday | Name something people do on New Year's Eve or New Year's Day
+everyday | Name something people do on New Year's Eve or New Year's Day | storm
 party=partying,countdown=count down,fireworks=watch fireworks=light fireworks
 kiss=kiss at midnight=midnight kiss,drink=drink champagne=champagne=get drunk=drinking,watch the ball drop=ball drop=times square,make resolutions=resolutions=new year's resolutions=resolution
 stay up late=stay up till midnight=stay up until midnight=stay up,sleep=sleep in=go to bed early,toast=cheers=clink glasses,celebrate,dance,eat=eat dinner=go out to eat,watch tv=watch new year's rockin' eve=watch dick clark,sing auld lang syne=auld lang syne=sing,yell happy new year=say happy new year=shout=happy new year,blow noisemakers=noisemakers=party horns,watch football=football=watch bowl games=rose bowl,watch the rose parade=rose parade=watch a parade=parade,wear funny hats=party hats=wear party hats=wear 2027 glasses
@@ -2855,7 +2855,7 @@ geo,tis,duh,mis,hum,rib,cis,umm,hog,tor,din,rue,vow,sup,hen,ons,bun,meg,phi,pun,
 foy,rho,tet,reb,ree,cel,ewe,jib,sud,wok,mim,dor,tig,kor,neb,tui,wye,hob,uns,nus,hin,bur,mut,pix,vor,fes,mib,rok,bru,toc,cru,yow,sot,tye,pis,noh,sik,kon,lye,fet,emf,ene,yuk,dif,igg,eon,gob,lop,oot,noo,reo,vim,eek,moz,gor,rit,feu,fib,lox,dob,lod,jor,rez,ope,twp,nep,iff,loy,eke,nog,fie,moc,hew,pye,pir,pec,ors,lum,sov,fou,erg,gib,uts,sez,meu,tik,kop,hod,hic,sif,ket,oxo,wyn,foh,eft,nub,jut,ick,oye,nid,tid,ens,uke,myc,rif,fon,hie,oke,tix,tew,pud,sty,leu,gos,ods,dof,vig,wey,dop,oud,fop,oms,udo,seg,ruc,tog,zit,sog,oom,pul,cud,poh,sib,ohs,dso,nef,dib,ort,mog,lig,elt,zin,irk,cep,lep,eld,boh,ehs,moy,goe,riz,gox,gur,gid,lek,dux,cwm,ern,kis,erk,eme,oup,nek,fid,ose,bys,noy,ois,pel,obo,jeu,orf,soh,jol,kir,bez,kye,ked,fug,oes,ony,lud,fiz,ums,kow,ous,rud,oor,zzz,owt,oon,piu,sey,zep,oho,gue,puy,doy,gie,fud,ech,sug,iwi,brr,kif,wos,guv,efs,kep,hup,sny,soz,puh,wog,reh,hox,tup,plu,teg,yod,ulu,tef,fum,oos,wud,feh,yok,erf,mux,kob,wus,kef,rew,hyp,gip,khi,urb,zel,poz,yob,edh,peh,xis,wem,uds,ugs,yug,ghi,gup,jow,urd,pht,sye,ule,yus,umu,wex,voe,feg,lur,olm,keb,utu,wof,zek,kue,urp,upo,gub,zos,cly,ygo,oik,mho,ziz,oys,pyx,tyg,lym,zol,kex,eik,fub,suq,ewt,vly,qis,rhy,ouk,zex,zho,vum,dzo
 zuz
 
-play | Name a word with the letter Q that doesn't start with Q
+play | Name a word with the letter Q that doesn't start with Q | storm
 required,equipment,square,require,request,unique,squad,equal,frequently,equivalent,technique,acquired
 subsequent,liquid,equally,frequency,sequence,requested,equity,equipped,frequent,requirement,equality,acquisition,inquiry,subsequently,earthquake,requiring,acquire,consequence,adequate,equation,liquor,sequel,consequently,squeeze,inequality
 mosque,antique,critique,inadequate,inquiries,acquiring,requesting,conquer,conquest,frequencies,plaque,squirrel,squadron,conquered,torque,adequately,squash,aquatic,mosquito,exquisite,equilibrium,banquet,aquarium,acquaintance,uniquely,boutique,squeezed,acquainted,equip,picturesque,cheque,tequila,squat,marquis,liquidity,squid,disqualified,acquitted,antiquity,mosquitoes,aqua,headquartered,ubiquitous,enquiry,bouquet,etiquette,squared,sequencing,inquire,squeezing,opaque,equitable,enquiries,inquisition,turquoise,baroque,conquering,unequal,sequential,physique,squire,grotesque,liquidation,equator,antiquities,prerequisite,requisite,inequalities,equities,squirt,uniqueness,inquest,conqueror,dominique,equatorial,eloquent,oblique,equestrian,equate,unquestionably,prequel,frequented,unqualified,marquee,basque,equivalence,squarely,clique,aqueous,exchequer,tranquil,relinquish,delinquent,esquire,burlesque,equine,squeaky,antiquated,mannequin,requiem,unequivocally,aquaculture,masquerade,squishy,acquittal,consequential,consequent,bequeathed,equinox,tranquility,equipping,infrequently,mystique,squatting,infrequent,inquiring,squashed,relinquished,equated,inquisitive,inquirer,liquidated,equalizer,inquired,eloquently,cirque,disqualify,colloquial,sequestration,pique,aqueduct,delinquency,lacquer,exquisitely,liquefied,vanquished,unequivocal,enquire,squeak,equating,aquifer,squandered,sequentially,sequenced,masquerading,equaliser,harlequin,inquisitor,adequacy,bequest,enquirer,squish,eloquence,squeal,sequoia,equalled,liqueur,liquidate,squint,inadequacy,unrequited,squirm,squirting,tranquillity,squander,piqued,squealing,mesquite,iniquity,croquet,obliquely,communique,marquise,racquet,foursquare,barbeque,colloquially,squalor,equalization,requisition,sasquatch,squaw,squall,critiquing,squirming,equivalency,squinting,ubiquity,equaled,sequestered,squamous,chautauqua,relinquishing,inequities,squeamish,squaring,unquestionable,masque,vanquish,inadequately,critiqued,squalid,squabble,marque,squeaking,squabbling,inequity,sequencer,burqa,acquit,disqualifying,equalize,inadequacies,roque,cinque,squealed,sequin,equalised,squatter,equalling,unquestioned,squished,sequester,bosque,colloquium,tourniquet,headquarter
@@ -2879,7 +2879,7 @@ concoction,dissipation,intensification,abdication,germination,suffocation,syndic
 palpitation,upgradation,militarisation,depredation,rededication,versification,dissimulation,defoliation,abjuration,comminution,coproduction,esterification,metallization,recondition,retrospection,itemization,phonation,misallocation,cycloaddition,distention,finalisation,undernutrition,parametrization,destabilisation,emulsification,superimposition,secularisation,cementation,spoliation,ultrafiltration,postulation,expatriation,humidification,apposition,valorization,parturition,indisposition,abruption,desulfurization,apperception,glycation,gastrulation,medicalization,extravasation,containerization,exemplification,sanitization,gyration,disfunction,bijection,serialisation,nitrification,adduction,confabulation,photoionization,recantation,exfiltration,overrepresentation,regimentation,vascularization,denervation,metrication,reoccupation,fossilization,filiation,solubilization,ascription,angulation,polymerisation,reapplication,undulation,ubiquitination,alimentation,subvention,microcirculation,revalidation,overexploitation,ministration,reassertion,vacillation,collimation,capitation,underutilization,numeration,calcination,contradistinction,cauterization,sporulation,coeducation,preimplantation,oligomerization,spallation,cannibalization,masculinization,neutralisation,desalinization,overexertion,deduplication,hyperpolarization,exponentiation,sensitisation,dehydrogenation,debilitation,colorization,digitalisation,antidiscrimination,libration,saponification,revegetation,bisection,overcompensation,intussusception,biotransformation,ambulation,felicitation,demonisation,externalization,internalisation,transection,benefaction,forestation,zonation,supersaturation,conniption,reinvestigation,valediction,prequalification,oxidization,familiarisation,purgation,disintermediation,disinflation,stigmatisation,motorization,machination,deregistration,sonication,trivialization,deselection,nitration,variegation,popularisation,immobilisation,disquisition,memorisation,emaciation,deinstitutionalization,evangelisation,circumlocution,detestation,undervaluation,insufflation,detraction,enucleation,desaturation,prefabrication,lateralization,deglaciation,regionalisation,serration,dormition,computerisation,concretion,intermodulation,preregistration,memorialization,actualisation,preconstruction,halation,reinstallation,acceptation,mischaracterization,acylation,deescalation,advocation,restauration,derealization,transmogrification,trepanation,vectorization,reinvigoration,macroevolution,demineralization,execration,abjection,degranulation,palliation,decarbonisation,repolarization,deamination,petrification,epoxidation,dehumidification,allocution,decompensation,antiabortion,dissention,depolymerization,inhumation,malediction,exsanguination,pixelation,irruption,obscuration,excoriation,pluralization,dollarization,disproportionation,rarefaction,dehumanisation,superstation,counteraction,regularisation,ultracentrifugation,inhabitation,reprobation,supination,emendation,redescription,brutalization,sulfation,solarization,reflation,adjunction,reconsolidation,microinjection,intercommunication,prestidigitation,depravation,metafiction,formalisation,corrugation,universalization,suppuration,decarbonization,ghettoization,diagonalization,exudation,defloration,recomposition,germanization,inculcation,salinization,initialisation,claudication,vituperation,pressurisation,oversaturation,deoxygenation,unionisation,cannulation,hypoventilation,caramelization,pasteurisation,nutation,striation,symbolization,disapprobation,feminisation,predetermination,cumulation,reincorporation,hyperstimulation,mensuration,subsumption,novelisation,miniaturisation,invigoration,gelation,recolonization,volution,idealisation,copolymerization,locution,decertification,overcorrection,profanation,penalization,reinsertion,overregulation,denudation,proselytization,vocalisation,deflagration,misattribution,reoperation,channelization,moxibustion,degustation,fluorination,depilation,backwardation,demystification,overgeneralization,indigenisation,legitimisation,palatalization,delocalization,sexploitation,randomisation,exaction,perambulation,idolization,desquamation,coarctation,bioturbation,electrodeposition,interpellation,stupefaction,proration,reselection,enculturation,anovulation,micturition,notarization,automatization,arabization,desensitisation,valorisation,graphitization,marketisation,volatilization,verbalization,gesticulation,luxation,energization,epilation,effectuation,halogenation,circumambulation,ozonation,westernisation,solemnization,dematerialization,castigation,patination,postelection,murmuration,axiomatization,federalisation,nominalization,debarkation,rection,micronation,indigenization,coadministration,coition,subsidisation,lunation,hemagglutination,rustication,romanticization,marketization,denaturalization,pulverization,fetishisation,noncooperation,prospection,nasalization,superinfection,derivatization,premedication,peroration,eigenfunction,depigmentation,mentation,chemisorption,virilization,intellectualization,gelatinization,genuflection,aromatization,personation,osmoregulation,refection,structuration,mediatization,postposition,cogitation,polycondensation,theorization,denationalization,indiction,disaffiliation,disarticulation,autosuggestion,creolization,saccharification,demagnetization,confliction,affixation,infibulation,decimalisation,expectoration,autorotation,sanitisation,bureaucratization,remilitarization,magnetisation,unsaturation,imprecation,exculpation,carboxylation,encrustation,reimplantation,despoliation,saltation,placentation,gemination,containerisation,materialisation,traumatization,atomisation,captivation,reacquisition,nonintervention,microevolution,recordation,incorruption,resegregation,anglicization,recompilation,factorisation,latinization,casualisation,lyophilization,repletion,anglicisation,retranslation,vaporisation,replantation,anodization,seriation,lenition,pixilation,incoordination,oversubscription,fluidization,requalification,induration,carbonylation,ingratiation,reconceptualization,impartation,cyanidation,incrustation,reinnervation,reconfirmation,dechlorination,lection,procuration,rogation,antireflection,galvanization,fraternisation,carburetion,racemization,ratiocination,botheration,infantilization,bromination,fictionalization,vitalization,monopolisation,zombification,plication,photodissociation,vinification,microdissection,immortalization,obturation,reimposition,imbibition,romanisation,circularization,intellection,spiration,deionization,catheterisation,prepublication,fasciculation,decantation,redetermination,radioprotection,divinization,stiction,misquotation,dissimilation,rehospitalization,glamorization,fractionalization,exteriorization,medicalisation,periodisation,disfiguration,photorespiration,neurulation,communization,winterization,trivialisation,stylisation,covariation,dedifferentiation,reutilization,vasodilatation,inconsideration,lacrimation,cooptation,nebulization,stridulation,aestivation,hypothecation,confutation,circumvallation,ululation,hypersecretion,capacitation,lineation,decarburization,ebullition,prefiguration,revivification,photocoagulation,keratinization,depoliticization,chrismation,sovietization,fertigation,superscription,contraposition,indention,photoproduction,oxidisation,enervation,ritualization,condonation,vernalization,reinspection,signalization,patriation,perseveration,nodulation,melioration,nondisjunction,carburization,decalcification,microencapsulation,balkanisation,exenteration,megacorporation,protraction,typification,nuclearization,immiseration,suffixation,annulation,tentation,magnetostriction,sortation,peregrination,sulfonation,himation,resonation,picturization,readaptation,codetermination,pontification,petrifaction,maldistribution,mutualization,radiolocation,depuration,quantisation,placation,disconfirmation,cerebration,alphabetization,embolisation,transamination,microgeneration,planation,revisitation,irresolution,overutilization,anthropomorphization,thermalization,explantation,motorisation,underproduction,deacidification,derecognition,introjection,datamation,bilocation,epithelialization,deindividuation,prestation,solemnisation,reaccreditation,minification,geometrization,etiolation,natation,hemodilution,particularization,autoxidation,decimalization,extenuation,conspiration,venesection,reindustrialization,laicization,colourisation,vacuolation,trilateration,reignition,deodorization,photoexcitation,swaption,consubstantiation,maladaptation,superelevation,misconstruction,refoundation,syllabification,remigration,decongestion,isomerisation,reconviction,decortication,diphthongization,vacuolization,overnutrition,depolarisation,cupellation,abreaction,chemoreception,fructification,externalisation,revaccination,jollification,departmentalization,acclimatation,symmetrization,postinfection,patronization,schematization,romanticisation,gustation,fossilisation,instauration,marination,systemization,fulmination,suburbanisation,devitrification,recolonisation,hypercorrection,pauperization,embrocation,routinization,demutualization,silicification,preelection,triplication,trisection,postgraduation,laudation,vandalization,overprotection,carburation,ghettoisation,humification,arabisation,malversation,trituration,furcation,transillumination,decussation,dolomitization,carbonisation,totalization,neglection,reimportation,villagization,variolation,cartelization
 floccinaucinihilipilification
 
-play | Name a word that ends in -ism
+play | Name a word that ends in -ism | storm
 criticism,tourism,mechanism,racism,terrorism,journalism,autism,capitalism,socialism,feminism,nationalism,communism
 metabolism,realism,activism,optimism,patriotism,fascism,baptism,sexism,liberalism,symbolism,atheism,alcoholism,prism,conservatism,skepticism,professionalism,imperialism,catholicism,colonialism,vandalism,extremism,heroism,plagiarism,cynicism,modernism
 idealism,multiculturalism,mysticism,narcissism,materialism,magnetism,secularism,populism,anarchism,schism,cannibalism,individualism,humanism,federalism,consumerism,athleticism,romanticism,pessimism,pragmatism,scepticism,altruism,nepotism,catechism,euphemism,fundamentalism,pluralism,minimalism,radicalism,exorcism,evangelism,counterterrorism,antagonism,protectionism,dynamism,paganism,naturalism,neoliberalism,feudalism,militarism,favoritism,surrealism,embolism,barbarism,creationism,determinism,nihilism,fanaticism,polymorphism,unionism,postmodernism,separatism,recidivism,environmentalism,republicanism,formalism,hypothyroidism,tribalism,relativism,veganism,exceptionalism,pacifism,bilingualism,escapism,impressionism,elitism,stoicism,lyricism,rheumatism,revisionism,rationalism,dualism,theism,urbanism,hedonism,existentialism,spiritualism,globalism,parallelism,expressionism,absenteeism,perfectionism,satanism,opportunism,progressivism,cronyism,isolationism,anachronism,sensationalism,intellectualism,monotheism,chauvinism,aphorism,empiricism,collectivism,classicism,futurism,volcanism,despotism,hypnotism,universalism,shamanism,lesbianism,internationalism,bolshevism,photojournalism,absolutism,astigmatism,botulism,commercialism,ecotourism,masochism,hooliganism,truism,fetishism,positivism,isomorphism,electromagnetism,cubism,asceticism,ageism,regionalism,egoism,dwarfism,corporatism,orientalism,interventionism,gnosticism,agnosticism,expansionism,evangelicalism,constructivism,dimorphism,hyperthyroidism,ostracism,volunteerism,albinism,eclecticism,constitutionalism,localism,traditionalism,favouritism,vigilantism,monasticism,polytheism,fatalism,structuralism,exhibitionism,factionalism,puritanism,mannerism,egotism,parasitism,paternalism,syndicalism,deism,occultism,vampirism,neuroticism
@@ -2895,7 +2895,7 @@ di,mi,eh,uh,ye,li,er,ai,ho,fa,si,ba,um,aw,xi,os,te,lo,ar,ab,ne,bi,jo,ta,aa,bo,po
 ka,ea,ky,ou,ko,gi,pe,ut,oi,ja,wo,mu,ow,ay,ee,oo,om,nu,ae,ox,ob,io,gu,od,ao,ax,xu,ef,ua,sj,fy,oy,za,ug,oe,zo
 qi
 
-play | Name a word that starts with Z
+play | Name a word that starts with Z | storm
 zone,zero,zoo,zombie,zip,zoom,zinc,zack,zoning,zodiac,zebra,zipper
 zeppelin,zeal,zoology,zest,zulu,zee,zoned,zenith,za,zeta,zig,zoological,zed,zealous,zap,zucchini,zooming,zo,zine,zaire,zephyr,zoomed,zigzag,zag,zing
 zeitgeist,zorro,zipped,zonal,zeroes,zapata,zany,zillion,zona,zipping,zander,zircon,zooey,zaman,zirconia,zippy,zoologist,zealot,zeroed,zilch,zebrafish,zippo,zirconium,zapped,zookeeper,zoot,zesty,zooplankton,zealously,zit,zinger,zin,zilla,zygote,zakat,zeroing,zapping,zoster,zzz,zoonotic,zea,ziff,zapper,zeolite,zep,zinfandel,ziplock,zinke,zippered,zigzagging,zolpidem,zygomatic,zaibatsu,zloty,zouk,zodiacal
@@ -2903,7 +2903,7 @@ ziggurat,zari,zein,zinnia,zither,ziti,zydeco,zante,zealotry,zazen,zombified,zowi
 zeze,zingano,zingiber,zoophile,zanamivir,zoner,zoysia,zoisite,zouave,zori,zineb,zymogen,zigged,zooid,zoogeography,zupan,zanies,zombification,zigging,zygomorphic,zelkova,zaftig,zanier,zeugma,zillionth,zymosan,zamia,zonally,zircaloy,zebrina,zeolitic,zooks,zester,zwanziger,zingaro,zenithal,zygoma,zingara,zanza,zabaglione,zaffar,zuz,zebrawood,zanella,zeppole,zex,zho,zanthoxylum,zoic,zorilla,zoogeographic,zyme,zanja,zwieback,zoophytes,zoospore,zite,zati,zettabyte,zwitterion
 zyzzyva
 
-play | Name a word with the letter J that doesn't start with J
+play | Name a word with the letter J that doesn't start with J | storm
 major,project,enjoy,subject,majority,injury,enjoyed,object,injured,injuries,enjoying,rejected
 objective,marijuana,benjamin,adjacent,adjusted,adjust,majesty,reject,projected,injection,conjunction,enjoyable,rejection,adjustment,ninja,subjected,injustice,enjoyment,projection,prejudice,subjective,objection,adjusting,injected,trajectory
 adjustable,rejecting,projecting,majestic,raj,objected,adjoining,rejoice,inject,unjust,projector,injuring,ejected,conjecture,adjective,adjourned,mojo,perjury,raja,adjunct,hallelujah,taj,hijacked,objectively,injure,banjo,projectile,injecting,fuji,rejoin,sj,blackjack,hijab,adjutant,hijack,objectivity,hijacking,conjure,ejection,objectionable,prejudiced,unjustified,rejoined,kanji,abject,dojo,cajun,eject,rejoicing,overjoyed,majorities,majoring,unjustly,trajectories,masjid,pooja,objecting,subjecting,disjointed,conjuring,conjured,injector,conjugate,subjectivity,haji,pajama,fjord,photojournalist,rejuvenation,majored,conjugated,misjudged,dejected,conjoined,sojourn,rejuvenated,bonjour,adjudication,puja,ouija,pejorative,conjugation,projective,subjugation,lumberjack,adjourn,mujahideen,maharaja,prejudicial,majorly,subjugated,adjuster,majlis,extrajudicial,rejuvenate,adjournment,rajah,conjugal,rejoiced,subjectively,uninjured,objectification,mahjong,rejoining,adjudged,koji,unjustifiable,injectable,injurious,adjuvant,readjust,ajar,hijacker,subjunctive,adjudicated,ejecting,objector,haj,mojito,inkjet,swaraj,deejay,rejuvenating,subjection,bijou,conjectured,disjoint,subjugate,adjudicate,carjacking,djinn,ejector,objectified,adjudicator,majestically,photojournalism,cajon,rioja,serjeant,supermajority,conjunct
@@ -2911,7 +2911,7 @@ straitjacket,conjunctivitis,enjoined,interject,perjured,applejack,interjected,ma
 conjunto,thingamajig,intersubjectivity,prajna,perjuring,ijtihad,cajones,harijan,prejudged,abjection,khoja,maladjustment,djebel,bluejeans,bluejacket,prejudgment,sojourned,surjective,subproject,basenji,bajra,ninjitsu,conjoin,adjunction,microinjection,popinjay,shinju,unconjugated,adjudge,conjoining,reinjured,megaproject,conjecturing,rejig,kopje,subjoined,deejaying,djinni,katzenjammer,polje,hajjah,feijoada,mejlis,unenjoyable,ujamaa,leatherjacket,extrajudicially,sojourning,bejeezus,adjudicative,adjustor,majestical,adjacencies,bijective,hodja,azulejos,highjack,highjacked,goujon,multijet,subjectivist,rojak,disjuncture,ejectment,conjecturally,irukandji,enjoyer,bajada,verjuice,rejectionist,keratoconjunctivitis,showjumper,punji,adjure,natterjack,panjandrum,supermajorities,sanjak,mudejar,djin,nonjudicial,rejigged,adjacently,rakija,rejuvenator,kurrajong,kinkajou,frabjous,boojum,dejeuner,tajine,majuscule,superjet,abjuring,demijohn,kilojoule,nondisjunction,photojournalistic,disjoined,enjambment,khanjar,conjugative,projectable,objectiveness,bijouterie,conjunctively,reinjected,ajuga,injuriously,ejaculator,subjacent,introjection,prejudicially,hejira,mahjongg,unjam,deject,djellaba,fjeld,adjustive,skijoring,veejay,reinjury,banjoist,rejigger,feijoa,superjumbo,ajee,sjambok,objectionably,straitjacketed,disjointedness,steeplejack,rejector,highjacking,rejiggered,adjectivally,adjudging,zanja,gajo,interjurisdictional,disjunctively,roji,rejigging,traject,megajoule,adjustably,ejective,adjured,serjeanty
 hajj
 
-play | Name a word that ends in the letter I
+play | Name a word that ends in the letter I | storm
 anti,semi,mini,taxi,ski,sri,shanghai,chi,alumni,modi,kai,chili
 bikini,uni,rabbi,sushi,graffiti,spaghetti,samurai,safari,jedi,wiki,shri,phi,mali,tsunami,tai,broccoli,quasi,fungi,psi,boi,stimuli,gemini,midi,jai,deli
 obi,dui,kiwi,ami,siri,chai,dei,chilli,tripoli,sai,martini,moi,rai,mani,fuji,kali,hui,paparazzi,ani,nuclei,tori,lei,yogi,wai,bhai,rei,macaroni,tiki,sensei,alibi,illuminati,desi,koi,sari,khaki,swami,sui,confetti,kami,pepperoni,kanji,yeti,peri,rani,petri,bambi,zucchini,rami,alkali,origami,maki,jacuzzi,magi,dali,hoi,jihadi,salami,sei,garibaldi,mufti,ravioli,kimchi,poi,corgi,fermi,puri,haji,mariachi,wadi,simi,shanti,bonsai,loci,wasabi,tui,parti,cardi,rishi,cacti,ghibli,marconi,muni,ghazi,panini,mandi,meri,tutti,bani,koji,miri,sashimi,bodhi,nori,wali,kabuki,reiki,beni,calamari,saki,kundalini,roti,tali,taki,radii,divi,venturi,gobi,bhakti,gnocchi,teriyaki,dari,machi,sakai,chianti,biryani,hori,afghani,sati,termini,moti,certiorari,avanti,quai,noni,rabi,foci,soli,arti,patchouli,pastrami,samadhi,padi,ennui,nisi,ahi,lazuli,pylori,potpourri,umami,combi,bindi,kumari,tandoori,kuti,cannoli,banzai,acai,libri,papyri,kabaddi,tabi,literati,tahini,aioli,roshi,lanai,kati,chichi,fini,basti,gori,daiquiri,yoni,vali,shoji,issei,biscotti,syllabi,ngai,amici,carabinieri,paoli,askari,tatami,genii,muesli,hadji,effendi,aarti,guarani,inti,smriti,muti,moduli,sori,alveoli,torii,basmati,khadi,pahlavi,timpani,kazi,deni,maharishi,tortellini,renminbi,tipi,scampi,kaki,gari,iwi,samiti,hajji
