@@ -1,0 +1,18 @@
+{
+  "name": "Rarefy",
+  "short_name": "Rarefy",
+  "description": "A daily rare-answer game. The rarer your answer, the higher your balloon climbs.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#16213f",
+  "theme_color": "#16213f",
+  "categories": ["games", "trivia"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "Unlimited", "url": "./#unlimited" }, { "name": "Party", "url": "./#party" }]
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rarefy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Seven prompts, 15 seconds each. Rarer answers climb higher and earn extra fuel.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="theme-color" content="#16213f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rarefy">
+<meta property="og:title" content="Rarefy">
+<meta property="og:description" content="Seven prompts, 15 seconds each. The rarer your answer, the higher you climb.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://davisgood.github.io/rarefy/">
+<meta property="og:image" content="https://davisgood.github.io/rarefy/icons/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="#today">Rarefy</a>
+  <nav id="nav" aria-label="Main">
+    <a href="#today">Today</a><a href="#unlimited">Unlimited</a><a href="#party">Party</a><a href="#packs">Packs</a><a href="#archive">Archive</a><a href="#hangar">Hangar</a><a href="#help">How to play</a>
+  </nav>
+  <button id="sound" class="round" type="button" aria-pressed="true" aria-label="Sound"></button>
+  <button id="menu" class="round" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main id="view" tabindex="-1"></main>
+<div id="say" class="sr" aria-live="polite"></div>
+<dialog id="ask"><p id="askText"></p><div class="row"><button id="askYes" class="go" type="button">Leave flight</button><button id="askNo" class="soft" type="button">Keep flying</button></div></dialog>
+<noscript>Rarefy needs JavaScript to fly.</noscript>
+<script src="questions.js"></script>
+<script src="engine.js"></script>
+<script src="flyers.js"></script>
+<script src="scene.js"></script>
+<script src="install.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

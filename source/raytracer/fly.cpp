@@ -1,0 +1,83 @@
+#include "core.h"
+struct Obj{string n;F yaw,elev,half,aspect;int light;V b0,b1;std::function<D(V)> map;std::function<Mat(int,V,V)> mat;std::vector<Scene::Disc> discs;int W=440;F roll=0;};
+enum{WHITE,GREY,DARK,GLASS,RED,BLUE,CLOTH,WOOD,SKIN,BLACK,SOLAR,GOLD,STEEL,BLANKET,SUIT,LATEX,CREAM,FEATHER,NAVY};
+static Mat base(int m){Mat k;auto s=[&](int h,F r,F sp,F me=0){k.alb=hex(h);k.rough=r;k.spec=sp;k.metal=me;};switch(m){case WHITE:s(0xdfe4ea,.3,.05);break;case GREY:s(0x9aa4b2,.4,.05);break;case DARK:s(0x23262f,.5,.04);break;case GLASS:s(0x0b1220,.08,.09);break;case RED:s(0xb4262c,.3,.05);break;case BLUE:s(0x1f55a5,.3,.05);break;case CLOTH:s(0xe8d9b8,.9,0);k.trans=.35;break;case WOOD:s(0x8a5a34,.6,.03);break;case SKIN:s(0xc99070,.8,.02);break;case BLACK:s(0x1b1f2a,.35,.08);break;case SOLAR:s(0x101c4a,.15,.08);break;case GOLD:s(0xe8a838,.28,.55,.5);break;case STEEL:s(0xe3e7ee,.12,.5,.45);break;case BLANKET:s(0xdfe3ea,.5,.05);break;case SUIT:s(0x20222b,.9,0);break;case LATEX:s(0xf2f2f0,.25,.06);k.trans=.3;break;case CREAM:s(0xf3ead6,.6,.03);break;case FEATHER:s(0x5d4c3f,.9,0);break;case NAVY:s(0x1c2b4f,.4,.05);break;}return k;}
+static Mat panel(V p,F gx,F gy,int col){Mat k=base(SOLAR);k.alb=hex(col);F a=fractf(gx),b=fractf(gy);if(min(a,1-a)<.045f||min(b,1-b)<.045f)k.alb=hex(0xb9a980);else k.alb=k.alb*(.85f+.3f*h3((int)floorf(gx),(int)floorf(gy),3));return k;}
+static V Az(V p){p.z=fabsf(p.z);return p;}
+static F fus(V p,F x0,F x1,F r,F nose,F tail,F up,F tr){F x=p.x,R=r,cy=0;if(x>x1-nose){F t=clampf((x-(x1-nose))/nose);R=r*sqrtf(max(0.f,1-t*t));cy=-r*.18f*t*t;}else if(x<x0+tail){F t=clampf((x0+tail-x)/tail);R=mixf(r,tr,t*t*(1.6f-.6f*t));cy=up*t*t;}F d=hypotf(p.y-cy,p.z)-R;F e=max(x0-x,x-x1);return e>0?hypotf(max(d,0.f),e)*.8f:max(d*.72f,e);}
+int main(int n,char**v){int spp=atoi(v[1]);string only=n>2?v[2]:"";std::vector<Obj> O;
+ {Obj o{"wright",-52,14,62,.72,0,V(-40,-20,-53),V(44,26,53)};o.discs={{V(-13,3,17),V(1,0,0),11.5,V(.62,.47,.33),.3},{V(-13,3,-17),V(1,0,0),11.5,V(.62,.47,.33),.3}};
+  o.map=[](V p){V a=Az(p);F sag=-.0011f*a.z*a.z;D h{wing(V(p.x,p.y+8-sag,a.z),9,17.5,17,0,51,.7),CLOTH};h=U(h,{wing(V(p.x,p.y-9-sag,a.z),9,17.5,17,0,51,.7),CLOTH});
+   for(F z:{3.f,13.f,26.f,38.f,49.5f})for(F x:{7.5f,-5.5f})h=U(h,{cap(a,V(x,-8+sag,z),V(x,9+sag,z),.42),WOOD});
+   for(int i=0;i<3;i++){F z0=i==0?13:i==1?26:38,z1=i==0?26:i==1?38:49.5;for(F x:{7.5f,-5.5f}){h=U(h,{cap(a,V(x,-8,z0),V(x,8,z1),.1),DARK});h=U(h,{cap(a,V(x,8,z0),V(x,-8,z1),.1),DARK});}}
+   for(F y:{-1.f,4.5f}){h=U(h,{wing(V(p.x-34,p.y-y+3,a.z),4,7,6,0,17,.4),CLOTH});}
+   h=U(h,{cap(a,V(8,-8,7),V(33,-4,6),.42),WOOD});h=U(h,{cap(a,V(8,8,7),V(33,1.5,6),.35),WOOD});h=U(h,{cap(a,V(33,-4,6),V(33,1.8,6),.35),WOOD});h=U(h,{cap(a,V(33,-4,14),V(33,1.8,14),.3),WOOD});
+   h=U(h,{cap(a,V(-8,-7,4),V(-33,-2,4),.4),WOOD});h=U(h,{cap(a,V(-8,8,4),V(-33,6,4),.4),WOOD});h=U(h,{box(a-V(-34,2,3.5),V(3.2,8.5,.25),.1),CLOTH});
+   h=U(h,{cap(a,V(-12,-13.5,6),V(17,-13.5,6),.55),WOOD});h=U(h,{cap(a,V(17,-13.5,6),V(32,-5,6),.5),WOOD});for(F x:{7.f,-6.f})h=U(h,{cap(a,V(x,-13.5,6),V(x,-8,6),.35),WOOD});
+   h=U(h,{cap(p,V(-10,-5.4,-3),V(3,-5.2,-3),1.7,2),SUIT});h=U(h,{ell(p-V(6.6,-4,-3),V(1.8,1.7,1.5)),SKIN});h=U(h,{ell(p-V(6.1,-3.3,-3),V(1.9,1.4,1.6)),SUIT});h=U(h,{box(p-V(-1,-4.6,6),V(4,2,2.6),.4),GREY});
+   h=U(h,{cap(a,V(-13,3,17),V(-5,3,17),.5),WOOD});return h;};
+  o.mat=[](int m,V p,V){Mat k=base(m);if(m==CLOTH){F r=fabsf(fractf(p.z/3.1f)-.5f);k.alb=k.alb*(1-.16f*sstep(.43f,.5f,r))*(.93f+.12f*vnoise(p*.7f));}return k;};O.push_back(o);}
+ {Obj o{"helicopter",-150,12,58,.62,0,V(-56,-19,-14),V(34,20,14)};o.discs={{V(2,17.6,0),V(0,1,0),50,V(.75,.78,.85),.2},{V(-51.5,8,-2.4),V(0,0,1),8,V(.8,.82,.88),.25}};
+  o.map=[](V p){V a=Az(p);F b=ell(p-V(8,-.5,0),V(21,10.5,9.2));b=smin(b,ell(p-V(-4,5,0),V(17,6.5,6)),6);b=smin(b,cap(p,V(-10,4,0),V(-51,6,0),4,1.3),7);D h{b*.85f,RED};h=U(h,{wing(V(p.x,p.z,p.y-5),-45,9,5,6,12,.5),RED});h=U(h,{wing(V(p.x,p.y-5.5,a.z),-37,5,4,1,8,.4),RED});
+   h=U(h,{cap(a,V(-13,-16.5,9),V(24,-16.5,9),.65),DARK});h=U(h,{cap(a,V(24,-16.5,9),V(28,-13.5,9),.6),DARK});for(F x:{-5.f,15.f})h=U(h,{cap(a,V(x,-16.5,9),V(x,-7,5),.6),DARK});
+   h=U(h,{cyly(p-V(2,14,0),1,4.5),GREY});V q=ry(p-V(2,17.6,0),.6);h=U(h,{box(q,V(50,.18,1.3),.1),DARK});h=U(h,{box(p-V(-51.5,8,-2.4),V(.6,8,.15),.1),GREY});return h;};
+  o.mat=[](int m,V p,V nn){Mat k=base(m);if(m==RED){bool g=p.x>7&&p.y>-4.5+(p.x-7)*-.1&&p.y<8.6;F f=fabsf(p.z);if(p.x>19&&f<.5f)g=false;if(p.x<9.2&&p.x>7)g=false;bool win=p.x<5&&p.x>-7&&p.y>-2&&p.y<6.2;if(g||win)k=base(GLASS);else if(p.y<-3.4&&p.y>-5.2)k=base(WHITE);}return k;};O.push_back(o);}
+ for(int fr=0;fr<6;fr++){Obj o{"goose"+std::to_string(fr),-32,16,30,.8,0,V(-20,-21,-27),V(28,23,27)};o.W=110;F ph=fr/6.f*6.2831853f,A=sinf(ph)*.62f,B=sinf(ph-.9f)*.55f;
+  o.map=[A,B](V p){V a=Az(p);F b=ell(p-V(-1,0,0),V(12,3.7,3.4));b=smin(b,cap(p,V(8,.6,0),V(21,2.6,0),1.8,1.05),3);D h{b,FEATHER};h=U(h,{ell(p-V(22.5,2.9,0),V(2.1,1.25,1.15)),BLACK});h=U(h,{cap(p,V(24,2.7,0),V(26.5,2.3,0),.6,.3),DARK});h=U(h,{wing(V(p.x,p.y-.5,a.z),-10,7,4,2,2.6,.6),FEATHER});
+   V w=rx(a-V(0,1,1.5),A);h=U(h,{wing(w,6,10,8.5,-1,12,.55),FEATHER});V w2=rx(w-V(0,0,11.6),B);h=U(h,{wing(w2,7,8.5,2.2,7,13.5,.4),FEATHER});h.d*=.8f;return h;};
+  o.mat=[](int m,V p,V nn){Mat k=base(m);if(m==FEATHER){if(p.x>9)k.alb=hex(0x15151a);else if(p.x<-9)k.alb=hex(0xe8e4dc);else k.alb=mix(hex(0xb8a68f),hex(0x5a4a3d),sstep(-.6f,.4f,nn.y))*(.75f+.5f*vnoise(p*1.3f));}else if(m==BLACK&&p.y<2.6f&&p.x<22.6f)k.alb=V(.85f);return k;};O.push_back(o);}
+ {Obj o{"cessna",-148,15,56,.62,0,V(-46,-17,-52),V(37,19,52)};o.discs={{V(33.5,-1,0),V(1,0,0),11,V(.8,.83,.9),.26}};
+  o.map=[](V p){V a=Az(p);F b=ell(p-V(12,-2,0),V(21,6.2,5.3));b=smin(b,box(p-V(5,1.5,0),V(9.5,6.3,4.6),3),4);b=smin(b,cap(p,V(-4,0,0),V(-43,2,0),4.4,1.2),6);D h{b*.85f,WHITE};h=U(h,{wing(V(p.x,p.y-8.6,a.z),13,13.5,9,1.5,51,1,.03),WHITE});
+   h=U(h,{wing(V(p.x,p.y-2,a.z),-33,9,6,2.5,17,.6),WHITE});h=U(h,{wing(V(p.x,p.z,p.y-2),-29,13,6,10,16,.6),RED});h=U(h,{cap(a,V(7,-5,4.5),V(7,8.5,24),.5),WHITE});
+   h=U(h,{cap(a,V(2,-6,3),V(1,-12.5,10),.6),GREY});h=U(h,{cylz(a-V(1,-13,10.6),2.6,1),DARK});h=U(h,{cap(p,V(26,-6,0),V(27,-12.5,0),.6),GREY});h=U(h,{cylz(p-V(27,-13,0),2.4,.9),DARK});h=U(h,{ell(p-V(33,-1.5,0),V(3,1.9,1.9)),RED});h=U(h,{ell(a-V(1,-12,10.6),V(4.4,1.8,1.6)),WHITE});return h;};
+  o.mat=[](int m,V p,V nn){Mat k=base(m);if(m==WHITE&&fabsf(p.z)<5.6f&&p.y<8.2f){if(p.x>-9&&p.y>2.2f&&p.x<19&&!(p.x>4.3f&&p.x<5.6f)&&!(p.x<-3.4f&&p.x>-4.6f)&&p.y>2.2f+max(0.f,p.x-14)*.2f)k=base(GLASS);else if(p.x>-42&&p.y<.6f&&p.y>-1.2f)k=base(RED);else if(p.y<-1.8f&&p.y>-2.4f)k=base(NAVY);}else if(m==WHITE&&fabsf(p.z)>44)k=base(RED);return k;};O.push_back(o);}
+ {Obj o{"airliner",-33,13,60,.56,1,V(-55,-13,-53),V(53,27,53)};
+  o.map=[](V p){V a=Az(p);D h{fus(p,-52,52,5.6,15,32,3,.7),WHITE};h=U(h,{wing(V(p.x,p.y+3.4,a.z),17,23,5,30,51,1.5,.09),GREY});h=U(h,{wing(V(p.x,p.y+3.4,a.z),17,12,4,10,12,1.8,.09),GREY});h=U(h,{wing(V(p.x,p.y-2.6,a.z),-36,11,4.5,11,19,.8,.09),GREY});h=U(h,{wing(V(p.x,p.z,p.y-3.5),-31,17,7,16,21,.8),BLUE});
+   V e=a-V(12,-6.6,18);F c=max(cylx(e,3.5+.0f-.02f*fabsf(e.x),6.5),-cylx(e-V(6,0,0),2.9,4));h=U(h,{c,NAVY});h=U(h,{cylx(e-V(2,0,0),2.8,.6),DARK});h=U(h,{ell(e-V(3,0,0),V(2.2,1,1)),STEEL});h=U(h,{cap(e,V(-5,0,0),V(-10,0,0),2.2,1),STEEL});h=U(h,{box(e-V(-3,3.5,0),V(5,1.6,.4),.2),WHITE});h=U(h,{wing(V(p.x+30.5,a.z-50.3,p.y-1),17.5,4,2,3,6,.3),BLUE});return h;};
+  o.mat=[](int m,V p,V nn){Mat k=base(m);if(m==WHITE&&fabsf(p.z)>1){F w=fractf(p.x/2.3f);if(p.y>.6f&&p.y<2.1f&&w>.28f&&w<.76f&&p.x>-34&&p.x<38)k=base(GLASS);if(p.y<-1.6f&&p.y>-2.4f)k=base(BLUE);for(F x:{37.f,-31.f,8.f})if(fabsf(fabsf(p.x-x)-1.4f)<.13f&&p.y<3.4f&&p.y>-1.5f)k.alb=k.alb*.5f;if(p.y<-2.4f)k.alb=hex(0xb9c2ce);}if(m==WHITE&&p.x>43.5f&&p.x<48.6f&&p.y>1.f&&p.y<3.4f)k=base(GLASS);return k;};O.push_back(o);}
+ {Obj o{"concorde",-146,15,64,.42,1,V(-62,-9,-27),V(63,20,27)};
+  o.map=[](V p){V a=Az(p);F cy=p.x>40?-(p.x-40)*(p.x-40)*.005f:0;F R=p.x>24?2.9f*sqrtf(clampf((62-p.x)/38)):p.x<-34?mixf(2.9f,.5f,powf(clampf((-34-p.x)/27),1.4f)):2.9f;D h{max((hypotf(p.y-cy,p.z)-R)*.7f,max(p.x-62,-61-p.x)),WHITE};
+   F t=clampf((32-p.x)/78),hs=25*(.22f*sstep(0,.35f,t)+.78f*powf(t,1.75f));hs=min(hs,25.f);F d=max((a.z-hs)*.55f,max(p.x-32,-46-p.x));F th=.9f*(1-a.z/34);h=U(h,{max(d,fabsf(p.y+1.7f)-th)*.8f,WHITE});
+   h=U(h,{wing(V(p.x,p.z,p.y-1.5),-27,27,9,21,16,.6),WHITE});h=U(h,{box(a-V(-33,-4.2,11.5),V(14,1.9,4),.5),GREY});h=U(h,{max(cylx(a-V(-47,-4,9.6),1.7,2.4),-cylx(a-V(-49,-4,9.6),1.4,2)),STEEL});h=U(h,{max(cylx(a-V(-47,-4,13.6),1.7,2.4),-cylx(a-V(-49,-4,13.6),1.4,2)),STEEL});return h;};
+  o.mat=[](int m,V p,V nn){Mat k=base(m);if(m==WHITE&&fabsf(p.z)>1&&fabsf(p.z)<3.2f&&p.y>.3f&&p.y<1.2f&&p.x>-34&&p.x<36&&fractf(p.x/1.8f)>.45f)k=base(GLASS);if(m==WHITE&&p.x>43&&p.x<46&&p.y>.7f)k=base(GLASS);if(m==WHITE&&p.y>10&&p.y<13)k=base(BLUE);else if(m==WHITE&&p.y>13&&p.y<14.4f)k=base(RED);return k;};O.push_back(o);}
+ {Obj o{"blackbird",-36,20,62,.5,2,V(-54,-7,-29),V(62,16,29)};
+  o.map=[](V p){V a=Az(p);F t=clampf((61-p.x)/50),R=3.2f*powf(t,.55f);if(p.x<-25)R*=mixf(1,.25f,clampf((-25-p.x)/27));F w=mixf(1,2.1f,sstep(0,.35f,t))*(p.x<0?mixf(1,.5f,clampf(-p.x/30)):1);D h{max(ell(V(0,p.y,p.z),V(1e4,max(R,.05f),max(R*w,.05f)))*.6f,max(p.x-61,-52-p.x)),BLACK};
+   h=U(h,{wing(V(p.x,p.y,a.z),8,44,13,31,27,.8),BLACK});F nr=3.7f-.0f;V e=a-V(-14,.2,16);h=U(h,{max(cylx(e,nr-.0025f*e.x*e.x*.5f,22),-cylx(e-V(22,0,0),2.9,4)),BLACK});h=U(h,{cap(e,V(17,0,0),V(27,0,0),2.3,.15),DARK});h=U(h,{max(cylx(e-V(-22,0,0),2.9,2),-cylx(e-V(-24,0,0),2.5,2)),STEEL});
+   V f=rx(a-V(0,3,16),.26f);h=U(h,{wing(V(p.x,f.z,f.y),-18,16,8,9,12,.6),BLACK});return h;};
+  o.mat=[](int m,V p,V nn){Mat k=base(m);if(m==BLACK){k.alb=k.alb*(.8f+.4f*vnoise(p*.35f));if(p.x>36&&p.x<43&&p.y>1.3f&&fabsf(p.z)<2.4f)k=base(GLASS);F s=min(fractf(p.x/8.f),1-fractf(p.x/8.f));if(s<.012f)k.alb=k.alb*.5f;}return k;};O.push_back(o);}
+ {Obj o{"x15",-146,16,60,.5,3,V(-48,-19,-20),V(56,22,20)};
+  o.map=[](V p){V a=Az(p);F R=p.x>16?4.6f*powf(clampf((55-p.x)/39),.6f):4.6f;D h{max((hypotf(p.y,p.z)-R)*.7f,max(p.x-55,-45-p.x)),BLACK};h=U(h,{box(a-V(-12,0,4.6),V(31,2,2.2),1.2),BLACK});h=U(h,{wing(V(p.x,p.y,a.z-3),4,21,6,14,15,.7),BLACK});h=U(h,{wing(V(p.x,p.y+.5,rx(a,-.26f).z-3),-27,13,7,10,14,.6),BLACK});
+   F f=max(max(-33-(p.y-4)*.25f<p.x?p.x+33+(p.y-4)*.25f:-45-p.x,fabsf(p.z)-(-p.x-29)*.16f),max(p.y-20,-17-p.y));h=U(h,{f*.8f,BLACK});h=U(h,{max(cylx(p-V(-46,0,0),3.3,2),-cylx(p-V(-48,0,0),2.8,2)),STEEL});h=U(h,{ell(p-V(24,3.4,0),V(6,1.6,1.8)),BLACK});return h;};
+  o.mat=[](int m,V p,V nn){Mat k=base(m);if(m==BLACK){if(p.x>25&&p.x<30&&p.y>3)k=base(GLASS);else if(p.y>14&&p.y<16.5f)k.alb=hex(0xe8b52f);else if(fabsf(p.z)>3&&p.x>-14&&p.x<10&&fabsf(p.y)<.9f&&fractf(p.x/3.4f)>.3f&&fabsf(p.z)<7.4f)k.alb=V(.8f);}return k;};O.push_back(o);}
+ {Obj o{"sonde",20,4,42,2.55,3,V(-28,-106,-28),V(28,106,28)};o.W=260;
+  o.map=[](V p){D h{sph((p-V(0,74,0))*V(1,p.y<74?.9f:1.f,1),26),LATEX};h=U(h,{cap(p,V(0,46,0),V(0,41,0),2.2,1),LATEX});h=U(h,{cap(p,V(0,42,0),V(0,-82,0),.32),CREAM});V q=p-V(0,6,0);F r=hypotf(q.x,q.z);h=U(h,{max(fabsf(ell(q,V(12,13,12)))-.3f,-q.y+1)*.8f,RED});for(int i=0;i<4;i++){F a=i*1.57f+.4f;h=U(h,{cap(p,V(cosf(a)*11.8f,7,sinf(a)*11.8f),V(0,-14,0),.16),CREAM});}h=U(h,{box(p-V(0,-88,0),V(6.5,7,6.5),.8),WHITE});h=U(h,{cap(p,V(6,-84,0),V(15,-78,0),.4),STEEL});h=U(h,{cap(p,V(0,-94,0),V(0,-104,0),.3),STEEL});return h;};
+  o.mat=[](int m,V p,V nn){Mat k=base(m);if(m==RED&&fractf(atan2f(p.x,p.z)/6.2831853f*8+4)>.5f)k=base(CREAM);if(m==WHITE&&p.y<-90&&p.y>-92)k=base(RED);return k;};O.push_back(o);}
+ {Obj o{"sputnik",18,8,56,.85,3,V(-56,-42,-42),V(16,42,42)};
+  o.map=[](V p){D h{sph(p,15),STEEL};V a(p.x,fabsf(p.y),fabsf(p.z));h=U(h,{cap(a,V(-9,8,8),V(-54,27,27),.55,.3),GREY});h=U(h,{cap(a,V(-8,7.6,7.6),V(-13,10.4,10.4),1.3,.7),STEEL});F g=fabsf(p.x+1)-.5f;h=U(h,{max(sph(p,15.35),g),GREY});return h;};
+  o.mat=[](int m,V p,V nn){return base(m);};O.push_back(o);}
+ {Obj o{"iss",24,24,62,.8,3,V(-58,-33,-32),V(58,33,30)};o.W=640;
+  o.map=[](V p){V a(fabsf(p.x),p.y,p.z);V t=p;D h{box(p,V(57,1.7,1.5),.2)+.35f*sstep(.2f,.5f,fabsf(fractf(p.x/3.4f)-.5f)),GREY};
+   for(F x:{33.f,51.f}){V q=V(a.x-x,fabsf(p.y),p.z);q=ry(q,.35f);h=U(h,{box(q-V(0,17.5,0),V(6.4,14.5,.12)),SOLAR});h=U(h,{cap(q,V(0,1,0),V(0,32,0),.4),STEEL});}
+   for(F z:{-5.f}){V q=V(a.x-15,p.y,p.z-z);h=U(h,{box(q-V(0,-1,-9),V(3.4,.25,10)),BLANKET});}
+   h=U(h,{cap(p,V(0,-4.6,-24),V(0,-4.6,22),3.3),BLANKET});h=U(h,{cap(p,V(-13,-4.6,17),V(13,-4.6,17),3),BLANKET});h=U(h,{cyly(p-V(0,-10.5,13),2.4,3),BLANKET});h=U(h,{cap(p,V(0,-4.6,-24),V(0,-4.6,-29),2.2,1.4),GREY});h=U(h,{cyly(p-V(0,-11,-10),2,4),BLANKET});h=U(h,{cap(p,V(0,-4.6,22),V(0,-4.6,27),2.6,1.8),WHITE});
+   h=U(h,{box(p-V(0,-4.6,-20),V(15,.15,2.6)),SOLAR});h=U(h,{cap(p,V(4,2,4),V(13,9,8),.5),WHITE});h=U(h,{cap(p,V(13,9,8),V(19,3,13),.5),WHITE});return h;};
+  o.mat=[](int m,V p,V nn){Mat k=base(m);if(m==SOLAR){if(fabsf(p.y)>2.5f||fabsf(p.x)>25){k=panel(p,p.x/1.6f,p.y/2.1f,0x7a3f12);k.trans=.25;F e=fabsf(fabsf(p.x)-33)<fabsf(fabsf(p.x)-51)?33:51;}else k=panel(p,p.x/2.f,p.z/2.6f,0x14245c);}else if(m==BLANKET){F s=min(fractf(p.z/5.f),1-fractf(p.z/5.f));if(s<.05f)k.alb=k.alb*.45f;k.alb=k.alb*(.85f+.25f*vnoise(p*.9f));if(fabsf(p.z-17)<1&&0)k.alb=V(0);}else if(m==GREY&&fractf(p.x/3.4f)<.12f)k.alb=k.alb*.4f;return k;};O.push_back(o);}
+ {Obj o{"hubble",-146,14,56,.95,3,V(-36,-20,-46),V(52,34,46)};o.roll=.35;
+  o.map=[](V p){V a=Az(p);D h{max(cylx(p-V(13,0,0),9,22),-cylx(p-V(36,0,0),8.3,16)),BLANKET};h=U(h,{cylx(p-V(-21,0,0),11.5,13),BLANKET});V d=rz(p-V(35,8.5,0),-1.05f);h=U(h,{cylx(V(d.y,d.x-9,d.z),9.2,.4),BLANKET});V q=rx(a-V(-3,0,0),0);h=U(h,{box(V(q.x,rx(q,.5f).y,q.z-28),V(11,.3,15)),SOLAR});h=U(h,{cap(a,V(-3,0,8),V(-3,0,15),.8),STEEL});h=U(h,{cap(p,V(-6,-11,0),V(-6,-18,0),.5),STEEL});h=U(h,{cylx(rz(p-V(-6,-18,0),.6),3.6,.3),BLANKET});
+   for(F x:{-28.f,-14.f,4.f,22.f}){F rr=x<-8?11.7f:9.2f;h=U(h,{hypotf(p.x-x,hypotf(p.y,p.z)-rr)-.4f,GOLD});}return h;};
+  o.mat=[](int m,V p,V nn){Mat k=base(m);if(m==SOLAR)k=panel(p,p.x/2.75f,p.z/3.f,0x3b2c62);if(m==BLANKET){k.metal=.35f;k.spec=.4;k.rough=.32f+.2f*vnoise(p*.8f);k.alb=hex(0xd5dae2)*(.75f+.4f*vnoise(p*1.7f));if(p.x>-8&&p.x<34.9f&&hypotf(p.y,p.z)<8.6f)k=base(DARK);}return k;};O.push_back(o);}
+ {Obj o{"gps",28,18,60,.6,3,V(-13,-24,-57),V(13,16,57)};o.yaw=60;
+  o.map=[](V p){V a=Az(p);D h{box(p,V(9,10,10),.6),GOLD};h=U(h,{box(a-V(0,0,34),V(9,.35,21)),SOLAR});h=U(h,{cap(a,V(0,0,10),V(0,0,14),.8),STEEL});for(int i=0;i<3;i++)for(int j=0;j<3;j++)h=U(h,{cyly(p-V((i-1)*5.6f,-14,(j-1)*5.6f),1.9,4.5),WHITE});h=U(h,{box(p-V(0,10.4,0),V(7,.4,8)),STEEL});return h;};
+  o.mat=[](int m,V p,V nn){Mat k=base(m);if(m==SOLAR){k=panel(p,p.x/2.25f,p.z/2.6f,0x14285f);if(fabsf(fabsf(p.z)-34)<.4f)k=base(STEEL);}if(m==GOLD){k.rough=.25f+.35f*vnoise(p*.9f);k.alb=k.alb*(.7f+.5f*vnoise(p*1.3f));}return k;};O.push_back(o);}
+ {Obj o{"tvsat",122,20,62,.62,3,V(-26,-20,-60),V(26,18,60)};
+  o.map=[](V p){V a=Az(p),b=V(fabsf(p.x),p.y,p.z);D h{box(p,V(8,12,8),.6),GOLD};for(int i=0;i<3;i++)h=U(h,{box(a-V(0,2,18.5+i*15.5),V(8,.3,7.1)),SOLAR});h=U(h,{cap(a,V(0,2,8),V(0,2,58),.5),STEEL});V d=rz(b-V(17,-5,0),.75f);F r=hypotf(d.x,d.z);F y=d.y-r*r*.022f;h=U(h,{max(fabsf(y)-.3f,r-9)*.7f,WHITE});h=U(h,{cap(b,V(8,-7,0),V(16,-6,0),.5),STEEL});h=U(h,{cap(p,V(0,-12,0),V(0,-17,0),2.4,1.4),WHITE});return h;};
+  o.mat=[](int m,V p,V nn){Mat k=base(m);if(m==SOLAR)k=panel(p,p.x/2.7f,p.z/2.6f,0x2a1f63);if(m==GOLD){k.rough=.25f+.35f*vnoise(p*.9f);k.alb=k.alb*(.7f+.5f*vnoise(p*1.3f));if(fabsf(p.y)<3&&fabsf(p.x)<5)k=base(BLANKET);}return k;};O.push_back(o);}
+ for(auto&o:O){if(only.size()&&o.n.find(only)!=0)continue;Scene s;s.map=o.map;s.mat=o.mat;s.bmin=o.b0;s.bmax=o.b1;s.half=o.half;s.eps=.045f;s.step=.8f;s.discs=o.discs;F y=o.yaw*.0174533f,e=o.elev*.0174533f;V c=(o.b0+o.b1)*.5f;if(o.n!="sonde")c=V(0,(o.b0.y+o.b1.y)*.5f*.5f,0);
+  auto cam=[&](V d){return ry(d,-y+1.5707963f*0);};// camera-space to object-space
+  V E=cam(V(0,sinf(e),cosf(e)));s.look=o.n=="sputnik"?V(-18,0,0):V(0);s.eye=s.look+E*300;V upv=V(sinf(o.roll),cosf(o.roll),0);s.up=cam(upv);
+  if(o.light==0){s.L.up=s.L.up*.5f;s.L.hor=s.L.hor*.55f;s.L.sunc=V(2.9f,2.2f,1.6f);}
+  if(o.light==1){s.L.sunc=V(2.8f,2.35f,1.85f);s.L.up=V(.12f,.24f,.55f);s.L.hor=V(.55f,.62f,.75f);s.L.down=V(.6f,.55f,.55f);}
+  if(o.light==2){s.L.sunc=V(4.f,3.5f,3.f);s.L.up=V(.04f,.09f,.25f);s.L.hor=V(.45f,.65f,.95f);s.L.down=V(.3f,.45f,.75f);}
+  if(o.light==3){s.L.sunc=V(2.9f,2.8f,2.65f);s.L.up=V(.015f,.018f,.03f);s.L.hor=V(.06f,.09f,.17f);s.L.down=V(.18f,.33f,.65f);s.L.soft=.008f;}
+  s.L.sun=cam(norm(V(.72f,.5f,.55f)));render(s,"f_"+o.n,o.W,o.W*o.aspect,spp);}
+}

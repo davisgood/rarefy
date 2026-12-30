@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rarefy daily flight</title>
+<meta name="claude:search" content="Rarefy is a daily rare-answer trivia game. The player gets seven prompts with 15 seconds each, bonus time for rarer answers and one double burn, and rarer answers lift a hot-air balloon from misty hills at dawn past planes, the space station and satellites towards the Moon. It has a daily flight, unlimited flights, themed packs, an archive and a pass-the-balloon party mode. Similar in genre to Krillion and other daily word games.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Seven prompts, 15 seconds each. Rarer answers climb higher and earn extra fuel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Saira+Extra+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="#today">Rarefy</a>
+  <nav id="nav" aria-label="Main">
+    <a href="#today">Today</a><a href="#unlimited">Unlimited</a><a href="#party">Party</a><a href="#packs">Packs</a><a href="#archive">Archive</a><a href="#hangar">Hangar</a><a href="#help">How to play</a>
+  </nav>
+  <button id="sound" class="round" type="button" aria-pressed="true" aria-label="Sound"></button>
+  <button id="menu" class="round" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main id="view" tabindex="-1"></main>
+<div id="say" class="sr" aria-live="polite"></div>
+<dialog id="ask"><p id="askText"></p><div class="row"><button id="askYes" class="go" type="button">Leave flight</button><button id="askNo" class="soft" type="button">Keep flying</button></div></dialog>
+<noscript>Rarefy needs JavaScript to fly.</noscript>
+<script src="questions.js"></script>
+<script src="engine.js"></script>
+<script src="flyers.js"></script>
+<script src="scene.js"></script>
+<script src="install.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
