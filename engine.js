@@ -7,8 +7,8 @@
     firstDay: [2026, 12, 21],     // flight 1 of the daily (year, month, day)
     perFlight: 7,
     fuel: 15,                     // seconds for each question, before any bonus
-    // what each tier of answer is worth, and the share of your points you lose for ground fog or no answer
-    winds: { calm: { pts: [0, 10, 20, 35, 50, 60], drop: .25 }, storm: { pts: [0, 15, 30, 60, 85, 100], drop: .5 } },
+    // what each tier of answer is worth. drop: the share of your points lost for ground fog or no answer (0 = never lose any)
+    winds: { calm: { pts: [5, 10, 20, 35, 50, 60], drop: 0 }, storm: { pts: [0, 15, 30, 60, 85, 100], drop: .5 } },
     doubleBurns: 1,               // how many answers per flight can count twice
     // points, then the height in metres they reach. 800 is a perfect flight (seven storms, one answer doubled).
     climb: [[0, 0], [10, 10], [30, 150], [60, 1000], [100, 4000], [140, 9000], [160, 11500], [210, 20000], [250, 30000], [300, 50000], [350, 100000],
@@ -133,7 +133,7 @@
   }
   // points an answer changes your score by. tier -1 is no answer
   function gain(wind, tier, score, double) {
-    const w = CONFIG.winds[wind]; return tier > 0 ? w.pts[tier] * (double ? 2 : 1) : -Math.round(score * w.drop);
+    const w = CONFIG.winds[wind]; return tier > 0 || tier === 0 && !w.drop ? w.pts[tier] * (double ? 2 : 1) : Math.round(score * w.drop) * -1 || 0;
   }
   const dayStart = CONFIG.firstDay;
   function dayNumber(d) {

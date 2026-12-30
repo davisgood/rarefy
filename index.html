@@ -33,7 +33,7 @@
 <main id="view" tabindex="-1"></main>
 <div id="say" class="sr" aria-live="polite"></div>
 <dialog id="ask"><p id="askText"></p><div class="row"><button id="askYes" class="go" type="button">Leave flight</button><button id="askNo" class="soft" type="button">Keep flying</button></div></dialog>
-<dialog id="dareBox"><form id="dareForm"><p>Your friend gets the same seven choices and tries to beat your height.</p><label for="dareName">Your name, so they know who to beat</label><input type="text" id="dareName" maxlength="14" autocomplete="given-name" placeholder="Name"><p id="dareOut" hidden></p><div class="row"><button class="go" id="dareSend">Send challenge</button><button class="soft" type="button" onclick="this.closest('dialog').close()">Close</button></div></form></dialog>
+<dialog id="dareBox"><form id="dareForm"><p>Your friend gets the same seven questions, in the same wind, and tries to beat your height.</p><label for="dareName">Your name, so they know who to beat</label><input type="text" id="dareName" maxlength="14" autocomplete="given-name" placeholder="Name"><p id="dareOut" hidden></p><div class="row"><button class="go" id="dareSend">Send challenge</button><button class="soft" type="button" onclick="this.closest('dialog').close()">Close</button></div></form></dialog>
 <noscript>Rarefy needs JavaScript to fly.</noscript>
 <script src="questions.js"></script>
 <script src="engine.js"></script>

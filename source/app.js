@@ -19,6 +19,8 @@
   if (save.bank !== 2) { delete save.daily[dayNumber(new Date())]; Object.assign(save, { bank: 2, run: null, packs: {}, recent: [] }); }
   // More questions means new pack routes, so old route bests no longer match.
   if (save.run && !save.run.pairs) save.run = null;          // a flight from before winds
+  // for a short while the wind was picked per question: finish such a flight on its current wind
+  if (save.run && save.run.phase !== 'pick' && save.run.pairs[0].length > 1) { const r = save.run, k = Math.max(0, r.pairs[r.i].indexOf(r.ids[r.i])); r.pairs = r.pairs.map(p => [p[k]]); }
   if (save.size !== bank.length) Object.assign(save, { size: bank.length, packs: {} });
   // every finished flight's score, for the chart. Older saves only kept daily scores and bests.
   if (!save.flights) save.flights = [...Object.values(save.daily).map(d => d.score), ...Object.values(save.packs), save.unlimited.best].filter(Boolean);
@@ -101,8 +103,11 @@
   /* ---------- flights ---------- */
   function start(mode, key, title, pairs, rival) {
     scene.set({ rival: null });
-    save.run = { mode, key, title, pairs, rival, ids: [], i: 0, answers: [], phase: 'pick', began: 0, fuel: CONFIG.fuel * 1000, burns: CONFIG.doubleBurns, live: mode === 'daily' && +key === today() };
-    store(); scene.rise(0, true); go('flight');
+    save.run = { mode, key, title, pairs, rival, ids: [], i: 0, answers: [], phase: 'pick', began: Date.now(), fuel: CONFIG.fuel * 1000, burns: CONFIG.doubleBurns, live: mode === 'daily' && +key === today() };
+    scene.rise(0, true);
+    if (pairs[0].length > 1) { store(); return go('flight'); }
+    // the wind is already set, so the first question starts on this tap and the phone keyboard can open
+    gust(bank[pairs[0][0]].wind); ask(save.run, 0); if (location.hash !== '#flight') { silent = true; location.hash = 'flight'; }
   }
   const total = r => r.answers.reduce((s, a) => s + a.pts, 0);
   const miss = () => ({ text: '', tier: -1 });
@@ -132,7 +137,7 @@
     if (r.fuel > (CONFIG.fuel + TIERS[5].fuel) * 1000) r.fuel = CONFIG.fuel * 1000;   // a flight saved under the old shared tank
     const q = bank[r.ids[r.i]], extra = Math.round(r.fuel / 1000) - CONFIG.fuel; let armed = false;
     show(`<section class="fly">${hud(r)}
-      <div class="ask"><small>${windName(q.wind, total(r))}, up to +${CONFIG.winds[q.wind].pts[5]}<span class="nth"> · ${r.i + 1} of ${r.pairs.length}</span></small><h1>${esc(q.prompt)}</h1><p id="hint" role="status">${extra ? `+${extra} seconds earned. ` : ''}${risk(q.wind, total(r)) ? `obvious or no answer: −${risk(q.wind, total(r))} points` : 'nothing to lose yet, so go rare'}</p></div>
+      <div class="ask"><small>${windName(q.wind, total(r))}, up to +${CONFIG.winds[q.wind].pts[5]}<span class="nth"> · ${r.i + 1} of ${r.pairs.length}</span></small><h1>${esc(q.prompt)}</h1><p id="hint" role="status">${extra ? `+${extra} seconds earned. ` : ''}${risk(q.wind, total(r)) ? `obvious or no answer: −${risk(q.wind, total(r))} points` : q.wind === 'storm' ? 'nothing to lose yet, so go rare' : extra ? '' : 'rarer answers climb higher and earn fuel'}</p></div>
       <div class="dock"><div class="extras"><button class="chip" id="burn" type="button" aria-pressed="false" ${r.burns ? '' : 'disabled'}>${r.burns ? 'Double burn' : 'Double burn used'}</button><button class="link" id="pass" type="button">Skip</button></div>
         <form class="answer" id="form"><div class="tank" id="tank"><b id="secs"></b><small>fuel</small></div><label class="sr" for="guess">Your answer</label>
           <input type="text" id="guess" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="type one answer"><button class="go">Climb</button></form>
@@ -173,37 +178,27 @@
     $('pass').onclick = () => finish(null);
     ticker = setInterval(tick, 100); $('guess').focus({ preventScroll: true }); tick();
   }
-  /* ---------- the one choice between questions: calm, storm, or land ---------- */
+  /* ---------- pick calm or storm once, before takeoff ---------- */
   const signed = n => n < 0 ? `−${-n}` : `+${n}`;
   const windName = (w, pts) => Rarefy.altitude(pts) > 3e4 ? w === 'storm' ? 'Solar storm' : 'Calm orbit' : w === 'storm' ? 'Storm' : 'Calm';
   const risk = (w, pts) => -Rarefy.gain(w, -1, pts);
-  function options(r, i) {
-    const pts = total(r);
-    return `<div class="winds">${r.pairs[i].map((id, k) => { const q = bank[id], lose = risk(q.wind, pts);
-      return `<button class="wind ${q.wind}${windName(q.wind, pts).length > 5 ? ' space' : ''}" type="button" data-w="${k}"><b>${windName(q.wind, pts)}</b><span>${CATS[q.cat]}</span><small>up to +${CONFIG.winds[q.wind].pts[5]}${lose ? `, or −${lose}` : ''}</small></button>`; }).join('')}</div>`;
-  }
-  // tapping a wind starts that question straight away
-  function choose(r, i) {
-    const ready = Date.now() + 350;                          // so a second press of Enter can't pick for you
-    view.querySelectorAll('[data-w]').forEach(b => { b.onclick = () => { if (Date.now() < ready) return;
-      const id = r.pairs[i][b.dataset.w], w = bank[id].wind;
-      r.i = i; r.ids[i] = id; r.phase = 'ask'; r.began = Date.now(); store();
-      if (w === 'storm') { tone([110, 82], .4, 'sawtooth', .05); air(240, 1600, 1.3, .3, .6); } else { tone([523, 784], .3, 'sine', .06); air(500, 1100, 1.2, .1, 1.4); }
-      flight(); }; });
-  }
+  function ask(r, i) { r.i = i; r.ids[i] = r.pairs[i][0]; r.phase = 'ask'; r.began = Date.now(); store(); flight(); }
+  function gust(w) { if (w === 'storm') { tone([110, 82], .4, 'sawtooth', .05); air(240, 1600, 1.3, .3, .6); } else { tone([523, 784], .3, 'sine', .06); air(500, 1100, 1.2, .1, 1.4); } }
   function pickWind(r) {
-    const only = r.pairs[0].length < 2;
-    show(`<section class="fly">${hud(r)}<div class="ask pick"><small>${esc(r.title)}</small><h1>${only ? 'Ready for takeoff' : 'Pick your wind'}</h1><p>${only ? 'After each answer, keep flying or land.' : 'Storms are harder and climb higher.'} An obvious answer, or none, makes you drop. Land any time to keep your height.</p></div>
-      <div class="dock">${options(r, 0)}</div></section>`, 'verdict');
-    scene.place(.5, .52, innerWidth > 760 ? .11 : .14); scene.wind(only ? bank[r.pairs[0][0]].wind === 'storm' ? 0 : 1 : .5); choose(r, 0);
+    const card = (w, k, what, note) => `<button class="wind ${w}" type="button" data-w="${k}"><b>${windName(w, 0)}</b><span>${what} questions</span><small>up to +${CONFIG.winds[w].pts[5]} each</small><small>${note}</small></button>`;
+    show(`<section class="fly">${hud(r)}<div class="ask pick"><small>${esc(r.title)}</small><h1>Pick your wind</h1><p>It lasts the whole flight. In a storm, an obvious answer, or none, makes you drop, but you can land early to keep your height.</p></div>
+      <div class="dock"><div class="winds">${card('calm', 0, 'Easier', 'you never lose points')}${card('storm', 1, 'Harder', 'a bad answer costs half')}</div></div></section>`, 'verdict');
+    scene.place(.5, .52, innerWidth > 760 ? .11 : .14); scene.wind(.5);
+    const ready = Date.now() + 350;                          // so a second press of Enter can't pick for you
+    view.querySelectorAll('[data-w]').forEach(b => { b.onclick = () => { if (Date.now() < ready) return; r.pairs = r.pairs.map(p => [p[b.dataset.w]]); gust(bank[r.pairs[0][0]].wind); ask(r, 0); }; });
   }
   const mate = r => r.rival && scene.set({ rival: { ...(scene.state.rival && scene.state.rival.name === r.rival.name ? scene.state.rival : {}), name: r.rival.name, skin: SKINS[r.rival.skin] || SKINS[0], pts: rivalAt(r) } });
   // where the challenger was once this question was answered. If they landed early they stay at that height
   const rivalAt = r => { const n = r.answers.length, at = r.rival.at; return n ? at[Math.min(n, at.length) - 1] : 0; };
   function verdict(r) {
-    const q = bank[r.ids[r.i]], a = r.answers[r.i], t = TIERS[a.tier], last = r.i === r.pairs.length - 1, pts = total(r), bad = a.tier < 1, was = pts - a.pts, storm = q.wind === 'storm';
+    const q = bank[r.ids[r.i]], storm0 = q.wind === 'storm', a = r.answers[r.i], t = TIERS[a.tier], last = r.i === r.pairs.length - 1, pts = total(r), bad = a.pts < 0 || storm0 && a.tier < 1, was = pts - a.pts, storm = q.wind === 'storm';
     const mine = q.answers.find(x => x.name === a.text), moved = far(Math.abs(Rarefy.altitude(pts) - Rarefy.altitude(was)));
-    const why = bad ? was ? `the ${windName(q.wind, was).toLowerCase()} took ${storm ? 'half' : 'a quarter'} of your points.` : 'nothing to lose yet. you’re still on the ground.' : t.note;
+    const why = bad ? was ? `the ${windName(q.wind, was).toLowerCase()} took half of your points.` : 'nothing to lose yet. you’re still on the ground.' : t ? t.note : 'no harm done. you keep your height.';
     show(`<section class="fly">${hud(r)}<div class="verdict ${t ? `t${a.tier}` : ''}" style="--c:${t ? t.color : '#ff9c86'}">
       <h1>${t ? t.name : a.out ? 'Out of fuel' : 'No lift'}</h1>
       ${t ? `<p class="said">“${esc(cap(a.text))}”</p>` : ''}
@@ -212,12 +207,13 @@
       ${t && t.fuel && !last ? `<p class="bonus">+${t.fuel} seconds of fuel for the next question</p>` : ''}
       <details><summary>What else was up there</summary><ul class="ladder">${TIERS.map((k, i) => { const ex = example(q, i, i === 5 ? 1 : 2, mine); if (i === 5 && a.tier === 5) ex.push(a.text);
         return `<li><b style="--c:${k.color}">${k.name}</b><span>${esc(ex.map(cap).join(', ') || '…')}</span></li>`; }).reverse().join('')}</ul></details></div>
-      <div class="dock choice">${last ? '<button class="go wide" id="next" type="button">See your flight</button>' : `${options(r, r.i + 1)}<button class="land" id="next" type="button">Land here and keep <b>${height(pts)}</b></button>`}</div></section>`, 'verdict');
+      <div class="dock choice">${last ? '<button class="go wide" id="next" type="button">See your flight</button>' : `<div class="${storm && pts ? 'onward' : ''}"><button class="go wide" id="next" type="button">Keep flying</button>${storm && pts ? `<button class="land" id="land" type="button">Land<small>keep ${height(pts)}</small></button>` : ''}</div>`}</div></section>`, 'verdict');
     say(`${t ? `${a.text}: ${t.name}` : a.out ? 'Out of fuel' : 'No accepted answer'}, ${a.pts} points. You have ${pts}.`);
     mate(r); scene.wind(storm ? 0 : 1);
-    if (!last) { const next = r.pairs[r.i + 1], split = next.length > 1 ? .5 : bank[next[0]].wind === 'storm' ? 0 : 1, id = setTimeout(() => { if (save.run === r && r.phase === 'show') scene.wind(split); }, 1500); ticker = id; r.fuel = (CONFIG.fuel + (t ? t.fuel : 0)) * 1000; store(); choose(r, r.i + 1); }
     const ready = Date.now() + 350;
-    $('next').onclick = () => { if (Date.now() < ready) return; if (!last) { tone([392, 330, 262], .22, 'sine', .07); air(900, 200, 1, .14); } land(r); };
+    $('next').onclick = () => { if (Date.now() < ready) return; if (last) return land(r); r.fuel = (CONFIG.fuel + (t ? t.fuel : 0)) * 1000; ask(r, r.i + 1); };
+    if ($('land')) $('land').onclick = () => { tone([392, 330, 262], .22, 'sine', .07); air(900, 200, 1, .14); land(r); };
+    $('next').focus({ preventScroll: true });
   }
   function land(r) {
     const score = total(r), record = { score, title: r.title, key: r.key, mode: r.mode, of: r.pairs.length, pairs: r.pairs, rival: r.rival, rows: r.answers.map((a, i) => ({ prompt: bank[r.ids[i]].prompt, ...a })) };
@@ -230,7 +226,7 @@
     if (location.hash !== '#landed') { silent = true; location.hash = 'landed'; }
   }
   function shareText(d) {
-    return [`${CONFIG.name} · ${d.title}`, `${height(d.score)} up, ${d.score} points`, d.rows.map(a => (a.tier < 0 ? '⬛' : TIERS[a.tier].mark) + (a.wind === 'storm' ? '⚡' : '') + (a.burn ? '🔥' : '')).join(' ') + (d.rows.length < d.of ? ' 🪂' : ''), CONFIG.siteUrl || APP.link].filter(Boolean).join('\n');
+    return [`${CONFIG.name} · ${d.title}${d.rows[0] && d.rows[0].wind ? d.rows[0].wind === 'storm' ? ' ⚡ storm' : ' · calm' : ''}`, `${height(d.score)} up, ${d.score} points`, d.rows.map(a => (a.tier < 0 ? '⬛' : TIERS[a.tier].mark) + (a.burn ? '🔥' : '')).join('') + (d.rows.length < d.of ? ' 🪂' : ''), CONFIG.siteUrl || APP.link].filter(Boolean).join('\n');
   }
   function untilNext() {
     const n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n;
@@ -248,7 +244,7 @@
     flags.push({ pts: d.score, text: `you landed here, ${far(high)}`, color: '#ffb08a', wide: true });
     if (d.rival) flags.push({ pts: d.rival.at.at(-1), text: `${d.rival.name}, ${height(d.rival.at.at(-1))}`, color: '#ffe27a', wide: true });
     if (best > d.score + 8) flags.push({ pts: best, text: `your best, ${height(best)}`, color: '#ffe27a', wide: true });
-    if (d.score < TOP) flags.push({ pts: TOP, text: 'the moon, a perfect flight', color: '#f3f5ff', wide: true });
+    if (d.score < TOP) flags.push({ pts: TOP, text: 'the moon, a perfect storm flight', color: '#f3f5ff', wide: true });
     const notes = [[TOP, 'Moon'], [450, 'ISS'], [350, 'Space'], [0, 'Ground']].filter(n => Math.abs(n[0] - d.score) > 45);
     show(`<section class="fly tour"><div class="reel" id="reel" tabindex="-1"><div style="height:calc(100% + ${TOP * 10}px)"></div></div>
       <div class="hud"><div><small>looking at</small><b id="alt"></b></div><div class="mid"><small>you reached</small><h1>${far(high)}</h1></div><div class="end"><small>score</small><b>${d.score}</b></div></div>
@@ -289,7 +285,7 @@
   function results(d) {
     const high = Rarefy.altitude(d.score), passed = lastPassed(high), s = streaks(), all = save.flights, below = all.filter(p => p < d.score).length, at = climbed(d);
     show(`<section class="page"><div class="sheet">
-      <div><p><b>${esc(d.title)}</b></p><h1>${d.rows.length < (d.of || 7) ? 'You landed at' : 'You reached'} ${far(high)}</h1></div>
+      <div><p><b>${esc(d.title)}${d.rows[0] && d.rows[0].wind ? `, ${d.rows[0].wind}` : ''}</b></p><h1>${d.rows.length < (d.of || 7) ? 'You landed at' : 'You reached'} ${far(high)}</h1></div>
       ${d.rival ? `<p class="versus"><b>${esc(versus(d))}</b> They ${d.rival.at.length < d.of ? `landed after question ${d.rival.at.length}` : `flew all ${d.of}`} at ${height(d.rival.at.at(-1))}.</p>` : ''}
       <p>${passed ? `Last marker you passed: ${esc(passed[1])} (${far(passed[0])}).` : 'You barely cleared the hills.'}</p>
       <div class="stats"><div><b>${d.score}</b>points</div>${d.mode === 'daily' ? `<div><b>${s.now}</b>day streak</div>` : ''}<div><b>${d.rows.filter(a => a.tier >= 3).length}</b>answers in the jet stream or higher</div></div>
@@ -297,7 +293,7 @@
       ${d.mode === 'daily' ? '<p>Next daily flight in <b id="count"></b></p>' : ''}
       <div class="chart"><h2>Your climb</h2><div id="plot"></div><p id="dot" aria-live="polite">Pick a dot to see that answer.</p></div>
       <div class="chart"><h2>Your flights</h2><p>${all.length < 2 ? 'This is your first one. Each flight you finish adds to the chart.' : below === all.length - 1 ? `Your highest of ${all.length} flights.` : `Higher than ${below} of your other ${all.length - 1} flights.`}</p>${flightChart(d)}</div>
-      <div><h2>Your answers</h2><ul class="log">${d.rows.map(a => { const t = TIERS[a.tier]; return `<li><span><b>${esc(a.text ? cap(a.text) : 'No answer')}</b></span><small>${esc(a.prompt)}${a.wind === 'storm' ? ' (storm)' : ''}</small><em style="--c:${t ? t.color : '#8f98b8'}">${t ? t.name : 'No lift'}<br>${signed(a.pts)}${a.burn && a.pts > 0 ? ' (double)' : ''}</em></li>`; }).join('')}</ul></div>
+      <div><h2>Your answers</h2><ul class="log">${d.rows.map(a => { const t = TIERS[a.tier]; return `<li><span><b>${esc(a.text ? cap(a.text) : 'No answer')}</b></span><small>${esc(a.prompt)}</small><em style="--c:${t ? t.color : '#8f98b8'}">${t ? t.name : 'No lift'}<br>${signed(a.pts)}${a.burn && a.pts > 0 ? ' (double)' : ''}</em></li>`; }).join('')}</ul></div>
     </div></section>`, 'page');
     scene.rise(d.score);
     $('plot').innerHTML = climbChart(d, Math.max(260, $('plot').clientWidth));
@@ -331,39 +327,40 @@
       const [v, day, wide, ids, at, skin, name] = code.split('.'), all = halves(ids), n = +wide, score = halves(at);
       if (v !== '1' || ![1, 2].includes(n) || all.length !== CONFIG.perFlight * n || all.some(i => !bank[i]) || !score.length || score.length > CONFIG.perFlight || score.some(s => !(s >= 0 && s <= 800)) || new Set(all).size !== all.length) return null;
       const pairs = Array.from({ length: CONFIG.perFlight }, (_, i) => all.slice(i * n, i * n + n)), d = parseInt(day, 36) || 0;
-      return { pairs, day: d && JSON.stringify(daily(bank, d)) === JSON.stringify(pairs) ? d : 0, rival: { name: cleanName(decodeURIComponent(name || '').replace(/_/g, ' ')) || 'Your friend', at: score, skin: SKINS[+skin] ? +skin : 0 } };
+      const same = k => JSON.stringify(daily(bank, d).map(p => k < 0 ? p : [p[k]])) === JSON.stringify(pairs);
+      return { pairs, wind: n === 1 ? bank[pairs[0][0]].wind : '', day: d && [-1, 0, 1].some(same) ? d : 0, rival: { name: cleanName(decodeURIComponent(name || '').replace(/_/g, ' ')) || 'Your friend', at: score, skin: SKINS[+skin] ? +skin : 0 } };
     } catch (e) { return null; }
   }
   function invited() {
     const c = save.invite && readInvite(save.invite), r = save.run; if (!c) { save.invite = null; store(); return go('today'); }
-    const who = esc(c.rival.name), top = c.rival.at.at(-1), done = c.day && save.daily[c.day];
+    const who = esc(c.rival.name), top = c.rival.at.at(-1), flown = c.day && save.daily[c.day], done = flown && (c.pairs[0].length > 1 || JSON.stringify(flown.pairs) === JSON.stringify(c.pairs)) ? flown : null;
     scene.rise(0); scene.set({ rival: null });
     show(`<section class="page"><div class="sheet dareme"><div><p><b>${c.day ? `Flight ${c.day}` : 'A challenge flight'}</b></p><h1>${who} challenged you</h1></div>
-      <p>${who} ${c.rival.at.length < CONFIG.perFlight ? 'landed at' : 'reached'} <b>${height(top)}</b> with ${top} points. ${done ? `You already flew this one and ${done.score > top ? 'beat them' : done.score < top ? 'came in lower' : 'tied'}, at ${height(done.score)}.` : 'You get the same seven choices. Their balloon flies next to yours so you can see who’s ahead.'}</p>
+      <p>${who} ${c.rival.at.length < CONFIG.perFlight ? 'landed at' : 'reached'} <b>${height(top)}</b> with ${top} points${c.wind ? c.wind === 'storm' ? ', flying through a storm' : ', in calm air' : ''}. ${done ? `You already flew this one and ${done.score > top ? 'beat them' : done.score < top ? 'came in lower' : 'tied'}, at ${height(done.score)}.` : `You get the same seven questions${c.wind ? ' in the same wind' : ''}. Their balloon flies next to yours so you can see who’s ahead.`}</p>
       ${r && !done ? '<p>You already have a flight in the air. Finish it first, and this challenge will be waiting on the start screen.</p>' : ''}
       <div class="row"><button class="go" id="play" type="button">${done ? 'Compare flights' : r ? 'Resume flight' : 'Take the challenge'}</button><a class="btn soft" href="#today">Not now</a></div>
-      ${done ? '' : `<details><summary>New to Rarefy?</summary><p>Name something that fits each prompt in ${CONFIG.fuel} seconds. The rarer your answer, the higher you climb. Storms are harder and climb higher. An obvious answer, or none, makes you drop, and you can land any time to keep your height.</p></details>`}</div></section>`, 'page');
+      ${done ? '' : `<details><summary>New to Rarefy?</summary><p>Name something that fits each prompt in ${CONFIG.fuel} seconds. The rarer your answer, the higher you climb. ${c.wind === 'calm' ? 'Calm air never takes points away.' : 'In a storm, an obvious answer, or none, makes you drop, but you can land after any answer to keep your height.'}</p></details>`}</div></section>`, 'page');
     $('play').onclick = () => { if (done) { save.invite = null; store(); return results({ ...done, of: CONFIG.perFlight, pairs: done.pairs || c.pairs, rival: c.rival }); } if (r) return go('flight');
-      c.day && c.day <= today() ? flyDay(c.day, c.rival) : start('challenge', '', `${c.rival.name}’s challenge`, c.pairs, c.rival); };
+      c.day && c.day <= today() && !flown ? flyDay(c.day, c.rival, c.pairs) : start('challenge', '', `${c.rival.name}’s challenge`, c.pairs, c.rival); };
   }
   function dare(d) {
     const box = $('dareBox'), field = $('dareName'); field.value = save.me || ''; $('dareOut').hidden = true; $('dareSend').textContent = navigator.share ? 'Send challenge' : 'Copy challenge link';
     $('dareForm').onsubmit = async e => {
       e.preventDefault(); save.me = cleanName(field.value); store();
-      const url = inviteLink(d, save.me), text = `${save.me || 'I'} reached ${height(d.score)} in ${CONFIG.name}. Same seven choices. Can you fly higher?`;
+      const url = inviteLink(d, save.me), text = `${save.me || 'I'} reached ${height(d.score)} ${bank[d.pairs[0][0]].wind === 'storm' ? 'through a storm' : 'in calm air'} in ${CONFIG.name}. Same seven questions. Can you fly higher?`;
       if (navigator.share) { try { await navigator.share({ text, url }); box.close(); return; } catch (err) { if (err.name === 'AbortError') return; } }
       try { await navigator.clipboard.writeText(`${text}\n${url}`); $('dareSend').textContent = 'Copied. Now paste it to them'; } catch (err) { $('dareOut').hidden = false; $('dareOut').textContent = url; }
     };
     box.showModal();
   }
-  const flyDay = (n, rival) => start('daily', String(n), `Flight ${n}`, daily(bank, n), rival);
+  const flyDay = (n, rival, pairs) => start('daily', String(n), `Flight ${n}`, pairs || daily(bank, n), rival);
 
   /* ---------- screens ---------- */
   const screens = {
     today() {
       const n = today(), done = save.daily[n], r = save.run, s = streaks();
       scene.rise(0);
-      show(`<section class="home"><div><h1>Rarefy</h1><p class="lead">Pick calm or storm. Name something rare to climb. Land before you drop.</p></div>
+      show(`<section class="home"><div><h1>Rarefy</h1><p class="lead">Pick calm or storm, then name something rare. The rarer it is, the higher you climb.</p></div>
         <div class="launch"><button class="go wide" id="play" type="button">${r ? 'Resume flight' : done ? 'See today’s flight' : 'Take off'}</button>
         <div class="under"><span>flight ${n} · ${nice(n)}${done ? ` · you reached ${height(done.score)}` : ''}${s.now ? ` · ${s.now}-day streak` : ''}</span><span>${save.invite && readInvite(save.invite) ? `<a href="#challenge">${esc(readInvite(save.invite).rival.name)}’s challenge</a>` : ''}<a href="#unlimited">Unlimited</a><a href="#packs">Packs</a><a href="#party">Party</a>${APP.hosted ? `<a href="#app">${APP.installed ? 'Send to a friend' : 'Get the app'}</a>` : ''}</span></div></div></section>`, 'home');
       $('play').onclick = () => r ? go('flight') : done ? go('landed') : flyDay(n);
@@ -371,7 +368,7 @@
     flight, challenge: invited,
     landed() { const d = save.daily[today()]; d ? climb(d) : go('today'); },
     unlimited() {
-      show(`<section class="page"><div class="sheet"><h1>Unlimited flights</h1><p>Seven random choices, as many times as you like. These don’t touch your daily streak.</p>
+      show(`<section class="page"><div class="sheet"><h1>Unlimited flights</h1><p>Seven random prompts, calm or stormy, as many times as you like. These don’t touch your daily streak.</p>
         <div class="stats"><div><b>${save.unlimited.flights}</b>flights flown</div><div><b>${height(save.unlimited.best)}</b>highest flight</div></div>
         <div class="row"><button class="go" id="play" type="button">Take off</button></div></div></section>`, 'page');
       $('play').onclick = unlimited;
@@ -379,12 +376,12 @@
     packs() {
       
       const blurb = { world: 'Countries, capitals, rivers and seas', nature: 'Animals, elements, bones and moons', kitchen: 'Cheese, pasta, cocktails and cake', culture: 'Movies, bands, gods and presidents', play: 'Wordplay, games, hats and sport', everyday: 'Brands, objects and things around the house' };
-      show(`<section class="page"><div class="sheet"><h1>Themed packs</h1><p>Each route is seven prompts on one subject, some calm and some stormy. Land whenever you like. Your best height on each is kept.</p>
-        <div class="packs">${Object.keys(CATS).map(c => { const n = Math.floor(bank.filter(q => q.cat === c).length / CONFIG.perFlight);
-          return `<div class="pack"><div><h2>${CATS[c]}</h2><p>${blurb[c]}</p></div><div class="row">${Array.from({ length: n }, (_, i) => { const b = save.packs[`${c}-${i}`];
-            return `<button type="button" data-c="${c}" data-i="${i}">Route ${i + 1}${b ? ` · ${height(b)}` : ''}</button>`; }).join('')}</div></div>`; }).join('')}</div></div></section>`, 'page');
-      view.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const { c, i } = b.dataset, all = bank.filter(q => q.cat === c);
-        start('pack', `${c}-${i}`, `${CATS[c]}, route ${+i + 1}`, all.filter((_, k) => k % Math.floor(all.length / 7) === +i).slice(0, 7).map(q => [q.id])); });
+      show(`<section class="page"><div class="sheet"><h1>Themed packs</h1><p>Each route is seven prompts on one subject. Storm routes are harder and climb higher. Your best height on each is kept.</p>
+        <div class="packs">${Object.keys(CATS).map(c => { const n = w => Math.floor(bank.filter(q => q.cat === c && q.wind === w).length / CONFIG.perFlight);
+          return `<div class="pack"><div><h2>${CATS[c]}</h2><p>${blurb[c]}</p></div><div class="row">${['calm', 'storm'].map(w => Array.from({ length: n(w) }, (_, i) => { const b = save.packs[`${c}-${w}-${i}`];
+            return `<button type="button" class="${w}-route" data-c="${c}" data-w="${w}" data-i="${i}">${windName(w, 0)} ${i + 1}${b ? ` · ${height(b)}` : ''}</button>`; }).join('')).join('')}</div></div>`; }).join('')}</div></div></section>`, 'page');
+      view.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const { c, i, w } = b.dataset, all = bank.filter(q => q.cat === c && q.wind === w);
+        start('pack', `${c}-${w}-${i}`, `${CATS[c]}, ${w} ${+i + 1}`, all.filter((_, k) => k % Math.floor(all.length / 7) === +i).slice(0, 7).map(q => [q.id])); });
     },
     archive() {
       const n = today(), days = Array.from({ length: Math.min(n - 1, 120) }, (_, i) => n - 1 - i);
@@ -405,8 +402,8 @@
     },
     help() {
       show(`<section class="page"><div class="sheet"><h1>How to play</h1>
-        <ul class="rules"><li>Seven prompts a day, the same choices for everyone. Name one thing that fits.</li><li>Before each one, pick your wind. A calm question is worth up to ${CONFIG.winds.calm.pts[5]} points. A stormy one is harder and worth up to ${CONFIG.winds.storm.pts[5]}.</li><li>Rare answers climb. Ground fog, the most obvious answers, or no answer at all makes you drop. You lose a quarter of your points in calm air and half in a storm.</li><li>After any answer you can land instead. That ends the flight and keeps your height.</li><li>Challenge a friend after you land. They get the same seven choices, with your balloon flying beside theirs.</li><li>You have ${CONFIG.fuel} seconds of fuel for each question. A better answer adds bonus seconds to the next one, up to ${TIERS[5].fuel}. Leftover time doesn’t carry over.</li><li>You get one double burn. Switch it on before you answer and that climb counts twice. If you skip, it’s gone.</li><li>Spelled it wrong? If you’re close, it asks “did you mean” and Enter says yes.</li><li>Not on the list? Try again until your fuel runs out. Your first accepted answer counts.</li><li>Every point lifts you, and points are worth more the higher you are. Space starts at ${Math.round(Rarefy.points(1e5))} points, the space station is at ${Math.round(Rarefy.points(42e4))}, and a perfect 800 reaches the Moon.</li><li>After you land, scroll the whole climb from the ground to the Moon, then open your results for the charts.</li><li>One flight per day.</li></ul>
-        <h2>How answers score</h2><ul class="ladder">${TIERS.map((t, i) => `<li><b style="--c:${t.color}">${t.name}</b><span>${i ? `${CONFIG.winds.calm.pts[i]} calm, ${CONFIG.winds.storm.pts[i]} storm` : 'You drop'}${t.fuel ? `, +${t.fuel} seconds` : ''}. ${t.note}</span></li>`).join('')}</ul>
+        <ul class="rules"><li>Seven prompts a day. Name one thing that fits.</li><li>Before takeoff, pick your wind for the whole flight. Calm questions are worth up to ${CONFIG.winds.calm.pts[5]} points each, and you never lose any. Storm is the hard mode: tougher questions, worth up to ${CONFIG.winds.storm.pts[5]} each. Everyone who picks the same wind that day gets the same seven.</li><li>Rare answers climb. In a storm, ground fog (the most obvious answers) or no answer at all costs you half your points.</li><li>In a storm you can land after any answer. That ends the flight and keeps your height.</li><li>Challenge a friend after you land. They get the same seven questions in the same wind, with your balloon flying beside theirs.</li><li>You have ${CONFIG.fuel} seconds of fuel for each question. A better answer adds bonus seconds to the next one, up to ${TIERS[5].fuel}. Leftover time doesn’t carry over.</li><li>You get one double burn. Switch it on before you answer and that climb counts twice. If you skip, it’s gone.</li><li>Spelled it wrong? If you’re close, it asks “did you mean” and Enter says yes.</li><li>Not on the list? Try again until your fuel runs out. Your first accepted answer counts.</li><li>Every point lifts you, and points are worth more the higher you are. Space starts at ${Math.round(Rarefy.points(1e5))} points, the space station is at ${Math.round(Rarefy.points(42e4))}, and a perfect 800 in a storm reaches the Moon.</li><li>After you land, scroll the whole climb from the ground to the Moon, then open your results for the charts.</li><li>One flight per day.</li></ul>
+        <h2>How answers score</h2><ul class="ladder">${TIERS.map((t, i) => `<li><b style="--c:${t.color}">${t.name}</b><span>${CONFIG.winds.calm.pts[i]} calm, ${i ? CONFIG.winds.storm.pts[i] : 'lose half in a'} storm${t.fuel ? `, +${t.fuel} seconds` : ''}. ${t.note}</span></li>`).join('')}</ul>
         <div><details><summary>What is “hot air”?</summary><p>The answer people pick because it feels unusual, which makes it common.</p></details>
         <details><summary>How is rarity decided?</summary><p>By hand, from how familiar each answer is. It isn’t based on what other players type.</p></details>
         <details><summary>Why wasn’t my answer accepted?</summary><p>The list is probably missing it. Small spelling slips and common alternative names are fine.</p></details>
