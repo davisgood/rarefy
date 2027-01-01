@@ -6,7 +6,7 @@
     siteUrl: '',                  // your web address; added to shared results when set
     firstDay: [2026, 12, 21],     // flight 1 of the daily (year, month, day)
     perFlight: 7,
-    fuel: 15,                     // seconds for each question, before any bonus
+    fuel: 20,                     // seconds for each question, before any bonus
     // what each tier of answer is worth. drop: the share of your points lost for ground fog or no answer (0 = never lose any)
     winds: { calm: { pts: [5, 10, 20, 35, 50, 60], drop: 0 }, storm: { pts: [0, 15, 30, 60, 85, 100], drop: .5 } },
     doubleBurns: 1,               // how many answers per flight can count twice
